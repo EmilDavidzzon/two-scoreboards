@@ -33,7 +33,8 @@ def contract_switches(symbol: str = "BZ_F", other: str = "CL_F", size: float = S
     return gap[(d.a.abs() > size) & (gap.abs() > size) & (np.sign(gap) == np.sign(d.a))]
 
 
-def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", switches: str = "drop") -> pd.DataFrame:
+def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", switches: str = "drop",
+              full: bool = False) -> pd.DataFrame:
     """Steps between successive points with a price. Closed periods are merged into the next open step.
 
     Steps around an expiry have no return. Steps that start and end on different contract months have none either
@@ -63,7 +64,7 @@ def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", sw
             var = decay * var + (1 - decay) * r.iloc[i] ** 2
     s["vol"] = v
     s["r"] = r / v
-    return s[(s.t0 >= S0) & (s.t1 <= S1)].reset_index(drop=True)
+    return s if full else s[(s.t0 >= S0) & (s.t1 <= S1)].reset_index(drop=True)
 
 
 def odds_panel(p: pd.DataFrame, windows: pd.DataFrame, volume: dict, both_ends: bool = True, late_from=BREAK) -> pd.DataFrame:
