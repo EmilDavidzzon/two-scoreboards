@@ -19,8 +19,8 @@ For a restarted session: do the first open step.
 | Step | State |
 |---|---|
 | Ten corrections after the second audit | done in the files, see `SECOND_AUDIT.md` |
-| Tests, build, push, both workflows green | open |
-| Card and screenshots in portfolio pull request 6 | open |
+| Tests, build, push | done, 45 tests pass. Workflows are checked with the live site below |
+| Card and screenshots in portfolio pull request 6 | done |
 | Check by a fresh subagent that changes nothing, then fix real errors only | open |
 | Live dashboard and PDF equal the repository, at 375 and 1280 px | open |
 | Merge pull request 6, only if Emil's conditions hold | open |
