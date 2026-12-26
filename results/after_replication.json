@@ -38,5 +38,5 @@
   "portwatch_early": 0.14187643020594964,
   "portwatch_late": 0.38186813186813184
  },
- "winsorised_rows": 60
+ "winsorised_rows": 59
 }

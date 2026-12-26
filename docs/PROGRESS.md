@@ -21,7 +21,7 @@ For a restarted session: do the first open step.
 | Ten corrections after the second audit | done in the files, see `SECOND_AUDIT.md` |
 | Tests, build, push | done, 45 tests pass. Workflows are checked with the live site below |
 | Card and screenshots in portfolio pull request 6 | done |
-| Check by a fresh subagent that changes nothing, then fix real errors only | open |
+| Check by a fresh subagent that changes nothing, then fix real errors only | done. No wrong headline number. Four small errors confirmed and fixed: the number of capped odds changes (60 to 59), "three versions" in the discussion, an outdated answer in `AUDIT.md`, and missing "not registered" labels |
 | Live dashboard and PDF equal the repository, at 375 and 1280 px | open |
 | Merge pull request 6, only if Emil's conditions hold | open |
 | Final commit named here | open |

@@ -32,7 +32,9 @@ def main():
         out[k] = {a: e[a] for a in KEEP} | {"yardstick": alone(x[x.pw == 0], False)["est"]}
     out["prices_before_start"] = dict(rows=int(early.sum()), contracts=int(d[early].id.nunique()))
     out["share_unchanged"] = {f"{a}_{q}": float(zero[(d.arm == a) & (late == v)].mean()) for a in ("political", "portwatch") for q, v in (("early", False), ("late", True))}
-    out["winsorised_rows"] = int((np.abs(raw.dy - d.dy) > 1e-12).sum())
+    used = d.groupby("t0").pw.transform("nunique") == 2                     # the main test drops steps with only one group
+    assert int(used.sum()) == out["not_winsorised"]["rows"]
+    out["winsorised_rows"] = int((np.abs(raw.dy - d.dy)[used] > 1e-12).sum())
     (ROOT / "results/after_replication.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
