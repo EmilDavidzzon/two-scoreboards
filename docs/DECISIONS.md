@@ -24,3 +24,10 @@ All dated 26 December 2026. None was based on a relation between odds and oil. T
 | H2's p-value enters the Holm correction as its rank among the simulated p-values without a gap | use the raw p-value with a changed cut-off | gives 5% at the 5% level and also a correct value at 2.5%, which Holm needs |
 | Dated Brent (EIA, through the `datasets/oil-prices` repository) is the line in public charts | Yahoo futures | Yahoo's terms do not allow derived data to be published; the EIA's data are in the public domain |
 | Papers are cited only from open versions that were opened. Kilian (2009), Manski (2006), Politis and Romano (1994), Diebold and Mariano (1995), Arslanalp et al. (2021), IMF WP 2026/218 and Ng et al. (2026) were not reachable | cite them from memory | the build prompt says to leave them out |
+
+## After the freeze
+
+| Change | Kind | Reason, and numbers before and after |
+|---|---|---|
+| The first forecast run stopped at a check that sets A, B and C are scored on the same days. In the version with every contract, set A had been taken from the main version's days. It now runs on the days of its own version | bug fix | no forecast result had been printed or saved, so there are no numbers from before |
+| The FAVAR's posterior draws of the error covariance left out the prior scale matrix | bug fix, found by a test on simulated data | fixed before the model was run on real data |

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import pickle
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 
@@ -85,7 +86,7 @@ def summarise(res, eligible):
     out, fam = [], []
     for target, h in TARGETS.items():
         for name in models():
-            r = {s: res[(target, name, s, eligible if s != "A" else True)] for s in SETS}
+            r = {s: res[(target, name, s, eligible)] for s in SETS}
             y = r["A"]["y"]
             assert r["A"]["dates"] == r["B"]["dates"] == r["C"]["dates"]
             bench = r["A"]["mean"] if target == "abs1" else np.zeros(len(y))
@@ -120,10 +121,10 @@ def importance(res):
 
 
 if __name__ == "__main__":
-    jobs = [(t, m, s, e) for m in ("RandomForest", "HistGradientBoosting", "ElasticNet", "Ridge") for t in TARGETS for s in SETS for e in (True, False)
-            if not (s == "A" and not e)]
+    jobs = [(t, m, s, e) for m in ("RandomForest", "HistGradientBoosting", "ElasticNet", "Ridge") for t in TARGETS for s in SETS for e in (True, False)]
     with ProcessPoolExecutor(9) as ex:
         res = dict(ex.map(job, jobs))
+    (ROOT / "data/raw/forecast_results.pkl").write_bytes(pickle.dumps(res))
     main, every = summarise(res, True), summarise(res, False)
     b = [r["B_vs_A"]["cw_p_holm"] < 0.05 for r in main]
     c = [r["C_vs_B"]["cw_p_holm"] < 0.05 for r in main]

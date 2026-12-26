@@ -1,0 +1,57 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{3em}
+
+\graphicspath{{generated/}}
+\InputIfFileExists{generated/numbers.tex}{}{}
+\newcommand{\widetable}[1]{\adjustbox{max width=\linewidth}{\input{generated/#1}}}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\title{Two scoreboards for one war:\\do prediction-market odds follow oil differently\\when they settle on ship tracking?}
+\author{Emil Fekete Davidsson}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/contracts}
+\input{sections/ais}
+\input{sections/literature}
+\input{sections/data}
+\input{sections/design}
+\input{sections/results}
+\input{sections/robustness}
+\input{sections/favar}
+\input{sections/forecasts}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\section*{Acknowledgements}
+The author chose the topic and set the conditions for the project. The question was developed together with Claude, an AI model made by Anthropic. Claude wrote the code, ran the analyses and drafted the text, following a design fixed before the results were known. Checks by separate Claude sessions are described in the appendix.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}
