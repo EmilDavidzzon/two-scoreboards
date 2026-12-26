@@ -64,7 +64,7 @@
   <p>The test uses 75 contracts, 15 settled on PortWatch and 60 on political events, over 264 steps of 12 hours. It asks how much the odds move when Brent rises by one standard deviation.</p>
   <figure>
     <div id="c-arms" class="needs-js"></div>
-    <figcaption>Before 1 August the political odds moved by −0.105 and the PortWatch odds by −0.104. After it they moved by −0.036 and −0.025. Both estimates became smaller. The extra weakening in the PortWatch group is 0.028 (95% interval −0.019 to 0.075, p = 0.14), which chance could explain.</figcaption>
+    <figcaption>Before 1 August the political odds moved by −0.105 and the PortWatch odds by −0.104. After it they moved by −0.036 and −0.025. Both estimates became smaller. The extra weakening in the PortWatch group is 0.028 (95% interval −0.019 to 0.075, p = 0.14, or 0.28 after the correction for two tests), which chance could explain.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll free" id="t-arms" tabindex="0" role="region" aria-label="Response by group and period"></div></details>
   </figure>
   <p style="margin-top:1.5rem">Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished, and might have blamed the count. The political odds did not depend on the count, and their link faded too.</p>
@@ -79,7 +79,7 @@
     <div id="c-h1" class="needs-js"></div>
     <p class="panel-title">Change in the gap after the break</p>
     <div id="c-h2" class="needs-js"></div>
-    <figcaption>The charts show the main test, the matched version and 11 registered variants. For the change after 1 August, one of them passes the usual 5% limit on its own: with American oil (WTI) in place of Brent the change is 0.049 (p = 0.021). One pass among so many related versions is weak evidence, but a weakening can't be ruled out. Sample: 10 March to 20 November 2026.</figcaption>
+    <figcaption>The charts show the main test, the matched version and 11 registered variants. For the change after 1 August, one of them passes the usual 5% limit: with American oil (WTI) in place of Brent the change is 0.049 (p = 0.021, or 0.043 after the correction for two tests). One pass among so many related versions is weak evidence, but a weakening can't be ruled out. Sample: 10 March to 20 November 2026.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll" id="t-tests" tabindex="0" role="region" aria-label="All versions of the test"></div></details>
   </figure>
   <h3>Is 1 August a special date?</h3>
@@ -145,8 +145,10 @@
     <li>The two kinds of contract differ in what they are about and not only in how they settle. The study can't separate the two.</li>
     <li>The date of 1 August is rough. The count was poor from the start of the war, no estimate covers July on its own, and one study with corrected counts for all ships shows no break at that date.</li>
     <li>There are only 15 PortWatch contracts, all on the same question with different deadlines, from one war.</li>
-    <li>One of seven feasibility checks failed on the first run. Its wording was corrected before any odds had been compared with oil returns. The oil series also has faults that the corrected check does not cover. If they counted, the check would have failed. The paper's appendix has the details.</li>
-    <li>Four separate Claude sessions checked the finished work. They found one error in the code, which was corrected and changed no conclusion, and weaknesses in the oil and odds data. With those removed, the change in the gap after 1 August is 0.037 instead of 0.028 (p = 0.062 instead of 0.14), which still does not pass. If extreme changes in the odds are not cut, a gap of 0.040 can no longer be ruled out: the interval is −0.010 to 0.060. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>.</li>
+    <li>One of seven feasibility checks failed on the first run. Its wording was corrected before any odds had been compared with oil returns. If steps that jump between contract months count as missing, the Brent check gives 87.0%, below its 90% limit. The paper's appendix has the details.</li>
+    <li>Four separate Claude sessions checked the finished work. They found one error in the code, which was corrected and changed no conclusion, and weaknesses in the oil and odds data. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>.</li>
+    <li>With those weaknesses removed, the change in the gap after 1 August is 0.037 (p = 0.062, or 0.12 after the correction for two tests). As registered it is 0.028 (p = 0.14, or 0.28). Neither passes. In other versions of the registered test the change nearly disappears: 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, and 0.002 when only the starting price must be usable. It turns negative (−0.014) without winsorising, that is, when extreme odds changes are kept as they are.</li>
+    <li>Without winsorising, a gap of 0.040 over the whole period can no longer be ruled out: the interval is −0.010 to 0.060.</li>
     <li>The contracts were chosen by their lifetime volume, which was not known while they traded. Nothing here is trading advice.</li>
   </ul>
   <h3>Data</h3>

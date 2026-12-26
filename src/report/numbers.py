@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from src.fetch.cache import ROOT
+from src.model.estimator import holm
 
 LOAD = lambda n: json.loads((ROOT / f"results/{n}.json").read_text())
 
@@ -29,6 +30,11 @@ def ci(lo, hi, d=3):
     return f"{f(lo, d)} to {f(hi, d)}"
 
 
+def two(e) -> float:
+    """Calibrated p-value of the change after the break, after Holm's correction for the two tests."""
+    return float(holm([e["p1"], e["p2_calibrated"]])[1])
+
+
 def numbers() -> dict[str, str]:
     m, r, v, c = LOAD("main"), LOAD("robustness"), LOAD("favar"), LOAD("forecast")
     g, gs = LOAD("gate/power"), LOAD("gate/power_start_only")
@@ -38,7 +44,7 @@ def numbers() -> dict[str, str]:
     for k, e in (("Main", M), ("Match", X)):
         N |= {f"{k}HoneEst": f(e["theta1"]), f"{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"{k}HoneP": p(e["p1"]),
               f"{k}HoneHolm": p(e["p1_holm"]), f"{k}HtwoEst": f(e["b2"]), f"{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"{k}HtwoP": p(e["p2"]),
-              f"{k}HtwoCal": p(e["p2_calibrated"]), f"{k}HtwoHolm": p(e["p2_holm"]), f"{k}Steps": f"{e['steps']}",
+              f"{k}HtwoCal": p(e["p2_calibrated"]), f"{k}HtwoHolm": p(two(e)), f"{k}Steps": f"{e['steps']}",
               f"{k}Early": f"{e['steps_early']}", f"{k}Late": f"{e['steps_late']}", f"{k}Rows": f"{e['rows']:,}",
               f"{k}Pw": f"{e['contracts_pw']}", f"{k}Pol": f"{e['contracts_pol']}", f"{k}Contracts": f"{e['contracts_pw'] + e['contracts_pol']}"}
     N |= {"MainHoneHigh": f(M["theta1_hi"]), "MainHoneLow": f(M["theta1_lo"]), "MainHtwoHigh": f(M["b2_hi"])}
@@ -59,7 +65,7 @@ def numbers() -> dict[str, str]:
                  ("start_only", "Start"), ("darkness", "Dark"), ("extra", "Extra"), ("break_september", "Sept"), ("lead_lag", "LeadLag")):
         e = R[n]
         N |= {f"Rob{k}Hone": f(e["theta1"]), f"Rob{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"Rob{k}HoneP": p(e["p1"]), f"Rob{k}Htwo": f(e["b2"]),
-              f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}Steps": f"{e['steps']}"}
+              f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoHolm": p(two(e)), f"Rob{k}Steps": f"{e['steps']}"}
     N |= {"RobLagCoef": f(R["lead_lag"]["pw_r_lag"]), "RobLeadCoef": f(R["lead_lag"]["pw_r_lead"])}
     t1, b2 = [x["theta1"] for x in r["variants"]], [x["b2"] for x in r["variants"]]
     N |= {"RobN": f"{len(t1)}", "RobHoneMin": f(min(t1)), "RobHoneMax": f(max(t1)), "RobHtwoMin": f(min(b2)), "RobHtwoMax": f(max(b2)),
@@ -87,11 +93,13 @@ def numbers() -> dict[str, str]:
           "GapLate": f(q["late_gap"]["est"]), "GapLateCI": ci(q["late_gap"]["lo"], q["late_gap"]["hi"]), "GapSixShare": f"{100 * S['gap 0.4 vs 0.2']['h1_mean'] / -Y['est']:.0f}",
           "ShareFamGone": pct(sum(n for k, n in fam["early"].items() if k not in fam["late"]) / e, 0),
           "ShareFamLate": pct(sum(fam["late"][k] for k in new) / l, 0), "ShareFamLateBefore": pct(sum(fam["early"].get(k, 0) for k in new) / e, 0)}
-    q, w = LOAD("after_replication"), LOAD("after_timing")
+    q, w, j = LOAD("after_replication"), LOAD("after_timing"), LOAD("gate/jumps_as_missing")
+    N |= {"GthreeSteps": f"{j['steps']}", "GthreeStrictN": f"{j['without_jumps']}", "GthreeStrict": pct(j["without_jumps_share"]),
+          "GthreeAllN": f"{j['without_all']}", "GthreeAll": pct(j["without_all_share"])}
     for e, k in ((q["not_winsorised"], "Raw"), (q["after_listed_start"], "Listed"), (w["main"]["both"], "Fix"), (w["main"]["late_prices_dropped"], "Ontime"),
                  (w["main"]["missed_changes_dropped"], "Missed")):
         N |= {f"Rob{k}Hone": f(e["theta1"]), f"Rob{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"Rob{k}HoneP": p(e["p1"]), f"Rob{k}Htwo": f(e["b2"]),
-              f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoP": p(e["p2"]), f"Rob{k}Steps": f"{e['steps']}"}
+              f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoHolm": p(two(e)), f"Rob{k}HtwoP": p(e["p2"]), f"Rob{k}Steps": f"{e['steps']}"}
     N |= {"RobRawHoneHigh": f(q["not_winsorised"]["theta1_hi"]), "RobRawRows": f"{q['winsorised_rows']}", "RobListedRows": f"{q['prices_before_start']['rows']}",
           "RobStaleEarly": pct(q["share_unchanged"]["portwatch_early"], 0), "RobStaleLate": pct(q["share_unchanged"]["portwatch_late"], 0),
           "TimeLate": f"{w['late_prices']['late']}", "TimePoints": f"{w['late_prices']['points']:,}", "TimeWorst": f"{sum(w['late_prices']['worst'].values())}"}

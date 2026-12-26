@@ -2,9 +2,13 @@
 
 Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. From 1 August PortWatch saw about 7% of the tankers implied by published estimates. This project tests whether the odds that settled on the count followed the oil price less closely.
 
-**No difference was found. The test would have found a gap of the size in G6 about 9 times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is 0.040 in log-odds per standard deviation of the 12-hour Brent return. The estimate is 0.003 (95% interval −0.020 to 0.026). The change after 1 August is 0.028 (−0.019 to 0.075, p = 0.14). The political odds alone move by −0.064.
+**No difference was found. The test would have found a gap of the size in G6 about 9 times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is 0.040 in log-odds per standard deviation of the 12-hour Brent return. The estimate is 0.003 (95% interval −0.020 to 0.026). The change after 1 August is 0.028 (−0.019 to 0.075, p = 0.14, or 0.28 after the correction for two tests). The political odds alone move by −0.064.
 
-The test for a change after 1 August is weak. Both groups followed oil so loosely by then that it would have found even a complete loss of the PortWatch group's response in only 44% of samples. That question stays open. After separate Claude sessions had checked the work, two further limits were added: without the cut on extreme odds changes a gap of 0.040 is no longer excluded (−0.010 to 0.060), and with faults in the oil and odds data removed the change after 1 August comes closer to passing (0.037, p = 0.062).
+The test for a change after 1 August is weak. Both groups followed oil so loosely by then that it would have found even a complete loss of the PortWatch group's response in only 44% of samples. That question stays open.
+
+Separate Claude sessions then checked the work and found faults in the oil and odds data. With those removed, the change after 1 August is 0.037 (p = 0.062, or 0.12 after the correction for two tests), which does not pass. In other versions of the registered test the change nearly disappears: 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, and 0.002 when only the starting price must be usable. It turns negative (−0.014) without winsorising, that is, when extreme odds changes are kept as they are. A gap of 0.040 over the whole period is then no longer excluded either (−0.010 to 0.060).
+
+If steps that jump between contract months count as missing, the Brent check gives 87.0%, below its 90% limit.
 
 The main caveat: the two groups are about different events, not only different settlement sources.
 

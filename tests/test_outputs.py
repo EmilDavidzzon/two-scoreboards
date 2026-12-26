@@ -8,7 +8,7 @@ import subprocess
 import pytest
 
 from src.fetch.cache import ROOT
-from src.report.numbers import numbers
+from src.report.numbers import numbers, p, two
 from src.report.site import fill, rows
 from src.report.tables import tex
 
@@ -71,3 +71,28 @@ def test_pdf_has_the_current_numbers():
     t = re.sub(r"\s+", " ", t)
     for k in ("MainHoneEst", "MainHoneCI", "MainHtwoCI", "YardEst", "GapSix", "VarOnePolCI", "FcBestFive", "RobWtiHtwo", "PlaceboShare"):
         assert N[k] in t, k
+
+
+def test_the_change_after_august_always_has_both_p_values():
+    """Wherever a text gives the p-value of H2, the value after the correction for two tests stands next to it."""
+    m = json.loads((ROOT / "results/main.json").read_text())["main"]
+    assert abs(two(m) - m["p2_holm"]) < 1e-12
+    files = [*(ROOT / "report/sections").glob("*.tex"), ROOT / "src/report/templates/README.md", ROOT / "src/report/templates/index.html"]
+    seen = 0
+    for path in files:
+        text = path.read_text()
+        for x in re.finditer(r"(\w+Htwo)Cal\b", text):
+            seen += 1
+            assert x[1] + "Holm" in text[x.end():x.end() + 40], (path.name, x[0])
+    assert seen >= 10
+
+
+def test_the_dashboard_rounds_like_the_paper():
+    """The page rounds the values in results.json itself. It must arrive at the numbers in the paper's tables."""
+    site = json.loads((ROOT / "site/data/results.json").read_text())
+    main, rob = [json.loads((ROOT / f"results/{x}.json").read_text()) for x in ("main", "robustness")]
+    raw = [main["main"], main["matched"], *rob["variants"]]
+    assert len(raw) == len(site["tests"])
+    for e, s in zip(raw, site["tests"]):
+        assert [f"{x:.3f}" for x in s["h1"] + s["h2"]] == [f"{e[k]:.3f}" for k in ("theta1", "theta1_lo", "theta1_hi", "b2", "b2_lo", "b2_hi")], s["name"]
+        assert [p(x) for x in (s["h1_p"], s["h2_p"], s["h2_two"])] == [p(x) for x in (e["p1"], e["p2_calibrated"], two(e))], s["name"]

@@ -14,7 +14,7 @@ from src.fetch.cache import ROOT
 from src.fetch.portwatch import daily as portwatch_daily
 from src.gate.coverage import panel
 from src.report.figures import LABEL, index_series
-from src.report.numbers import LOAD, numbers
+from src.report.numbers import LOAD, numbers, two
 
 SITE, DERIVED = ROOT / "site", ROOT / "data/derived"
 RULES = {
@@ -28,7 +28,8 @@ RULES = {
 EVENTS = [("2026-04-07", "Two-week ceasefire"), ("2026-06-14", "US and Iran announce an agreement"), ("2026-07-13", "US blockade reinstated"), ("2026-08-01", "Tankers mostly invisible from here")]
 
 
-def r(x, d=4):
+def r(x, d=7):
+    """Seven decimals, so that the page rounds once, when it shows a number."""
     return None if x is None or not np.isfinite(x) else round(float(x), d)
 
 
@@ -39,24 +40,24 @@ def dump(name, obj):
 
 def export():
     q, b = index_series(), spot()["2026-03-10":"2026-11-25"]
-    dump("index", dict(dates=[f"{t:%Y-%m-%d}" for t in q.index], political=[r(x, 1) for x in q.pol], portwatch=[r(x, 1) for x in q.pw],
+    dump("index", dict(dates=[f"{t:%Y-%m-%d}" for t in q.index], political=[r(x, 4) for x in q.pol], portwatch=[r(x, 4) for x in q.pw],
                        brent=dict(dates=[f"{t:%Y-%m-%d}" for t in b.index], usd=[r(x, 2) for x in b]), events=EVENTS))
     w = portwatch_daily().set_index("date")
     s = w.n_tanker.rolling(7).mean()["2026-02-01":"2026-11-30"]
     v = pd.read_csv(ROOT / "results/gate/visibility.csv").sort_values(["start", "end"])
-    dump("visibility", dict(dates=[f"{t:%Y-%m-%d}" for t in s.index], visible=[r(x, 2) for x in s],
-                            estimates=[dict(publisher=e.publisher, start=e.start, end=e.end, tankers=r(e.estimated, 1), visible=r(e.visible, 1), share=r(e.share, 3), ratio=r(e.ratio, 3),
+    dump("visibility", dict(dates=[f"{t:%Y-%m-%d}" for t in s.index], visible=[r(x, 4) for x in s],
+                            estimates=[dict(publisher=e.publisher, start=e.start, end=e.end, tankers=r(e.estimated, 4), visible=r(e.visible, 4), share=r(e.share, 6), ratio=r(e.ratio, 6),
                                             source=e.source) for e in v.itertuples()]))
     m, rb, f, fc = LOAD("main"), LOAD("robustness"), LOAD("favar"), LOAD("forecast")
-    est = lambda e: dict(h1=[r(e[k]) for k in ("theta1", "theta1_lo", "theta1_hi")], h1_p=r(e["p1"]), h2=[r(e[k]) for k in ("b2", "b2_lo", "b2_hi")], h2_p=r(e["p2_calibrated"]), steps=e["steps"])
+    est = lambda e: dict(h1=[r(e[k]) for k in ("theta1", "theta1_lo", "theta1_hi")], h1_p=r(e["p1"]), h2=[r(e[k]) for k in ("b2", "b2_lo", "b2_hi")], h2_p=r(e["p2_calibrated"]), h2_two=r(two(e)), steps=e["steps"])
     dump("results", dict(
         arms={a: {k: [r(m["arms"][a][k][z]) for z in ("est", "lo", "hi")] for k in ("early", "late")} for a in ("political", "portwatch")},
         tests=[dict(name="Main test", **est(m["main"])), dict(name="Matched version", **est(m["matched"]))] + [dict(name=LABEL[x["name"]], **est(x)) for x in rb["variants"]],
         placebo=dict(dates=[d[:10] for d in rb["placebo"]["dates"]], b2=[r(x) for x in rb["placebo"]["b2"]], estimate=r(rb["placebo"]["estimate"])),
-        favar=[dict(name=n, prob=r(f["main"][k]["prob_h3"], 3), **{a: [r(100 * f["main"][k][f"fevd_{z}"][c][9], 2) for c in ("median", "lo90", "hi90")] for a, z in (("political", "pol"), ("portwatch", "pw"))})
+        favar=[dict(name=n, prob=r(f["main"][k]["prob_h3"]), **{a: [r(100 * f["main"][k][f"fevd_{z}"][c][9]) for c in ("median", "lo90", "hi90")] for a, z in (("political", "pol"), ("portwatch", "pw"))})
                for k, n in (("political first", "Factors, political, PortWatch"), ("portwatch first", "Factors, PortWatch, political"),
                             ("odds before factors, political first", "Political, PortWatch, factors"), ("odds before factors, portwatch first", "PortWatch, political, factors"))],
-        forecast=[dict(target=x["target"], model=x["model"], days=x["test_days"], r2=[r(100 * x[f"r2_{s_}"], 2) for s_ in "ABC"],
+        forecast=[dict(target=x["target"], model=x["model"], days=x["test_days"], r2=[r(100 * x[f"r2_{s_}"]) for s_ in "ABC"],
                        p=[r(x["B_vs_A"]["cw_p_holm"]), r(x["C_vs_B"]["cw_p_holm"])]) for x in fc["table"]]))
     p = panel(eligible_only=False)
     c = [x for x in yaml.safe_load((ROOT / "config/contracts.yaml").read_text())]

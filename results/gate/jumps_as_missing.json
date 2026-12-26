@@ -1,0 +1,10 @@
+{
+ "steps": 316,
+ "covered": 302,
+ "covered_share": 0.9556962025316456,
+ "without_jumps": 275,
+ "without_jumps_share": 0.870253164556962,
+ "found_later": 3,
+ "without_all": 272,
+ "without_all_share": 0.8607594936708861
+}

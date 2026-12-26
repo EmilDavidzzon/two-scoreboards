@@ -9,7 +9,7 @@ import yaml
 from src.fetch.cache import ROOT
 from src.fetch.daily_panel import PANEL
 from src.report.figures import LABEL, all_figures
-from src.report.numbers import LOAD, ci, f, numbers, p, pct
+from src.report.numbers import LOAD, ci, f, numbers, p, pct, two
 
 OUT = ROOT / "report/generated"
 MODEL = {"Ridge": "Ridge", "ElasticNet": "Elastic net", "RandomForest": "Random forest", "HistGradientBoosting": "Boosting"}
@@ -44,22 +44,22 @@ def results():
     for lab, e in (("", M),) :
         rows += [["H1: average gap", f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), p(e["p1_holm"]), f"{e['steps']}"],
                  ["H2: change in the gap", f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(e["p2_holm"]), f"{e['steps']}"]]
-    rows += [mid("Matched version", 6), ["H1: average gap", f(X["theta1"]), ci(X["theta1_lo"], X["theta1_hi"]), p(X["p1"]), "", f"{X['steps']}"],
-             ["H2: change in the gap", f(X["b2"]), ci(X["b2_lo"], X["b2_hi"]), p(X["p2_calibrated"]), "", f"{X['steps']}"]]
+    rows += [mid("Matched version", 6), ["H1: average gap", f(X["theta1"]), ci(X["theta1_lo"], X["theta1_hi"]), p(X["p1"]), p(X["p1_holm"]), f"{X['steps']}"],
+             ["H2: change in the gap", f(X["b2"]), ci(X["b2_lo"], X["b2_hi"]), p(X["p2_calibrated"]), p(two(X)), f"{X['steps']}"]]
     write("tab_main", "lrrrrr", "Test & Estimate & 95\\% interval & $p$ & Holm $p$ & Steps", rows)
     rows = []
     for a, n in (("political", "Political"), ("portwatch", "PortWatch")):
         e, l = A[a]["early"], A[a]["late"]
         rows.append([n, f(e["est"]), ci(e["lo"], e["hi"]), f(l["est"]), ci(l["lo"], l["hi"])])
     write("tab_arms", "lrrrr", "Contracts & Before 1 August & 95\\% interval & From 1 August & 95\\% interval", rows)
-    row = lambda n, e: [n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), f"{e['steps']}"]
-    write("tab_robust", "lrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Steps",
+    row = lambda n, e: [n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(two(e)), f"{e['steps']}"]
+    write("tab_robust", "lrrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Holm $p$ & Steps",
           [row("Main test", M), row("Matched version", X)] + [row(LABEL[x["name"]], x) for x in r["variants"]])
     q = {c["id"]: c["question"] for c in yaml.safe_load((ROOT / "config/contracts.yaml").read_text())}
     loo = sorted(r["leave_one_out"], key=lambda x: (x["arm"] != "portwatch", q[x["id"]]))
-    write("tab_loo", "p{9.6cm}rrrr", "Contract left out & H1 & $p$ & H2 & $p$",
-          [[q[x["id"]], f(x["theta1"]), p(x["p1"]), f(x["b2"]), p(x["p2_calibrated"])] for x in loo], True,
-          "The main test with one contract left out at a time. $p$ for H2 is calibrated.", "tab:loo", r"\footnotesize")
+    write("tab_loo", "p{8.6cm}rrrrr", "Contract left out & H1 & $p$ & H2 & $p$ & Holm $p$",
+          [[q[x["id"]], f(x["theta1"]), p(x["p1"]), f(x["b2"]), p(x["p2_calibrated"]), p(two(x))] for x in loo], True,
+          "The main test with one contract left out at a time. $p$ for H2 is calibrated, and Holm $p$ is the same value after the correction for two tests.", "tab:loo", r"\footnotesize")
 
 
 def checks():
@@ -67,8 +67,8 @@ def checks():
     V = (("Registered test", a["registered"]), ("Without steps that use late odds prices", a["late_prices_dropped"]),
          ("Without the four missed changes of delivery month", a["missed_changes_dropped"]), ("Without either", a["both"]),
          ("Without prices stamped before the contract's listed start", b["after_listed_start"]), ("Odds changes not winsorised", b["not_winsorised"]))
-    rows = [[n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), e["steps"]] for n, e in V]
-    write("tab_checks", "lrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Steps", rows)
+    rows = [[n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(two(e)), e["steps"]] for n, e in V]
+    write("tab_checks", "lrrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Holm $p$ & Steps", rows)
 
 
 def contracts():

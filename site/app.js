@@ -259,8 +259,8 @@ async function main() {
     intervals($(id), { rows: res.tests.map((t) => ({ name: t.name, marks: [{ v: t[key], color: t.name === "Main test" ? INK : MUTED, shape: "circle", name }] })), min, max, tick: 2, digits: 3, band: "95% interval", rowGap: 12,
       axis: "Log-odds per unit of return. Above zero: PortWatch odds respond less", axisShort: "Above zero: PortWatch odds respond less", label: `The ${name} in the main test and twelve other versions, with 95 percent intervals.` });
   const pv = (x) => (x <= 0.0005 ? "0.0005" : num(x, x < 0.1 ? 3 : 2));
-  table("t-tests", ["Version", "Average gap", "95% interval", "p", "Change after the break", "95% interval", "p", "Steps"],
-    res.tests.map((t) => [t.name, num(t.h1[0]), `${num(t.h1[1])} to ${num(t.h1[2])}`, pv(t.h1_p), num(t.h2[0]), `${num(t.h2[1])} to ${num(t.h2[2])}`, pv(t.h2_p), t.steps]));
+  table("t-tests", ["Version", "Average gap", "95% interval", "p", "Change after the break", "95% interval", "p", "p after the correction for two tests", "Steps"],
+    res.tests.map((t) => [t.name, num(t.h1[0]), `${num(t.h1[1])} to ${num(t.h1[2])}`, pv(t.h1_p), num(t.h2[0]), `${num(t.h2[1])} to ${num(t.h2[2])}`, pv(t.h2_p), pv(t.h2_two), t.steps]));
   dots($("c-placebo"), { points: res.placebo.dates.map((d, i) => [day(d), res.placebo.b2[i]]), real: [aug, res.placebo.estimate], from: day("2026-05-10"), to: day("2026-10-25"), max: 0.065,
     label: "Estimated change in the gap when the break is placed on 200 random dates, with 1 August in the middle of the cloud." });
 

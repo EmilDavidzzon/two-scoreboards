@@ -9,7 +9,7 @@ Seven checks had to pass before any result was computed. The full reports are in
 
 \textbf{No odds had been compared with the real order of oil returns when the first run failed or when the correction was made.}
 
-\paragraph{A weakness that remains.} The oil series jumps between delivery months, as described in Section~\ref{sec:data}. A step that starts on one delivery month and ends on another has a price at both ends and so counts as covered. If such steps counted as missing, the share would be 275 of 316, or 87.0\%, and the check would fail. This was found before the registration and is stated there. The corrected definition was kept as it was worded, and the steps in question have no return in the main test.
+\paragraph{A weakness that remains.} The oil series jumps between delivery months, as described in Section~\ref{sec:data}. A step that starts on one delivery month and ends on another has a price at both ends and so counts as covered. If such steps counted as missing, the share would be \GthreeStrictN{} of \GthreeSteps, or \GthreeStrict\%, and the check would fail. This was found before the registration and is stated there. The corrected definition was kept as it was worded, and the steps in question have no return in the main test. With the changes of delivery month found after the results, the share would be \GthreeAllN{} of \GthreeSteps, or \GthreeAll\%.
 
 \paragraph{The other checks.} There were 15 PortWatch and 68 political contracts against thresholds of 12 and 40; 316 steps with usable odds in both groups against 280; a visibility ratio after 1 August of a quarter of the earlier one against a threshold of a half; no earlier test of the question; and the power reported in Table~\ref{tab:power}.
 
@@ -61,7 +61,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 
 \begin{table}[H]
 \centering
-\caption{Registered variants of the main test. H1 is the average gap and H2 the change after the break. $p$ for H2 is one-sided and calibrated. In the row ``Visibility ratio for Late'' H2 is per unit of the log ratio.}
+\caption{Registered variants of the main test. H1 is the average gap and H2 the change after the break. $p$ for H2 is one-sided and calibrated, and Holm $p$ is the same value after the correction for two tests. In the row ``Visibility ratio for Late'' H2 is per unit of the log ratio.}
 \label{tab:robust}
 \widetable{tab_robust}
 \end{table}
