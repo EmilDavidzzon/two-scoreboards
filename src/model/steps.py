@@ -14,6 +14,9 @@ ICE_EXPIRY = ["2026-02-27", "2026-03-31", "2026-04-30", "2026-05-29", "2026-06-3
               "2026-09-30", "2026-10-30", "2026-11-30"]
 
 
+# Last trading day of NYMEX WTI futures: three business days before the 25th of the month before delivery.
+NYMEX_EXPIRY = ["2026-02-20", "2026-03-20", "2026-04-21", "2026-05-19", "2026-06-22", "2026-07-21", "2026-08-20",
+                "2026-09-22", "2026-10-20", "2026-11-20"]
 SWITCH = 0.02   # an hourly move this large that the other crude does not share is read as a change of contract month
 
 
@@ -30,10 +33,11 @@ def contract_switches(symbol: str = "BZ_F", other: str = "CL_F", size: float = S
     return gap[(d.a.abs() > size) & (gap.abs() > size) & (np.sign(gap) == np.sign(d.a))]
 
 
-def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", drop_switches: bool = True) -> pd.DataFrame:
+def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", switches: str = "drop") -> pd.DataFrame:
     """Steps between successive points with a price. Closed periods are merged into the next open step.
 
-    Steps around an expiry, and steps that start and end on different contract months, have no return.
+    Steps around an expiry have no return. Steps that start and end on different contract months have none either
+    with switches="drop", keep it with "keep", and get the other crude's move in the flagged hours with "adjust".
     """
     b = bars(symbol)
     grid = pd.date_range(pd.Timestamp("2026-02-03", tz="UTC"), S1, freq=points)
@@ -44,12 +48,13 @@ def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", dr
     s["switch"] = np.abs(net) > SWITCH
     s["ret_adj"] = s.ret - net     # the flagged hours get the other crude's move
     roll = np.zeros(len(s), bool)
-    for d in ICE_EXPIRY:
+    for d in ICE_EXPIRY if symbol == "BZ_F" else NYMEX_EXPIRY:
         close = pd.Timestamp(d, tz="UTC") + pd.Timedelta(hours=19, minutes=30)   # settlement on the last trading day
         nxt = close + pd.Timedelta(hours=24)
         roll |= ((s.t0 < nxt) & (s.t1 > close)).to_numpy()
     s["roll"] = roll
-    r = s.ret.where(~(s.roll | (s.switch & drop_switches)))
+    base = s.ret_adj if switches == "adjust" else s.ret
+    r = base.where(~(s.roll | (s.switch & (switches == "drop"))))
     v = np.full(len(s), np.nan)
     var = np.nanvar(r[:20])
     for i in range(len(s)):
@@ -61,7 +66,7 @@ def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", dr
     return s[(s.t0 >= S0) & (s.t1 <= S1)].reset_index(drop=True)
 
 
-def odds_panel(p: pd.DataFrame, windows: pd.DataFrame, volume: dict, both_ends: bool = True) -> pd.DataFrame:
+def odds_panel(p: pd.DataFrame, windows: pd.DataFrame, volume: dict, both_ends: bool = True, late_from=BREAK) -> pd.DataFrame:
     """One row per contract and step window (t0, t1) with a usable price. Uses only the timing of `windows`."""
     a = p[["id", "arm", "family", "t", "price", "days", "usable"]].rename(columns={"t": "t0"})
     e = p[["id", "t", "price", "usable"]].rename(columns={"t": "t1", "price": "price1", "usable": "usable1"})
@@ -73,7 +78,7 @@ def odds_panel(p: pd.DataFrame, windows: pd.DataFrame, volume: dict, both_ends: 
     q = d.dy.quantile([0.01, 0.99])
     d["dy"] = d.dy.clip(q.iloc[0], q.iloc[1])
     d["pw"] = (d.arm == "portwatch").astype(float)
-    d["late"] = (d.t0 >= BREAK).astype(float)
+    d["late"] = (d.t0 >= late_from).astype(float)
     d["z_lo"] = lo(d.price).abs()
     d["z_days"] = np.log(d.days)
     d["z_vol"] = np.log(d.id.map(volume))

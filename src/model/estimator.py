@@ -13,7 +13,7 @@ NAMES = ["pw_late", "r_pw", "r_pw_late", "z_lo", "z_days"] + [f"r_{z}" for z in 
 
 
 class Design:
-    """Fixed parts of the design. `d` must hold only steps where both arms are present."""
+    """Fixed parts of the design. Steps with only one arm are dropped. A column `w` replaces the equal arm weights."""
 
     def __init__(self, d: pd.DataFrame):
         both = d.groupby("step").pw.agg(["min", "max"])
@@ -23,7 +23,7 @@ class Design:
         self.T, self.n = len(self.steps), len(d)
         ids, self.c = np.unique(d.id, return_inverse=True)
         self.C = np.eye(len(ids))[self.c]
-        w = 1 / d.groupby(["step", "arm"]).id.transform("size").to_numpy(float)
+        w = d.w.to_numpy(float) if "w" in d else 1 / d.groupby(["step", "arm"]).id.transform("size").to_numpy(float)
         self.w = w
         self.wsum = np.bincount(self.s, w)
         self.pw, self.late = d.pw.to_numpy(), d.late.to_numpy()
@@ -38,15 +38,16 @@ class Design:
             out[:, j] = X[:, j] - (np.bincount(self.s, self.w * X[:, j]) / self.wsum)[self.s]
         return out
 
-    def regressors(self, r_t):
+    def regressors(self, r_t, others=()):
+        """`others` are further step series (a lead and a lag of the oil return), each interacted with the PortWatch arm."""
         r = r_t[self.s]
         X = np.column_stack([self.pw * self.late, r * self.pw, r * self.pw * self.late, self.z[:, :2],
                              r[:, None] * self.z, (r * self.late)[:, None] * self.z])
-        return np.column_stack([X, self.C])
+        return np.column_stack([X] + [o[self.s] * self.pw for o in others] + [self.C])
 
-    def crossproducts(self, r_t, Y):
+    def crossproducts(self, r_t, Y, others=()):
         """Per-step X'WX and X'WY after step demeaning."""
-        X = self.demean(self.regressors(r_t))
+        X = self.demean(self.regressors(r_t, others))
         Y = self.demean(Y)
         k, m = X.shape[1], Y.shape[1]
         A, B = np.zeros((self.T, k, k)), np.zeros((self.T, k, m))
@@ -75,9 +76,9 @@ def solve(A, B):
     return np.linalg.solve(A + ridge, B)
 
 
-def fit(design: Design, r_t, Y, counts=None):
+def fit(design: Design, r_t, Y, counts=None, others=()):
     """Point estimates (k x m) and, with counts, bootstrap estimates of the first three coefficients (draws x 3 x m)."""
-    A, B = design.crossproducts(r_t, Y)
+    A, B = design.crossproducts(r_t, Y, others)
     k, m = A.shape[1], B.shape[2]
     b = solve(A.sum(0), B.sum(0))
     if counts is None:
@@ -94,3 +95,40 @@ def h1_h2(b, bs, mean_late):
     p1 = (1 + (np.abs(th1s - th1) >= np.abs(th1)).sum(0)) / n
     p2 = (1 + ((bs[:, 2] - b[2]) >= b[2]).sum(0)) / n
     return th1, p1, b[2], p2
+
+
+def grouped_bootstrap(X, y, w, step, counts):
+    """Weighted least squares without step effects, with the same bootstrap over steps. Returns estimates and draws."""
+    T, k = counts.shape[1], X.shape[1]
+    A, B = np.zeros((T, k * k)), np.zeros((T, k))
+    xx = (X[:, :, None] * X[:, None, :] * w[:, None, None]).reshape(len(X), -1)
+    np.add.at(A, step, xx)
+    np.add.at(B, step, X * (w * y)[:, None])
+    b = solve(A.sum(0).reshape(k, k), B.sum(0)[:, None])[:, 0]
+    return b, solve((counts @ A).reshape(-1, k, k), (counts @ B)[..., None])[..., 0]
+
+
+def p_two_sided(est, draws):
+    return float((1 + (np.abs(draws - est) >= abs(est)).sum()) / (len(draws) + 1))
+
+
+def interval(est, draws, level=0.95):
+    """Symmetric interval that agrees with the two-sided p-value."""
+    h = float(np.quantile(np.abs(draws - est), level))
+    return float(est - h), float(est + h)
+
+
+def holm(p):
+    """Holm-adjusted p-values, in the order given."""
+    p = np.asarray(p, float)
+    o, m = np.argsort(p), len(p)
+    adj = np.minimum(1, np.maximum.accumulate((m - np.arange(m)) * p[o]))
+    out = np.empty(m)
+    out[o] = adj
+    return out
+
+
+def calibrated(p, null):
+    """Rank of a bootstrap p-value among simulated p-values without a gap."""
+    null = np.asarray(null)
+    return float((1 + (null <= p).sum()) / (len(null) + 1))
