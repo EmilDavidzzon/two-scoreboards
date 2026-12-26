@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 
 from src.fetch.cache import ROOT
-from src.fetch.portwatch import daily as portwatch_daily
 
 LOAD = lambda n: json.loads((ROOT / f"results/{n}.json").read_text())
 
@@ -83,7 +82,7 @@ def numbers() -> dict[str, str]:
     N |= {"VisEarly": pct(e.ratio.mean(), 0), "VisLate": pct(l.ratio.mean(), 0), "VisEarlyR": f(e.ratio.mean()), "VisLateR": f(l.ratio.mean()), "VisN": f"{len(vis)}",
           "VisNEarly": f"{len(e)}", "VisNLate": f"{len(l)}"}
     N |= {"ShareLateMin": pct(l.share.min(), 0), "ShareLateMax": pct(l.share.max(), 0)}
-    w = portwatch_daily().set_index("date")
+    w = pd.read_csv(ROOT / "data/derived/portwatch_hormuz.csv", index_col="date", parse_dates=True)
     base, war = w["2025-02-28":"2026-02-27"], w["2026-03-01":"2026-11-25"]
     N |= {"TankBase": f(base.n_tanker.mean(), 1), "TransitBase": f(base.n_total.mean(), 1), "MaxWeek": f(w.n_total.rolling(7).mean()["2026-03-08":"2026-11-25"].max(), 1),
           "TankLate": f(war["2026-08-01":].n_tanker.mean(), 1), "TankEarly": f(war[:"2026-07-31"].n_tanker.mean(), 1)}
@@ -105,6 +104,7 @@ def numbers() -> dict[str, str]:
         N |= {f"Lp{b}": f(lp[a]["est"][9], 1), f"Lp{b}CI": f"{f(lp[a]['lo90'][9], 1)} to {f(lp[a]['hi90'][9], 1)}"}
     # forecasts
     T, F = c["table"], c["family"]
+    N["FcTotalPass"] = f"{F['odds_help'] + F['portwatch_helps']}"
     N |= {"FcTests": f"{F['tests']}", "FcHalf": f"{F['tests'] // 2}", "FcOdds": f"{F['odds_help']}", "FcPw": f"{F['portwatch_helps']}", "FcOddsEvery": f"{F['odds_help_every']}",
           "FcPwEvery": f"{F['portwatch_helps_every']}", "FcBeatA": f"{F['beats_benchmark']['A']}", "FcBeatB": f"{F['beats_benchmark']['B']}", "FcBeatC": f"{F['beats_benchmark']['C']}",
           "FcModels": f"{len(T)}", "FcDaysOne": f"{T[0]['test_days']}", "FcDaysFive": f"{next(x for x in T if x['target'] == 'r5')['test_days']}",

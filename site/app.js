@@ -123,7 +123,7 @@ function lines(box, o) {
     (o.events || []).forEach(([d], i) => {
       const x = X(day(d));
       el("line", { x1: x, x2: x, y1: T, y2: H - B, stroke: MUTED, "stroke-dasharray": "2 3" }, svg);
-      if (o.eventNumbers) { el("circle", { cx: x, cy: T, r: 9, fill: PAPER, stroke: MUTED }, svg); el("text", { x, y: T + 4, "text-anchor": "middle", class: "strong" }, svg, i + 1); }
+      if (o.eventNumbers) { el("circle", { cx: x, cy: T - 13, r: 9, fill: PAPER, stroke: MUTED }, svg); el("text", { x, y: T - 9, "text-anchor": "middle", class: "strong" }, svg, i + 1); }
     });
     for (const b of o.bars || []) {
       const y = Y(b.value), x0 = X(day(b.start)), x1 = Math.max(X(day(b.end) + DAY), x0 + 3);
@@ -164,14 +164,15 @@ function intervals(box, o) {
     const [p, svg, tip] = frame(plot, w, H, o.label), X = (v) => L + (v - o.min) / (o.max - o.min) * (w - L - R);
     for (const v of ticks(o.min, o.max, narrow ? 3 : 5)) {
       el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: RULE }, svg);
-      el("text", { x: X(v), y: H - B + 16, "text-anchor": "middle" }, svg, num(v, o.tick));
+      el("text", { x: Math.max(16, Math.min(w - 14, X(v))), y: H - B + 16, "text-anchor": "middle" }, svg, num(v, o.tick));
     }
     el("text", { x: L, y: H - 6 }, svg, narrow && o.axisShort ? o.axisShort : o.axis);
     const flat = [];
     let y = T;
+    el("line", { x1: X(0), x2: X(0), y1: T, y2: H - B, stroke: INK }, svg);
     o.rows.forEach((r, i) => {
       const mid = y + (narrow ? 22 : 10);
-      el("text", { x: narrow ? L : L - 12, y: narrow ? y + 15 : y + heights[i] / 2 + 4, "text-anchor": narrow ? "start" : "end", class: "strong" }, svg, r.name);
+      el("text", { x: narrow ? L : L - 12, y: narrow ? y + 15 : y + heights[i] / 2 + 4, "text-anchor": narrow ? "start" : "end", class: "strong halo" }, svg, r.name);
       r.marks.forEach((m, k) => {
         const yy = mid + k * gap + (narrow ? 6 : gap / 2 - 2);
         el("line", { x1: X(m.v[1]), x2: X(m.v[2]), y1: yy, y2: yy, stroke: m.color, "stroke-width": 2 }, svg);
@@ -180,7 +181,6 @@ function intervals(box, o) {
       });
       y += heights[i];
     });
-    el("line", { x1: X(0), x2: X(0), y1: T, y2: H - B, stroke: INK }, svg);
     const ring = el("rect", { x: L, width: w - L - R, height: gap, fill: INK, opacity: 0.06, visibility: "hidden" }, svg);
     pick(svg, flat.length, (k) => flat[k].y, "y", (k) => {
       const f = flat[k];
@@ -228,7 +228,7 @@ async function main() {
   const from = day("2026-03-10"), to = day("2026-11-26"), aug = day("2026-08-01");
 
   const series = ["political", "portwatch"].map((k) => ({ ...ARM[k], points: ix.dates.map((d, i) => [day(d), ix[k][i]]) }));
-  lines($("c-odds"), { series, from, to, min: 0, max: 100, height: 300, top: 22, unit: "%", shade: aug, events: ix.events, eventNumbers: true,
+  lines($("c-odds"), { series, from, to, min: 0, max: 100, height: 310, top: 26, unit: "%", shade: aug, events: ix.events, eventNumbers: true,
     label: "Line chart of the two odds indices from March to November 2026. The table below has the values." });
   lines($("c-brent"), { series: [{ name: "Dated Brent, US dollars", color: INK, points: ix.brent.dates.map((d, i) => [day(d), ix.brent.usd[i]]) }], legend: false, from, to, min: 60, max: 140, height: 170,
     digits: 1, shade: aug, events: ix.events, label: "Line chart of the dated Brent spot price in dollars, March to November 2026." });
@@ -285,7 +285,7 @@ function explorer({ rules, contracts }) {
     lines(box, { series: [{ name: "Price of YES", color: ARM[c.arm].color, points: pts }], legend: false, from: pts[0][0], to: Math.max(pts[pts.length - 1][0], pts[0][0] + 2 * DAY), min: 0, max: 100, height: 240, unit: "%", digits: 1,
       when: (t) => `${nice(t)}, ${String(new Date(t).getUTCHours()).padStart(2, "0")}:00 UTC`, label: `Odds of: ${c.question} Last price ${num(pts[pts.length - 1][1], 1)} percent.` });
     const a = el("a", { href: `https://polymarket.com/market/${c.slug}`, rel: "noopener" }, null, "Full rules on Polymarket");
-    for (const [k, v] of [["Settles on", r.settles], ["Rule in short", r.rule], ["Deadline", `${c.deadline}, end of day in New York`], ["Outcome", c.outcome === "Open" ? "Not settled when the data were frozen" : c.outcome],
+    for (const [k, v] of [["Settles on", r.settles], ["Rule in short", r.rule], ["Deadline", `${nice(day(c.deadline))} ${c.deadline.slice(0, 4)}, end of day in New York`], ["Outcome", c.outcome === "Open" ? "Not settled when the data were frozen" : c.outcome],
       ["Volume", `${(c.volume / 1e6).toFixed(2)} million US dollars`], ["In the main test", c.main ? "Yes" : "No, lifetime volume below 100,000 dollars"], ["Source", a]]) {
       el("dt", {}, facts, k); const d = el("dd", {}, facts); d.append(v);
     }

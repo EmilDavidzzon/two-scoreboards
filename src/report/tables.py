@@ -57,7 +57,7 @@ def results():
           [row("Main test", M), row("Matched version", X)] + [row(LABEL[x["name"]], x) for x in r["variants"]])
     q = {c["id"]: c["question"] for c in yaml.safe_load((ROOT / "config/contracts.yaml").read_text())}
     loo = sorted(r["leave_one_out"], key=lambda x: (x["arm"] != "portwatch", q[x["id"]]))
-    write("tab_loo", "p{8.2cm}rrrr", "Contract left out & H1 & $p$ & H2 & $p$",
+    write("tab_loo", "p{9.6cm}rrrr", "Contract left out & H1 & $p$ & H2 & $p$",
           [[q[x["id"]], f(x["theta1"]), p(x["p1"]), f(x["b2"]), p(x["p2_calibrated"])] for x in loo], True,
           "The main test with one contract left out at a time. $p$ for H2 is calibrated.", "tab:loo", r"\footnotesize")
 
@@ -69,7 +69,7 @@ def contracts():
         rows.append(mid(n, 4))
         for x in sorted((x for x in c if x["arm"] == arm and x["eligible"]), key=lambda x: (x["family"], x["deadline_utc"])):
             rows.append([x["question"], x["id"], f"{pd.Timestamp(x['deadline_utc']).tz_convert('America/New_York'):%-d %b %Y}", f"{x['volume_usd'] / 1e6:.1f}"])
-    write("tab_contracts", "p{8.6cm}rrr", "Contract & Polymarket id & Deadline & Volume", rows, True,
+    write("tab_contracts", "p{9.2cm}rrr", "Contract & Polymarket id & Deadline & Volume", rows, True,
           "The 83 contracts in the main sample. Deadlines are at 23:59:59 New York time. Volume is lifetime volume in millions of US dollars on 26 December 2026.",
           "tab:contracts", r"\footnotesize")
     write("tab_panel", "lp{11cm}", "Group & Series", [[g.capitalize(), ", ".join(s for s, (h, _) in PANEL.items() if h == g)] for g in dict.fromkeys(h for h, _ in PANEL.values())])

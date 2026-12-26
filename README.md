@@ -1,5 +1,72 @@
 # Two scoreboards for one war
 
-Does it matter what a prediction market settles on? Polymarket has contracts on whether traffic through the Strait of Hormuz returns to normal, and they pay out on ship counts from AIS signals. Other contracts about the same war pay out on political events. This project tests whether the two kinds of odds follow the oil price in the same way, and whether that changed when most tankers stopped being visible to ship tracking.
+Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. By August PortWatch saw about 7% of the tankers in the strait. This project tests whether the odds that settled on the count followed the oil price less closely.
 
-The design is fixed in [PREREGISTRATION.md](PREREGISTRATION.md) before any odds are compared with oil returns. The checks that came before it are in [GATE.md](GATE.md). Results are not in yet.
+**No difference was found. The test would have found a gap of the size in G6 about 9 times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is 0.040 in log-odds per standard deviation of the 12-hour Brent return. The estimate is 0.003 (95% interval −0.020 to 0.026). The change after 1 August is 0.028 (−0.019 to 0.075, p = 0.14). The political odds alone move by −0.064.
+
+The main caveat: the two groups are about different events, not only different settlement sources.
+
+- [Dashboard](https://emildavidzzon.github.io/two-scoreboards/)
+- [Paper (PDF)](https://emildavidzzon.github.io/two-scoreboards/report.pdf)
+- [Preregistration](PREREGISTRATION.md), committed before any odds were compared with oil returns
+- [Feasibility checks](GATE.md), including the first run, which failed one check
+- [Independent checks and what they changed](docs/AUDIT.md)
+
+Two further results: surprises in the political odds do not explain more of Brent than surprises in the PortWatch-settled odds, and adding odds improved 0 of 24 forecast comparisons.
+
+## Reproduce it
+
+Python 3.12 and a LaTeX installation with latexmk.
+
+```bash
+uv venv --python 3.12 .venv && uv pip install -r requirements.txt
+```
+
+The paper builds from committed files alone:
+
+```bash
+cd report && make
+```
+
+The tests on simulated data and on the committed files:
+
+```bash
+.venv/bin/python -m pytest
+```
+
+The full analysis needs the raw files, which are not committed. `data/manifest.jsonl` lists the address, time, size and SHA-256 of each. The fetch scripts in `src/fetch/` download them again, but the sources may have changed since. Then, in this order:
+
+```bash
+.venv/bin/python -m src.gate.calendar
+.venv/bin/python -m src.gate.power
+.venv/bin/python -m src.analysis.main
+.venv/bin/python -m src.analysis.robustness
+.venv/bin/python -m src.analysis.favar
+.venv/bin/python -m src.analysis.forecast
+.venv/bin/python -m src.report.site
+.venv/bin/python -m src.report.tables
+```
+
+`src.analysis.main` refuses to overwrite its result unless it is told that the run is a bug fix.
+
+## Where things are
+
+| Folder | Content |
+|---|---|
+| `config/` | the contracts with a hash of their rules, and the published tanker estimates |
+| `data/` | manifest of the raw files, and derived series that may be shared |
+| `src/` | code: `fetch`, `gate`, `model`, `analysis`, `report` |
+| `results/` | every estimate as JSON |
+| `report/` | the paper; `generated/` is written by code |
+| `site/` | the dashboard |
+| `docs/` | decisions, data terms, search log, audits |
+
+## Who did what
+
+Emil Fekete Davidsson chose the topic and set the conditions for the project. The question was developed together with Claude, an AI model made by Anthropic. Claude wrote the code, ran the analyses and drafted the text, following a design fixed before the results were known.
+
+## Data and licence
+
+Code is under the MIT licence. What each data source allows is in [docs/DATA_TERMS.md](docs/DATA_TERMS.md). Yahoo Finance prices were used in the tests and are not in this repository. Ship counts: Source: International Monetary Fund, PortWatch, Daily Chokepoints Data. Oil price in the charts: Source: U.S. Energy Information Administration (Dec 2026). Nothing here is trading advice.
+
+Finished project. Data frozen on 26 December 2026.

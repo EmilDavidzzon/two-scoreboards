@@ -70,7 +70,8 @@ def export():
                         slug=x["slug"], start=f"{h.t.iloc[0]:%Y-%m-%dT%H}", hours=[int((t - h.t.iloc[0]).total_seconds() // 3600) for t in h.t], price=[r(y, 4) for y in h.price]))
     dump("contracts", dict(rules={k: dict(settles=a, rule=t) for k, (a, t) in RULES.items()}, contracts=out))
     DERIVED.mkdir(parents=True, exist_ok=True)
-    p.sort_values(["id", "t"])[["id", "arm", "family", "t", "price", "days", "usable"]].round(6).to_csv(DERIVED / "odds_12h.csv", index=False)
+    p["days"] = p.days.round(4)
+    p.sort_values(["id", "t"])[["id", "arm", "family", "t", "price", "days", "usable"]].to_csv(DERIVED / "odds_12h.csv", index=False)
     q.round(3).rename(columns=dict(pol="political_60d_pct", pw="portwatch_60d_pct")).to_csv(DERIVED / "odds_index.csv", index_label="date")
     w["2025-01-01":][["n_tanker", "n_total"]].to_csv(DERIVED / "portwatch_hormuz.csv")
 
@@ -112,5 +113,5 @@ def pages():
 
 
 if __name__ == "__main__":
-    export()
+    export()          # first, because the numbers read the derived PortWatch series
     pages()
