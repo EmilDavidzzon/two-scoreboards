@@ -1,0 +1,49 @@
+id,q,arm,t,p12,start,lag,before,end
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1797897600,0.0235,0.0235,0.0,0.0235,0.0195
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1797940800,0.0195,0.0195,0.0,0.0195,0.0195
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1797984000,0.0195,0.0195,0.0,0.0195,0.0185
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1798027200,0.0185,0.0185,0.0,0.0185,0.0115
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1798070400,0.0115,0.0115,0.0,0.0115,0.0165
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1798113600,0.0165,0.0165,0.0,0.0165,0.013
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1798156800,0.013,0.013,0.0,0.013,0.012
+3128886,"US announces end of Iranian blockade by December 31, 2026?",political,1798200000,0.012,0.012,0.0,0.012,0.0075
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1797897600,0.1,,,,0.095
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1797940800,0.095,0.095,0.0,0.095,0.095
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1798027200,0.1,,,,0.095
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1798070400,0.095,0.095,0.0,0.095,
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1798113600,0.105,0.105,480.0,,0.095
+7155713,"US announces end of Iranian blockade by January 31, 2027?",political,1798156800,0.095,0.095,0.0,0.095,
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1797897600,0.185,0.185,0.0,0.185,0.185
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1797940800,0.185,0.185,0.0,0.185,0.175
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1797984000,0.175,0.175,0.0,0.175,
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1798070400,0.165,,,,0.165
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1798113600,0.165,0.165,0.0,0.165,0.165
+7155711,"US announces end of Iranian blockade by February 28, 2027?",political,1798156800,0.165,0.165,0.0,0.165,
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1797897600,0.315,0.315,0.0,0.315,0.315
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1797940800,0.315,0.315,0.0,0.315,0.295
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1797984000,0.295,0.295,0.0,0.295,
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1798027200,0.285,,,,0.285
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1798070400,0.285,0.285,0.0,0.285,
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1798113600,0.28,,,,0.275
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1798156800,0.275,0.275,0.0,0.275,0.275
+4906129,"US announces end of Iranian blockade by March 31, 2027?",political,1798200000,0.275,0.275,0.0,0.275,0.26
+2696747,"US-Iran Final Nuclear Deal by December 31, 2026?",political,1797940800,0.0075,,,,0.0075
+2696747,"US-Iran Final Nuclear Deal by December 31, 2026?",political,1797984000,0.0075,0.0075,0.0,0.0075,0.0045
+2696747,"US-Iran Final Nuclear Deal by December 31, 2026?",political,1798027200,0.0045,0.0045,0.0,0.0045,
+2696747,"US-Iran Final Nuclear Deal by December 31, 2026?",political,1798113600,0.004,,,,0.0035
+2696747,"US-Iran Final Nuclear Deal by December 31, 2026?",political,1798156800,0.0035,0.0035,0.0,0.0035,0.0035
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1797897600,0.0175,0.0175,0.0,0.0175,0.016
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1797940800,0.016,0.016,0.0,0.016,0.0165
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1797984000,0.0165,0.0165,0.0,0.0165,0.009
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1798027200,0.009,0.009,0.0,0.009,0.008
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1798070400,0.008,0.008,0.0,0.008,0.007
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1798113600,0.007,0.007,0.0,0.007,0.007
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1798156800,0.007,0.007,0.0,0.007,0.0035
+5087228,"US-Iran Hormuz Agreement by December 31, 2026?",political,1798200000,0.0035,0.0035,0.0,0.0035,0.004
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1797897600,0.003,0.003,0.0,0.003,0.0035
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1797940800,0.0035,0.0035,0.0,0.0035,0.0035
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1797984000,0.0035,0.0035,0.0,0.0035,0.0025
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1798027200,0.0025,0.0025,0.0,0.0025,
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1798113600,0.003,,,,0.0035
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1798156800,0.0035,0.0035,0.0,0.0035,0.0025
+2176270,Strait of Hormuz traffic returns to normal by December 31?,portwatch,1798200000,0.0025,0.0025,0.0,0.0025,0.0025

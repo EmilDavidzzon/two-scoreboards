@@ -1,0 +1,17 @@
+symbol,odds_rule,days,steps,both_ends,share,friday_evening_steps,missing_other,share_without_friday_evening
+BZ_F,start usable,weekdays with any bar,313,275,0.8785942492012779,32,6,0.9786476868327402
+BZ_F,start usable,weekdays with 12+ bars,311,275,0.8842443729903537,31,5,0.9821428571428571
+BZ_F,start usable,all days with any bar,370,275,0.7432432432432432,32,63,0.8136094674556213
+BZ_F,start usable,"weekdays with any bar, step dated by its end",313,275,0.8785942492012779,0,38,0.8785942492012779
+BZ_F,both ends usable,weekdays with any bar,310,272,0.8774193548387097,32,6,0.9784172661870504
+BZ_F,both ends usable,weekdays with 12+ bars,308,272,0.8831168831168831,31,5,0.9819494584837545
+BZ_F,both ends usable,all days with any bar,366,272,0.7431693989071039,32,62,0.8143712574850299
+BZ_F,both ends usable,"weekdays with any bar, step dated by its end",309,272,0.8802588996763754,0,37,0.8802588996763754
+CL_F,start usable,weekdays with any bar,313,278,0.8881789137380192,32,3,0.9893238434163701
+CL_F,start usable,weekdays with 12+ bars,311,278,0.8938906752411575,31,2,0.9928571428571429
+CL_F,start usable,all days with any bar,372,278,0.7473118279569892,32,62,0.8176470588235294
+CL_F,start usable,"weekdays with any bar, step dated by its end",313,278,0.8881789137380192,0,35,0.8881789137380192
+CL_F,both ends usable,weekdays with any bar,310,275,0.8870967741935484,32,3,0.9892086330935251
+CL_F,both ends usable,weekdays with 12+ bars,308,275,0.8928571428571429,31,2,0.9927797833935018
+CL_F,both ends usable,all days with any bar,368,275,0.7472826086956522,32,61,0.8184523809523809
+CL_F,both ends usable,"weekdays with any bar, step dated by its end",309,275,0.889967637540453,0,34,0.889967637540453

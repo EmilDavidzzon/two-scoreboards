@@ -1,0 +1,26 @@
+# Decisions
+
+All dated 26 December 2026. None was based on a relation between odds and oil. The first table was written during the first run of the gate; two of its rows were replaced by the correction in `GATE.md` and are marked.
+
+| Choice | Alternatives | Reason |
+|---|---|---|
+| Deadlines are read from the question text, at 23:59:59 New York time | `endDate` from the API | `endDate` is wrong for at least one contract (peace deal by June 30 is dated May 31) |
+| "Will Strait of Hormuz traffic not return to normal in 2026?" is left out | include it with the sign reversed | it is the mirror image of the contract for December 31, 2026 and would count it twice |
+| G2 counts a step when at least one contract per arm has a usable price at its start; the version that needs both ends is reported too | only one of the two | the prompt does not say which end; both pass G2 |
+| (replaced) "Days when Brent trades" means weekdays with at least one hourly bar; other definitions are reported | days with 12 or more bars; all days with a bar | plain reading; G3 fails under all of them |
+| (replaced) Friday evening steps stay in the G3 count | leave them out because the market is closed | the prompt defines the steps by day and does not exclude them; leaving them out after seeing the result would change a threshold in practice |
+| Kpler's pre-war level for March is 15.1 mb/d, derived from its own page | 14.6 mb/d in the pinned table, partly from a Reuters quote | the Reuters figure could not be confirmed |
+| Power simulation masks one to three steps around each ICE Brent expiry | mask one step | the exact roll time in Yahoo's series was not established; masking more is the cautious choice |
+| Power uses unadjusted 5% tests | Holm-adjusted | the gate says "at the 5% level" |
+
+## After the correction to G3, before the freeze
+
+| Choice | Alternatives | Reason |
+|---|---|---|
+| G3 passes on the wording of the correction, although many `BZ=F` prices come from another contract month | count those steps as missing, which gives 87.0% and a stop | the correction defines what counts as missing: holidays and holes in the data. Adding a definition of my own would change the gate. The fault is stated at the top of `GATE.md` and in the paper |
+| Steps that start and end on different contract months have no return in the main test | keep them; replace the jump with WTI's move | section 5 sets roll steps to missing for the same reason. Both alternatives are reported as robustness |
+| A jump is an hour with a Brent move above 2% that also exceeds WTI's by 2% in the same direction | 2.5% or 3% (31 and 28 steps instead of 30) | the lowest of the three removes the most; the count hardly depends on it |
+| The H2 cut-off comes from samples 1 to 2,000 and its power from samples 2,001 to 4,000 | the same samples for both | a cut-off judged on the samples that set it looks better than it is |
+| H2's p-value enters the Holm correction as its rank among the simulated p-values without a gap | use the raw p-value with a changed cut-off | gives 5% at the 5% level and also a correct value at 2.5%, which Holm needs |
+| Dated Brent (EIA, through the `datasets/oil-prices` repository) is the line in public charts | Yahoo futures | Yahoo's terms do not allow derived data to be published; the EIA's data are in the public domain |
+| Papers are cited only from open versions that were opened. Kilian (2009), Manski (2006), Politis and Romano (1994), Diebold and Mariano (1995), Arslanalp et al. (2021), IMF WP 2026/218 and Ng et al. (2026) were not reachable | cite them from memory | the build prompt says to leave them out |

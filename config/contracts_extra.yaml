@@ -1,0 +1,577 @@
+# Written by src/gate/contracts.py from the search results in the manifest.
+- id: '1466012'
+  question: US x Iran ceasefire by March 2?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-march-2
+  yes_token: '89776833499647348615695457645016543876782311180470212472341984837616973095789'
+  volume_usd: 3493959.1
+  eligible: true
+  start: '2026-02-28T13:55:25.297Z'
+  deadline_utc: '2026-03-03T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1466013'
+  question: US x Iran ceasefire by March 6?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-march-6
+  yes_token: '45384651537373960665605066318330086764816901476264060880498387434805925753491'
+  volume_usd: 0.0
+  eligible: false
+  start: '2026-02-28T13:55:25.55Z'
+  deadline_utc: '2026-03-07T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1466014'
+  question: US x Iran ceasefire by March 15?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-march-15
+  yes_token: '14793609061774012318755418128997240420901961440229138466682192794558490666550'
+  volume_usd: 0.0
+  eligible: false
+  start: '2026-02-28T13:55:27.66Z'
+  deadline_utc: '2026-03-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1466015'
+  question: US x Iran ceasefire by March 31?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-march-31
+  yes_token: '5708561660601459805512817131601230493971589760294984590237789749933853841330'
+  volume_usd: 44375995.32
+  eligible: true
+  start: '2026-02-28T13:55:27.406367Z'
+  deadline_utc: '2026-04-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1706788'
+  question: US x Iran ceasefire by April 7?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-april-7
+  yes_token: '82855088893985825781350466813737280564000275725006328179621744619327480699369'
+  volume_usd: 173696184.18
+  eligible: true
+  start: '2026-03-24T17:55:37.794489Z'
+  deadline_utc: '2026-04-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1912494'
+  question: US x Iran ceasefire by April 10?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-april-10
+  yes_token: '79960339234673242042984505667380376808663520905610955559825164451215964999514'
+  volume_usd: 866657.73
+  eligible: true
+  start: '2026-04-07T21:54:59.039461Z'
+  deadline_utc: '2026-04-11T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1569627'
+  question: US x Iran ceasefire by April 15?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-april-15
+  yes_token: '85191934649046129480174964255278880752271767733539167443243111973456166096127'
+  volume_usd: 24621548.02
+  eligible: true
+  start: '2026-03-12T17:06:47.252Z'
+  deadline_utc: '2026-04-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1466016'
+  question: US x Iran ceasefire by April 30?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-april-30
+  yes_token: '44149007410374101286260953227333745102128417138356632089802983317837574022801'
+  volume_usd: 17726877.87
+  eligible: true
+  start: '2026-02-28T13:55:23.403Z'
+  deadline_utc: '2026-05-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1896585'
+  question: US x Iran ceasefire by May 15?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-may
+  yes_token: '72218628059411750242900835703049011068181898477054230462786762899334828311404'
+  volume_usd: 419845.51
+  eligible: true
+  start: '2026-04-06T21:27:57.779Z'
+  deadline_utc: '2026-05-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1484894'
+  question: US x Iran ceasefire by May 31?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-may-825
+  yes_token: '97390751868769233430161550786035197721004217118584051662030655361575807718008'
+  volume_usd: 7793716.39
+  eligible: true
+  start: '2026-03-02T17:21:12.961Z'
+  deadline_utc: '2026-06-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '1484895'
+  question: US x Iran ceasefire by June 30?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-june-30
+  yes_token: '91234452361450605263734013436205650165110345459845371466629272470861583403438'
+  volume_usd: 5033124.12
+  eligible: true
+  start: '2026-03-02T17:51:15.382Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '2937523'
+  question: US x Iran Effective Ceasefire by July 18?
+  arm: political
+  family: ceasefire
+  event_id: '707496'
+  slug: us-x-iran-effective-ceasfire-by-july-18-20260715194822043
+  yes_token: '102717832851526487607259761550395213245173324504071303087065059560797978698722'
+  volume_usd: 538967.13
+  eligible: true
+  start: '2026-07-15T19:54:20.028056Z'
+  deadline_utc: '2026-07-19T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 085e3539c47b96761d618f96cf7d3d5e6a7e81bd2eb6f1dca483812867e46893
+- id: '2937524'
+  question: US x Iran Effective Ceasefire by July 24?
+  arm: political
+  family: ceasefire
+  event_id: '707496'
+  slug: us-x-iran-effective-ceasfire-by-july-24-20260715194822044
+  yes_token: '113410960838036610177054042201506207817797370827970598802492258356512540837137'
+  volume_usd: 4291891.01
+  eligible: true
+  start: '2026-07-15T19:54:39.33912Z'
+  deadline_utc: '2026-07-25T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 085e3539c47b96761d618f96cf7d3d5e6a7e81bd2eb6f1dca483812867e46893
+- id: '2937525'
+  question: US x Iran Effective Ceasefire by July 31?
+  arm: political
+  family: ceasefire
+  event_id: '707496'
+  slug: us-x-iran-effective-ceasfire-by-july-31-20260715194822045
+  yes_token: '95577979648711137561778638101766617213130581085760544385254830392377913395624'
+  volume_usd: 8917606.21
+  eligible: true
+  start: '2026-07-15T19:54:32.240747Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 085e3539c47b96761d618f96cf7d3d5e6a7e81bd2eb6f1dca483812867e46893
+- id: '2937526'
+  question: US x Iran Effective Ceasefire by August 14?
+  arm: political
+  family: ceasefire
+  event_id: '707496'
+  slug: us-x-iran-effective-ceasfire-by-august-14-20260715194822046
+  yes_token: '60736604095974956194543682313156464544142668961532964567135396949190081432607'
+  volume_usd: 1604219.44
+  eligible: true
+  start: '2026-07-15T19:54:33.255507Z'
+  deadline_utc: '2026-08-15T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 085e3539c47b96761d618f96cf7d3d5e6a7e81bd2eb6f1dca483812867e46893
+- id: '2937527'
+  question: US x Iran Effective Ceasefire by August 31?
+  arm: political
+  family: ceasefire
+  event_id: '707496'
+  slug: us-x-iran-effective-ceasfire-by-august-31-20260715194822047
+  yes_token: '71362371729199006098022300209907327715487157091100600861193647274302527146623'
+  volume_usd: 1855057.56
+  eligible: true
+  start: '2026-07-15T19:54:22.857787Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 085e3539c47b96761d618f96cf7d3d5e6a7e81bd2eb6f1dca483812867e46893
+- id: '4095052'
+  question: US x Iran Effective Ceasefire by September 4?
+  arm: political
+  family: ceasefire
+  event_id: '950983'
+  slug: us-x-iran-effective-ceasefire-by-september-4
+  yes_token: '110531092871817326177676615981488848062239024242021648855998953959660629545985'
+  volume_usd: 2565026.35
+  eligible: true
+  start: '2026-09-02T00:24:19Z'
+  deadline_utc: '2026-09-05T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 411badb0d17087be3e36c3eff9092aa8c1aa949759f127a423e8a55b7aa48c9b
+- id: '4168072'
+  question: US x Iran Effective Ceasefire by September 7?
+  arm: political
+  family: ceasefire
+  event_id: '950983'
+  slug: us-x-iran-effective-ceasefire-by-september-7
+  yes_token: '83883734092758133403661818960637401828986542594423652745565198052267379022496'
+  volume_usd: 855641.79
+  eligible: true
+  start: '2026-09-02T19:52:20.549777Z'
+  deadline_utc: '2026-09-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 411badb0d17087be3e36c3eff9092aa8c1aa949759f127a423e8a55b7aa48c9b
+- id: '4095053'
+  question: US x Iran Effective Ceasefire by September 11?
+  arm: political
+  family: ceasefire
+  event_id: '950983'
+  slug: us-x-iran-effective-ceasefire-by-september-11
+  yes_token: '105964405201093262772405016621866393230668268590147803590929677280620246045766'
+  volume_usd: 288698.36
+  eligible: true
+  start: '2026-09-02T00:24:22Z'
+  deadline_utc: '2026-09-12T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 411badb0d17087be3e36c3eff9092aa8c1aa949759f127a423e8a55b7aa48c9b
+- id: '4095054'
+  question: US x Iran Effective Ceasefire by September 18?
+  arm: political
+  family: ceasefire
+  event_id: '950983'
+  slug: us-x-iran-effective-ceasefire-by-september-18
+  yes_token: '33930423176084328693564470354230562130990103352279496084032098459555430581042'
+  volume_usd: 160225.48
+  eligible: true
+  start: '2026-09-02T00:24:21Z'
+  deadline_utc: '2026-09-19T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 411badb0d17087be3e36c3eff9092aa8c1aa949759f127a423e8a55b7aa48c9b
+- id: '4095055'
+  question: US x Iran Effective Ceasefire by September 30?
+  arm: political
+  family: ceasefire
+  event_id: '950983'
+  slug: us-x-iran-effective-ceasefire-by-september-30
+  yes_token: '58212269517896884015338469775294689976202682430971882904931336575860619991827'
+  volume_usd: 285855.37
+  eligible: true
+  start: '2026-09-02T00:24:22Z'
+  deadline_utc: '2026-10-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 411badb0d17087be3e36c3eff9092aa8c1aa949759f127a423e8a55b7aa48c9b
+- id: '6831493'
+  question: US x Iran Effective Ceasefire by November 8?
+  arm: political
+  family: ceasefire
+  event_id: '1337182'
+  slug: us-x-iran-effective-ceasefire-by-november-8-20261108
+  yes_token: '6997521959752660511264152019552131194038246920844154033717071996118293260041'
+  volume_usd: 1012744.56
+  eligible: true
+  start: '2026-11-08T02:48:44Z'
+  deadline_utc: '2026-11-09T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2f8d7522c72db9491d3b0ea5ba79de611b1c9edaa7ce4b8dae96e400680436e2
+- id: '6831494'
+  question: US x Iran Effective Ceasefire by November 15?
+  arm: political
+  family: ceasefire
+  event_id: '1337182'
+  slug: us-x-iran-effective-ceasefire-by-november-15-20261108
+  yes_token: '6097871914367610284582440381544005482777665716584926016321254901654860681152'
+  volume_usd: 549980.69
+  eligible: true
+  start: '2026-11-08T02:48:44Z'
+  deadline_utc: '2026-11-16T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2f8d7522c72db9491d3b0ea5ba79de611b1c9edaa7ce4b8dae96e400680436e2
+- id: '6831495'
+  question: US x Iran Effective Ceasefire by November 22?
+  arm: political
+  family: ceasefire
+  event_id: '1337182'
+  slug: us-x-iran-effective-ceasefire-by-november-22-20261108
+  yes_token: '34627102538755532489941179589572165314877427108812536479353490053118265661852'
+  volume_usd: 1992339.32
+  eligible: true
+  start: '2026-11-08T02:48:44Z'
+  deadline_utc: '2026-11-23T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2f8d7522c72db9491d3b0ea5ba79de611b1c9edaa7ce4b8dae96e400680436e2
+- id: '6831496'
+  question: US x Iran Effective Ceasefire by November 30?
+  arm: political
+  family: ceasefire
+  event_id: '1337182'
+  slug: us-x-iran-effective-ceasefire-by-november-30-20261108
+  yes_token: '107102341432820172235727295109322197050430707851832930994589374523183241130402'
+  volume_usd: 1321539.5
+  eligible: true
+  start: '2026-11-08T02:48:46Z'
+  deadline_utc: '2026-12-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2f8d7522c72db9491d3b0ea5ba79de611b1c9edaa7ce4b8dae96e400680436e2
+- id: '1571566'
+  question: US x Iran ceasefire by December 31?
+  arm: political
+  family: ceasefire
+  event_id: '236840'
+  slug: us-x-iran-ceasefire-by-december-31
+  yes_token: '8128945458646698903806569632554420186698498029234030899768687922863618111402'
+  volume_usd: 2113670.83
+  eligible: true
+  start: '2026-03-12T21:33:38.098Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 67fb27445798127038dd421063cf961213fa474d9f9195c34d70f07d6aa61fa6
+- id: '6831497'
+  question: US x Iran Effective Ceasefire by December 31?
+  arm: political
+  family: ceasefire
+  event_id: '1337182'
+  slug: us-x-iran-effective-ceasefire-by-december-31-20261108
+  yes_token: '107534911760778154219204212970999106844776773464649046813049832057763574754267'
+  volume_usd: 1048256.96
+  eligible: true
+  start: '2026-11-08T02:48:46Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2f8d7522c72db9491d3b0ea5ba79de611b1c9edaa7ce4b8dae96e400680436e2
+- id: '1466148'
+  question: Iran x Israel/US conflict ends by March 7?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-march-7
+  yes_token: '34607248775012434162023970679863902425653025984305214745980667340544918996830'
+  volume_usd: 0.0
+  eligible: false
+  start: '2026-02-28T14:39:21.126345Z'
+  deadline_utc: '2026-03-08T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1466149'
+  question: Iran x Israel/US conflict ends by March 15?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-march-15
+  yes_token: '81325797569174911613409057281359521585771528908138546144994531752156467539030'
+  volume_usd: 0.0
+  eligible: false
+  start: '2026-02-28T14:39:27.243Z'
+  deadline_utc: '2026-03-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1466150'
+  question: Iran x Israel/US conflict ends by March 31?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-march-31
+  yes_token: '112937628087331697317065233168528083229287804207100901534711974468554098083004'
+  volume_usd: 5162924.8
+  eligible: true
+  start: '2026-02-28T14:39:27.496215Z'
+  deadline_utc: '2026-04-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1706766'
+  question: Iran x Israel/US conflict ends by April 7?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-april-7-346
+  yes_token: '21743669032210695168079601505378236205866986767926346409604806906483294819314'
+  volume_usd: 48720376.31
+  eligible: true
+  start: '2026-03-24T17:52:18.787227Z'
+  deadline_utc: '2026-04-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1567746'
+  question: Iran x Israel/US conflict ends by April 15?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-april-15-618-586-982
+  yes_token: '91851388830923641218615793149765322805282194001900444983744404881757241655792'
+  volume_usd: 17450416.22
+  eligible: true
+  start: '2026-03-12T16:49:29.582Z'
+  deadline_utc: '2026-04-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1567747'
+  question: Iran x Israel/US conflict ends by April 30?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-april-30-766-662-668-546
+  yes_token: '103971336418419351548990142781195320713490282483637854831265186666012554199721'
+  volume_usd: 5780137.47
+  eligible: true
+  start: '2026-03-12T17:07:12.531Z'
+  deadline_utc: '2026-05-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1484914'
+  question: Iran x Israel/US conflict ends by May 15?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-may-15-562-372-916-721-496
+  yes_token: '19426830997860641827867742428794225516264548638293070052741093336218482490309'
+  volume_usd: 13670502.11
+  eligible: true
+  start: '2026-03-02T17:18:07.028Z'
+  deadline_utc: '2026-05-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1484915'
+  question: Iran x Israel/US conflict ends by June 30?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-june-30-813-454-138-725
+  yes_token: '23072428889948871919916997912866343746006774483855187447858489211364943872755'
+  volume_usd: 5872191.78
+  eligible: true
+  start: '2026-03-02T17:20:31.241Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b
+- id: '1571571'
+  question: Iran x Israel/US conflict ends by December 31?
+  arm: political
+  family: conflict_ends
+  event_id: '236884'
+  slug: iran-x-israelus-conflict-ends-by-december-31-788-548
+  yes_token: '30474492153316523915604855839063847245493287455989692695957038531302522868025'
+  volume_usd: 3954777.88
+  eligible: true
+  start: '2026-03-12T21:35:16.83Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0f3b9662717a1492661aba79453c891ce0d2dd054cac512b79a64f205478a19b

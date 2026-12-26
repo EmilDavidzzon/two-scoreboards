@@ -1,0 +1,1585 @@
+# Written by src/gate/contracts.py from the search results in the manifest.
+- id: '2910486'
+  question: US announces end of Iranian blockade by July 14, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-july-14-2026
+  yes_token: '31484987667075363162612795257668577844625356249007844988124131413205967964325'
+  volume_usd: 43360.49
+  eligible: false
+  start: '2026-07-13T18:21:42.51Z'
+  deadline_utc: '2026-07-15T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '2910435'
+  question: US announces end of Iranian blockade by July 24, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-july-24-2026-20260713152715081-211
+  yes_token: '27449178964284292435325271655254959665189147670542210991408323262385442384746'
+  volume_usd: 351768.86
+  eligible: true
+  start: '2026-07-13T18:04:28.413Z'
+  deadline_utc: '2026-07-25T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '2910436'
+  question: US announces end of Iranian blockade by July 31, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-july-31-2026-20260713152715082-212
+  yes_token: '89891528752153609486101967580874619555953075413918489307579877777969507175147'
+  volume_usd: 1106597.14
+  eligible: true
+  start: '2026-07-13T18:04:28.679Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3128889'
+  question: US announces end of Iranian blockade by August 7, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-7-2026-20260727171523690
+  yes_token: '105018125001683421642188507083357166141411975719572822588636238221967305408092'
+  volume_usd: 2973354.96
+  eligible: true
+  start: '2026-07-27T17:53:06.13474Z'
+  deadline_utc: '2026-08-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399409'
+  question: US announces end of Iranian blockade by August 8, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-8-2026
+  yes_token: '10693178336994429670382638993400101545209010885701849658747655000260265101223'
+  volume_usd: 417211.84
+  eligible: true
+  start: '2026-08-07T14:21:38.901092Z'
+  deadline_utc: '2026-08-09T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399414'
+  question: US announces end of Iranian blockade by August 9, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-9-2026
+  yes_token: '25149972414175937249636389097132786580356119448573802915982589155301699933978'
+  volume_usd: 697452.68
+  eligible: true
+  start: '2026-08-07T14:21:46.003022Z'
+  deadline_utc: '2026-08-10T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399415'
+  question: US announces end of Iranian blockade by August 10, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-10-2026
+  yes_token: '14905132849312908619650633402738703662143981691871327013642980308536088958494'
+  volume_usd: 543176.48
+  eligible: true
+  start: '2026-08-07T14:21:47.068166Z'
+  deadline_utc: '2026-08-11T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399416'
+  question: US announces end of Iranian blockade by August 11, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-11-2026
+  yes_token: '53280839667835883117274666414068151300649029472363592311256639216941237059415'
+  volume_usd: 607660.16
+  eligible: true
+  start: '2026-08-07T14:21:40.983194Z'
+  deadline_utc: '2026-08-12T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399417'
+  question: US announces end of Iranian blockade by August 12, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-12-2026
+  yes_token: '31403455853020938928311781333362719343151193794800642303275369534175670738434'
+  volume_usd: 490307.78
+  eligible: true
+  start: '2026-08-07T14:21:42.021874Z'
+  deadline_utc: '2026-08-13T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399426'
+  question: US announces end of Iranian blockade by August 13, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-13-2026
+  yes_token: '19477216646449952589218513835486291918466704951551299259492582710191155871488'
+  volume_usd: 404257.91
+  eligible: true
+  start: '2026-08-07T14:21:59.052332Z'
+  deadline_utc: '2026-08-14T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399427'
+  question: US announces end of Iranian blockade by August 14, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-14-2026
+  yes_token: '39796296119260320280097765421687589385268254778463236017035273886100660301725'
+  volume_usd: 495636.67
+  eligible: true
+  start: '2026-08-07T14:22:00.087978Z'
+  deadline_utc: '2026-08-15T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '2910437'
+  question: US announces end of Iranian blockade by August 15, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-15-2026-20260713152715083-347-987-697-628-574-676
+  yes_token: '63284803361703132321048739956780460363879925620696486229140595548329650415109'
+  volume_usd: 3291960.57
+  eligible: true
+  start: '2026-07-13T18:04:23.246Z'
+  deadline_utc: '2026-08-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3399428'
+  question: US announces end of Iranian blockade by August 22, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-22-2026
+  yes_token: '65849559940142733523562869725809576677817195773111387273573371651686676252917'
+  volume_usd: 1478691.87
+  eligible: true
+  start: '2026-08-07T14:21:57.018369Z'
+  deadline_utc: '2026-08-23T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '2910438'
+  question: US announces end of Iranian blockade by August 31, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-august-31-2026-20260713152715084-642-513-584-641-939-632-729
+  yes_token: '3995405418988860809616760430893135352799035734473152509556306061162112667429'
+  volume_usd: 4936927.52
+  eligible: true
+  start: '2026-07-13T18:04:26.363Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3702025'
+  question: US announces end of Iranian blockade by September 7, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-september-7-2026
+  yes_token: '85537695086136451841213091961585038790379342143882045014518113758321124798550'
+  volume_usd: 1780252.0
+  eligible: true
+  start: '2026-08-18T16:41:12.10844Z'
+  deadline_utc: '2026-09-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3702042'
+  question: US announces end of Iranian blockade by September 14, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-september-14-2026
+  yes_token: '5704535028627813610807450987863678382834984459808017027367262166853701331994'
+  volume_usd: 1759862.64
+  eligible: true
+  start: '2026-08-18T16:40:15.548922Z'
+  deadline_utc: '2026-09-15T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3702045'
+  question: US announces end of Iranian blockade by September 21, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-september-21-2026
+  yes_token: '94770042529883309392255966715551132169012522769091385480819155582901630638873'
+  volume_usd: 1462591.66
+  eligible: true
+  start: '2026-08-18T16:40:06.64854Z'
+  deadline_utc: '2026-09-22T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3128887'
+  question: US announces end of Iranian blockade by September 30, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-september-30-2026-20260727171615364-722-649-646-561-213-644-414-831
+  yes_token: '88752597571738831347942513760817776151125290177540731190810686943474863159303'
+  volume_usd: 5588313.46
+  eligible: true
+  start: '2026-07-27T17:53:14.04Z'
+  deadline_utc: '2026-10-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '4906127'
+  question: US announces end of Iranian blockade by October 15, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-october-15-2026
+  yes_token: '34545997131353491113769160669676424080619465457697565185412706857856372832022'
+  volume_usd: 3669357.4
+  eligible: true
+  start: '2026-09-24T12:40:48Z'
+  deadline_utc: '2026-10-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '3128888'
+  question: US announces end of Iranian blockade by October 31, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-october-31-2026-20260727171711632-895-372-622-413-171-454-592-696
+  yes_token: '87712920673252297509200151045391015262449055764880659907762503287643101055970'
+  volume_usd: 6991042.28
+  eligible: true
+  start: '2026-07-27T17:53:09.219Z'
+  deadline_utc: '2026-11-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '6361051'
+  question: US announces end of Iranian blockade by November 2, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-november-2-2026
+  yes_token: '9928354446893449441612558666332666187965575870068016358861686087098036020787'
+  volume_usd: 973069.48
+  eligible: true
+  start: '2026-10-28T19:26:32Z'
+  deadline_utc: '2026-11-03T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '6282802'
+  question: US announces end of Iranian blockade by November 15, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-november-15-2026
+  yes_token: '14546978402393561886763794016233348324197383968729459022246166822328488515646'
+  volume_usd: 2818562.76
+  eligible: true
+  start: '2026-10-27T02:26:17Z'
+  deadline_utc: '2026-11-16T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '4906128'
+  question: US announces end of Iranian blockade by November 30, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-november-30-2026
+  yes_token: '6644532381217254800986375202522846648159135474005033660497726168023227540949'
+  volume_usd: 4327975.64
+  eligible: true
+  start: '2026-09-24T12:40:48Z'
+  deadline_utc: '2026-12-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '6907990'
+  question: US announces end of Iranian blockade by December 15, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-december-15-2026
+  yes_token: '20629440508350598178811253174481672492544714767573526388308231191184334294977'
+  volume_usd: 678198.38
+  eligible: true
+  start: '2026-11-09T16:00:33Z'
+  deadline_utc: '2026-12-16T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 7d7c42531b50a724873165a967969f21eea65e5613ed4333ad1258f60078c04e
+- id: '3128886'
+  question: US announces end of Iranian blockade by December 31, 2026?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-december-31-2026-20260727171803489-375-949-645-919-269-157-255-857
+  yes_token: '86011229287950365043519117852041614651767455889324682112682327985496937935368'
+  volume_usd: 8809763.66
+  eligible: true
+  start: '2026-07-27T17:52:56.467Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.008", "0.992"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '7155713'
+  question: US announces end of Iranian blockade by January 31, 2027?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-january-31-2027
+  yes_token: '59544884074366042582282894589254608036663378881144971233169128751325658677007'
+  volume_usd: 574258.06
+  eligible: true
+  start: '2026-11-18T21:03:28Z'
+  deadline_utc: '2027-02-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.095", "0.905"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 7d7c42531b50a724873165a967969f21eea65e5613ed4333ad1258f60078c04e
+- id: '7155711'
+  question: US announces end of Iranian blockade by February 28, 2027?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-february-28-2027
+  yes_token: '47706614545383258714180825311762760628376784078387168330226304043373869166501'
+  volume_usd: 223578.32
+  eligible: true
+  start: '2026-11-18T21:03:28Z'
+  deadline_utc: '2027-03-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.165", "0.835"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 7d7c42531b50a724873165a967969f21eea65e5613ed4333ad1258f60078c04e
+- id: '4906129'
+  question: US announces end of Iranian blockade by March 31, 2027?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-march-31-2027
+  yes_token: '85254962656314962064648492774584063365849461315753521676016468731069088672'
+  volume_usd: 1321691.15
+  eligible: true
+  start: '2026-09-24T12:40:48Z'
+  deadline_utc: '2027-04-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.25", "0.75"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 51f36153f7913d8c649a21b50289264eed15c4c2deb720be469893f83c7daae6
+- id: '7780692'
+  question: US announces end of Iranian blockade by June 30, 2027?
+  arm: political
+  family: blockade_end
+  event_id: '699735'
+  slug: us-announces-end-of-iranian-blockade-by-june-30-2027
+  yes_token: '10193097421044080654932034462228697920649034000721846150309882272056592614118'
+  volume_usd: 34532.48
+  eligible: false
+  start: '2026-12-12T21:08:16Z'
+  deadline_utc: '2027-07-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.425", "0.575"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 7d7c42531b50a724873165a967969f21eea65e5613ed4333ad1258f60078c04e
+- id: '2633426'
+  question: US-Iran Final Nuclear Deal by June 30, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-june-30-2026-20260621201255150
+  yes_token: '7401275535376116479707483307374920226313579952439489218160836087954075991296'
+  volume_usd: 3177206.43
+  eligible: true
+  start: '2026-06-21T21:41:21.154798Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2633427'
+  question: US-Iran Final Nuclear Deal by July 31, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-july-31-2026-20260621201255151
+  yes_token: '59540726726105191759377646221923566586595020352558312380615459160189274262446'
+  volume_usd: 1357967.68
+  eligible: true
+  start: '2026-06-21T21:41:37.867931Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2633428'
+  question: US-Iran Final Nuclear Deal by August 13, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-august-13-2026-20260621201255152
+  yes_token: '29430262678395537319199326140215396124984682262418982262247273209405979834308'
+  volume_usd: 1144432.78
+  eligible: true
+  start: '2026-06-21T21:41:24.928052Z'
+  deadline_utc: '2026-08-14T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2633429'
+  question: US-Iran Final Nuclear Deal by August 18, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-august-18-2026-20260621201255153
+  yes_token: '43309871302492165728353651979262158707997256645855453970045994908642223910419'
+  volume_usd: 2730303.83
+  eligible: true
+  start: '2026-06-21T21:41:16.028663Z'
+  deadline_utc: '2026-08-19T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2633430'
+  question: US-Iran Final Nuclear Deal by August 31, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-august-31-2026-20260621201255154
+  yes_token: '37071201064004867793384227173951609485390907960072244087184888120714199352869'
+  volume_usd: 4562610.17
+  eligible: true
+  start: '2026-06-21T21:41:12.18279Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2696746'
+  question: US-Iran Final Nuclear Deal by September 30, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-september-30-2026
+  yes_token: '14466055037608627931561046129222135087821973151712155655664112537759623167836'
+  volume_usd: 2367468.5
+  eligible: true
+  start: '2026-06-26T18:35:16.990234Z'
+  deadline_utc: '2026-10-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '3491459'
+  question: US-Iran Final Nuclear Deal by October 31, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-october-31-2026
+  yes_token: '19257192402836672827194864841796808376768686511060585979006316721934662443508'
+  volume_usd: 1547718.96
+  eligible: true
+  start: '2026-08-10T15:18:20.716306Z'
+  deadline_utc: '2026-11-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '3491438'
+  question: US-Iran Final Nuclear Deal by November 30, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-november-30-2026
+  yes_token: '53124553100683680148684669408493487426994479513620598765154459171610394573330'
+  volume_usd: 1024010.77
+  eligible: true
+  start: '2026-08-10T15:19:27.221261Z'
+  deadline_utc: '2026-12-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '2696747'
+  question: US-Iran Final Nuclear Deal by December 31, 2026?
+  arm: political
+  family: final_nuclear_deal
+  event_id: '620025'
+  slug: us-iran-final-nuclear-deal-by-december-31-2026-191
+  yes_token: '31155599200443620024532103683912072563894181253510224263086924270624693692711'
+  volume_usd: 5311137.26
+  eligible: true
+  start: '2026-06-26T19:31:23.212Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.0025", "0.9975"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 310b99fcaeb4610990f96596c669349cf780f3be09d4aeec559dc7722804b607
+- id: '3324624'
+  question: US-Iran Hormuz Agreement by August 15?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: untitled-market-1-20260803235754057
+  yes_token: '75799333315352016520170433382192890474283005430766993151173841964954210124597'
+  volume_usd: 369093.55
+  eligible: true
+  start: '2026-08-04T02:59:40.617Z'
+  deadline_utc: '2026-08-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 3f22164bc256b0ceff1118e7c5d5cc09f9a46e45f8d1fa78ef232693f1298c59
+- id: '3324625'
+  question: US-Iran Hormuz Agreement by August 31?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-august-31-20260804000051471
+  yes_token: '91570590690641088544290660823634625453926632109992583886416794033671791601246'
+  volume_usd: 366185.77
+  eligible: true
+  start: '2026-08-04T02:59:32.087Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 3f22164bc256b0ceff1118e7c5d5cc09f9a46e45f8d1fa78ef232693f1298c59
+- id: '3701629'
+  question: US-Iran Hormuz Agreement by September 15?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-september-15
+  yes_token: '3937726183724121397938767335168339674393355059024923317120625910960723572093'
+  volume_usd: 279612.44
+  eligible: true
+  start: '2026-08-18T16:20:54.395118Z'
+  deadline_utc: '2026-09-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 3f22164bc256b0ceff1118e7c5d5cc09f9a46e45f8d1fa78ef232693f1298c59
+- id: '3701662'
+  question: US-Iran Hormuz Agreement by September 30?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-september-30
+  yes_token: '70797640598204507566607682904927330776781230123700201973007682185470910680582'
+  volume_usd: 445693.69
+  eligible: true
+  start: '2026-08-18T16:20:59.133159Z'
+  deadline_utc: '2026-10-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 3f22164bc256b0ceff1118e7c5d5cc09f9a46e45f8d1fa78ef232693f1298c59
+- id: '5087227'
+  question: US-Iran Hormuz Agreement by October 7?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-october-7
+  yes_token: '61514028701368977354321151052477513695015649337302383269332905849925728645607'
+  volume_usd: 60200.93
+  eligible: false
+  start: '2026-09-28T17:51:17Z'
+  deadline_utc: '2026-10-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '5074918'
+  question: US-Iran Hormuz Agreement by October 15?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-october-15
+  yes_token: '18121823163183446419580104480237085736687284346743322398635634469872767508250'
+  volume_usd: 149841.33
+  eligible: true
+  start: '2026-09-28T14:12:25Z'
+  deadline_utc: '2026-10-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '5074920'
+  question: US-Iran Hormuz Agreement by October 31?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-october-31
+  yes_token: '62865105917534279918379008021805675209057971304971907560830989799715631254802'
+  volume_usd: 449778.21
+  eligible: true
+  start: '2026-09-28T14:12:25Z'
+  deadline_utc: '2026-11-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '5571194'
+  question: US-Iran Hormuz Agreement by November 2?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-november-2
+  yes_token: '11196059633424088251565576341000502663990021396961888443608590973643317640973'
+  volume_usd: 461831.66
+  eligible: true
+  start: '2026-10-11T17:44:28Z'
+  deadline_utc: '2026-11-03T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '6612044'
+  question: US-Iran Hormuz Agreement by November 6?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-november-6
+  yes_token: '61643330369646322306264158549598471672144250628429448924277826264501514858396'
+  volume_usd: 123223.95
+  eligible: true
+  start: '2026-11-02T23:42:55Z'
+  deadline_utc: '2026-11-07T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '5087226'
+  question: US-Iran Hormuz Agreement by November 30, 2026?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-november-30
+  yes_token: '115493632799264792730434819071535743213979554073329435975177567583389396615289'
+  volume_usd: 1154237.86
+  eligible: true
+  start: '2026-09-28T17:51:17Z'
+  deadline_utc: '2026-12-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '5087228'
+  question: US-Iran Hormuz Agreement by December 31, 2026?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-december-31
+  yes_token: '43993028952467754802149615067191589532111111085206465426867400888500760876097'
+  volume_usd: 1076302.27
+  eligible: true
+  start: '2026-09-28T17:51:17Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.0035", "0.9965"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 006054bf8f520adf2b201308594f01567b49b137388d04b28b95694420c413e0
+- id: '7370257'
+  question: US-Iran Hormuz Agreement by January 31, 2027?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-january-31-2027
+  yes_token: '5924138769387930352027314885715029972453055266644722170647599999871981374208'
+  volume_usd: 52519.69
+  eligible: false
+  start: '2026-11-26T14:04:44Z'
+  deadline_utc: '2027-02-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.05", "0.95"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: aee34068a360211847b2fc76df880548d15e9b9b204b996dfb8cc9b37d4b5d0f
+- id: '7370256'
+  question: US-Iran Hormuz Agreement by March 31, 2027?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-march-31-2027
+  yes_token: '58101132499070465072583327646964606274872297839516833344780934190445547934343'
+  volume_usd: 21963.5
+  eligible: false
+  start: '2026-11-26T14:04:44Z'
+  deadline_utc: '2027-04-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.145", "0.855"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: aee34068a360211847b2fc76df880548d15e9b9b204b996dfb8cc9b37d4b5d0f
+- id: '7394134'
+  question: US-Iran Hormuz Agreement by June 30, 2027?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-june-30-2027
+  yes_token: '21488912847555764159653717820835162202679711236091626545538461788927575892586'
+  volume_usd: 17058.63
+  eligible: false
+  start: '2026-11-27T14:35:54Z'
+  deadline_utc: '2027-07-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.3", "0.7"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: aee34068a360211847b2fc76df880548d15e9b9b204b996dfb8cc9b37d4b5d0f
+- id: '7394133'
+  question: US-Iran Hormuz Agreement by December 31, 2027?
+  arm: political
+  family: hormuz_agreement
+  event_id: '794064'
+  slug: us-iran-hormuz-agreement-by-december-31-2027
+  yes_token: '108998082249258733037355782375855450167729733481067851533907862474678407719722'
+  volume_usd: 22466.02
+  eligible: false
+  start: '2026-11-27T14:35:51Z'
+  deadline_utc: '2028-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.415", "0.585"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: aee34068a360211847b2fc76df880548d15e9b9b204b996dfb8cc9b37d4b5d0f
+- id: '1402792'
+  question: US-Iran nuclear deal by March 31?
+  arm: political
+  family: nuclear_deal
+  event_id: '219360'
+  slug: us-iran-nuclear-deal-by-march-31
+  yes_token: '74193761697677941585954766367922495031410290181541344957285147399752058444934'
+  volume_usd: 1551321.57
+  eligible: true
+  start: '2026-02-20T21:18:00.240203Z'
+  deadline_utc: '2026-04-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 77e42753c483419145c701c6f80c634df17d58cae41cbfa1c770d40ca606fe41
+- id: '1543487'
+  question: US-Iran nuclear deal by April 30?
+  arm: political
+  family: nuclear_deal
+  event_id: '257313'
+  slug: us-iran-nuclear-deal-by-april-30
+  yes_token: '112492422223721833247811647742275675824808408889541609334054707084262154976006'
+  volume_usd: 2509427.03
+  eligible: true
+  start: '2026-03-09T21:05:41.285801Z'
+  deadline_utc: '2026-05-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: e57afbaa71b85e5757b4af305429ecbadfb8f38a0a334dde30d35439b9c407df
+- id: '2111640'
+  question: US-Iran nuclear deal by May 31?
+  arm: political
+  family: nuclear_deal
+  event_id: '429471'
+  slug: us-iran-nuclear-deal-by-may-31-974
+  yes_token: '74212672038111642338418441232512878463316619437420953019668868649846340962463'
+  volume_usd: 6905766.89
+  eligible: true
+  start: '2026-04-29T02:42:01.439Z'
+  deadline_utc: '2026-06-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0cf5e1098806f462c753a8de13de63fe15650b10a2d644a9fe1c694d4738cb21
+- id: '957019'
+  question: US-Iran nuclear deal by June 30?
+  arm: political
+  family: nuclear_deal
+  event_id: '108031'
+  slug: us-iran-nuclear-deal-by-june-30
+  yes_token: '68283792174293775430535402015214113701251372409839518501034763677920213819299'
+  volume_usd: 11324069.04
+  eligible: true
+  start: '2025-12-17T22:48:36.561004Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: ea977c789472da7869d777d26347042dec4fca503391d52ac8532d02bc3aa70d
+- id: '2355359'
+  question: US-Iran nuclear deal by July 31?
+  arm: political
+  family: nuclear_deal
+  event_id: '524355'
+  slug: us-iran-nuclear-deal-by-july-31
+  yes_token: '18661832458154982918611035703593393214447064696342108857315332547417568688030'
+  volume_usd: 399418.18
+  eligible: true
+  start: '2026-05-26T05:04:22.685769Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 2d5fa58c6d72e85054d3b999ef070f8be8fad5dd7be2bf26f1d7fa6232a294d1
+- id: '7523883'
+  question: US-Iran Nuclear Deal by January 31, 2027?
+  arm: political
+  family: nuclear_deal
+  event_id: '1493129'
+  slug: us-iran-nuclear-deal-by-january-31-2027
+  yes_token: '644542477221844977050804531514625688758120284744672500333860855072281329664'
+  volume_usd: 36403.76
+  eligible: false
+  start: '2026-12-02T03:43:58Z'
+  deadline_utc: '2027-02-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.0495", "0.9505"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0484528d481fc48436d424fcc4e0f2ad83ab7c2700c82ec50dabcc8cd83977fd
+- id: '7523884'
+  question: US-Iran Nuclear Deal by March 31, 2027?
+  arm: political
+  family: nuclear_deal
+  event_id: '1493129'
+  slug: us-iran-nuclear-deal-by-march-31-2027
+  yes_token: '803805359475665431701236632201288724457556931547050195206790640097550139392'
+  volume_usd: 10035.2
+  eligible: false
+  start: '2026-12-02T03:43:58Z'
+  deadline_utc: '2027-04-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.085", "0.915"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0484528d481fc48436d424fcc4e0f2ad83ab7c2700c82ec50dabcc8cd83977fd
+- id: '7523885'
+  question: US-Iran Nuclear Deal by June 30, 2027?
+  arm: political
+  family: nuclear_deal
+  event_id: '1493129'
+  slug: us-iran-nuclear-deal-by-june-30-2027
+  yes_token: '732266678606501935208200978797953008763679235192095725251011532089846661120'
+  volume_usd: 13465.81
+  eligible: false
+  start: '2026-12-02T03:43:58Z'
+  deadline_utc: '2027-07-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.185", "0.815"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0484528d481fc48436d424fcc4e0f2ad83ab7c2700c82ec50dabcc8cd83977fd
+- id: '7523886'
+  question: US-Iran Nuclear Deal by December 31, 2027?
+  arm: political
+  family: nuclear_deal
+  event_id: '1493129'
+  slug: us-iran-nuclear-deal-by-december-31-2027
+  yes_token: '609943360171081005342705918793694533636561664653454920697901269947101741056'
+  volume_usd: 22689.71
+  eligible: false
+  start: '2026-12-02T03:43:58Z'
+  deadline_utc: '2028-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.285", "0.715"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 0484528d481fc48436d424fcc4e0f2ad83ab7c2700c82ec50dabcc8cd83977fd
+- id: '1919417'
+  question: US x Iran permanent peace deal by April 22, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-april-22-2026
+  yes_token: '10355316169421062771540371697837923442956106006258739802114788264214901200573'
+  volume_usd: 26051734.52
+  eligible: true
+  start: '2026-04-08T16:16:14.414324Z'
+  deadline_utc: '2026-04-23T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2047426'
+  question: US x Iran permanent peace deal by April 24, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-april-24-2026
+  yes_token: '73451767581833755534290283287150634572320766963843705278849195665912417601921'
+  volume_usd: 2840339.14
+  eligible: true
+  start: '2026-04-21T21:33:58.140421Z'
+  deadline_utc: '2026-04-25T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '1919421'
+  question: US x Iran permanent peace deal by April 30, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-april-30-2026-925
+  yes_token: '64575112906857627673396031002364315784778510108272214779568803819416675082435'
+  volume_usd: 24173101.27
+  eligible: true
+  start: '2026-04-08T16:16:30.033Z'
+  deadline_utc: '2026-05-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2182248'
+  question: US x Iran permanent peace deal by May 8, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-8-2026
+  yes_token: '53886837528295918199173213040710747917684350390439332312874024244950707854931'
+  volume_usd: 2171151.99
+  eligible: true
+  start: '2026-05-07T15:37:37.25569Z'
+  deadline_utc: '2026-05-09T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2182249'
+  question: US x Iran permanent peace deal by May 11, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-11-2026
+  yes_token: '22816012951780458167668705790296878696108244233480341128638214613962237032260'
+  volume_usd: 5134068.76
+  eligible: true
+  start: '2026-05-07T15:37:35.188169Z'
+  deadline_utc: '2026-05-12T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2182250'
+  question: US x Iran permanent peace deal by May 13, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-13-2026
+  yes_token: '42668369151459316227719399008269940824030721664501669546980811568526930947689'
+  volume_usd: 2650977.83
+  eligible: true
+  start: '2026-05-07T15:37:51.554122Z'
+  deadline_utc: '2026-05-14T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2099029'
+  question: US x Iran permanent peace deal by May 15, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-15-2026-144-885-839
+  yes_token: '88304163265734087403223321042172792808390195323159743956352682998398711353447'
+  volume_usd: 18446435.32
+  eligible: true
+  start: '2026-04-27T18:01:34.056Z'
+  deadline_utc: '2026-05-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2297854'
+  question: US x Iran permanent peace deal by May 22, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-22-2026
+  yes_token: '107715390014862406485536118714081498606413437514382660058593986098320182104000'
+  volume_usd: 7704920.4
+  eligible: true
+  start: '2026-05-18T23:17:03.969218Z'
+  deadline_utc: '2026-05-23T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2324252'
+  question: US x Iran permanent peace deal by May 26, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-26-2026
+  yes_token: '72964978221398605522514751377428383911377976290846845653048953950250638951071'
+  volume_usd: 22930944.34
+  eligible: true
+  start: '2026-05-21T17:19:08.661223Z'
+  deadline_utc: '2026-05-27T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '1919425'
+  question: US x Iran permanent peace deal by May 31, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-may-31-2026-333-871-241-192-799-449-125
+  yes_token: '72094069823942324362885404801938332659316240217382754851102758232469673300092'
+  volume_usd: 87888981.29
+  eligible: true
+  start: '2026-04-08T16:19:31.125Z'
+  deadline_utc: '2026-06-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2334107'
+  question: US x Iran permanent peace deal by June 7, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-june-7-2026
+  yes_token: '15995243820336177841554632127584222169952027258346817014909996961549144471612'
+  volume_usd: 19099091.53
+  eligible: true
+  start: '2026-05-22T21:57:34.953942Z'
+  deadline_utc: '2026-06-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2270330'
+  question: US x Iran permanent peace deal by June 15, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-june-15-2026-734-856-129
+  yes_token: '5904694069529905826680225678119990013628860098514322777023141327768111791078'
+  volume_usd: 177370818.44
+  eligible: true
+  start: '2026-05-15T20:13:39.789Z'
+  deadline_utc: '2026-06-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '1962237'
+  question: US x Iran permanent peace deal by June 30, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-june-30-2026-837-641-896-877-363-892-537-597
+  yes_token: '31867385211987925701696042012772036156561382644688734856312468506547392739862'
+  volume_usd: 49036513.61
+  eligible: true
+  start: '2026-04-12T20:50:20.876Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2270338'
+  question: US x Iran permanent peace deal by July 31, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-july-31-2026-831-252
+  yes_token: '99566541619640652317512639709808184120400767516277184685355777020179304540844'
+  volume_usd: 12699539.82
+  eligible: true
+  start: '2026-05-15T20:13:34.764Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2413571'
+  question: US x Iran permanent peace deal by August 31, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-august-31-2026
+  yes_token: '18350166227701937595781661497315771588029127293300032980353664093725965421470'
+  volume_usd: 3658876.83
+  eligible: true
+  start: '2026-06-01T20:17:39.713064Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2413572'
+  question: US x Iran permanent peace deal by October 31, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-october-31-2026
+  yes_token: '87454787582145370245918768733918745779368258596964798398674915534231998102607'
+  volume_usd: 2643992.14
+  eligible: true
+  start: '2026-06-01T20:18:00.600905Z'
+  deadline_utc: '2026-11-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '2155052'
+  question: US x Iran permanent peace deal by December 31, 2026?
+  arm: political
+  family: peace_deal
+  event_id: '357807'
+  slug: us-x-iran-permanent-peace-deal-by-december-31-2026-961-587-341-574-555-817
+  yes_token: '104718292808309433767402444061650910790437726449955521731268760928480423099204'
+  volume_usd: 14411915.11
+  eligible: true
+  start: '2026-05-04T14:49:25.357Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["1", "0"]'
+  names_portwatch: false
+  names_ship_count: false
+  rules_sha256: 1e9f7754e07e164043a5bedcd5a16ca673794d0223453c9a0168230601697ddb
+- id: '1540766'
+  question: Strait of Hormuz traffic returns to normal by end of April?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '256854'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-april-30
+  yes_token: '77893140510362582253172593084218413010407941075415081594586195705930819989216'
+  volume_usd: 38005859.14
+  eligible: true
+  start: '2026-03-09T18:03:29.402Z'
+  deadline_utc: '2026-05-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 5f9f9d58ec20e11affe7c34227d4fec52995f26ea90b01b0b2579169fd9f30cb
+- id: '2054133'
+  question: Strait of Hormuz traffic returns to normal by May 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '407225'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-may-15
+  yes_token: '9476445326282666463762072399564010356029268509631635291163637063240758755114'
+  volume_usd: 17940559.11
+  eligible: true
+  start: '2026-04-22T18:13:00.463Z'
+  deadline_utc: '2026-05-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 175e3e15b9b96c51536adc35e6852be4fd4ab58ef913c574fb8cd3a44f62b7f0
+- id: '1809560'
+  question: Strait of Hormuz traffic returns to normal by end of May?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '329821'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-end-of-may
+  yes_token: '75845920741796858670183364159540464375486880005358999101126589340494255300090'
+  volume_usd: 34564221.92
+  eligible: true
+  start: '2026-03-31T21:44:10.759Z'
+  deadline_utc: '2026-06-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: e624e77e1863316fc3b8801f79a0f52693613068e3cb1340adf2d1e1231f93bb
+- id: '2354976'
+  question: Strait of Hormuz traffic returns to normal by June 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '524097'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-june-15
+  yes_token: '64982649349833799070726872985810077351223251203012444487225704868921642973394'
+  volume_usd: 12147872.86
+  eligible: true
+  start: '2026-05-26T05:04:24.758Z'
+  deadline_utc: '2026-06-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 7e621f9b0e7e51dd63c473049a6c240bf3e10cb3dce3b9e6cce49fe3faf7fb7e
+- id: '1971905'
+  question: Strait of Hormuz traffic returns to normal by end of June?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '375597'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-end-of-june
+  yes_token: '46130022848920611732202507184264902690726361824951579816156441452797397798181'
+  volume_usd: 44111324.78
+  eligible: true
+  start: '2026-04-13T22:16:43.957993Z'
+  deadline_utc: '2026-07-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 0b38514a6bc0f193ab39aab98a22bd1b3de26613354072e5c7b15480d6c4885c
+- id: '2683710'
+  question: Strait of Hormuz traffic returns to normal by July 7?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '633974'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-july-7-20260625174256255
+  yes_token: '1740091850020518445762815145218520512685726148075165972144421941082061931147'
+  volume_usd: 2203741.85
+  eligible: true
+  start: '2026-06-25T18:26:16.353159Z'
+  deadline_utc: '2026-07-08T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: c3dfdefdd8b1f4f9ef1a1487a2d13eb7ff419c49e0b3130e8cd1c553162744f6
+- id: '2535468'
+  question: Strait of Hormuz traffic returns to normal by July 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '591973'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-july-15
+  yes_token: '89075579425844467185868633488322759623361856543369509366205030098390192743019'
+  volume_usd: 11792334.44
+  eligible: true
+  start: '2026-06-13T21:49:27.766504Z'
+  deadline_utc: '2026-07-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 51ae56a15eef246e875704f7d123cdbfa6bf35d0871259395d6a29d05d0fb2fb
+- id: '2176262'
+  question: Strait of Hormuz traffic returns to normal by July 31?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '455867'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-july-31
+  yes_token: '106929013576622300718402895513457875547556389240247806666273814836599548721421'
+  volume_usd: 24291658.0
+  eligible: true
+  start: '2026-05-11T13:14:49.964Z'
+  deadline_utc: '2026-08-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: aecb7dc150e6e352368b78746c19e9dc7155f0d9aa3b9372d16a5c68f5c2c60e
+- id: '3128885'
+  question: Strait of Hormuz traffic returns to normal by August 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '660108'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-august-15-20260727171036148
+  yes_token: '46733641692303589497067975944983817973005458083506506012270818964693443326225'
+  volume_usd: 7192394.76
+  eligible: true
+  start: '2026-07-27T17:50:28.17351Z'
+  deadline_utc: '2026-08-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 6a58de4f17d48b4c34cef996545fea47e2b246bb48383f7fa9318eba6a68d13f
+- id: '2774056'
+  question: Strait of Hormuz traffic returns to normal by August 31?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '660108'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-august-31-20260702154212320
+  yes_token: '105426373826369935595603860663411604941599130211176020843036778867927711117332'
+  volume_usd: 18063387.16
+  eligible: true
+  start: '2026-07-02T21:49:34.448693Z'
+  deadline_utc: '2026-09-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 147357df12502456a78aa45a911c6aafc32f9436053b43ca7c363655adbea42d
+- id: '3501952'
+  question: Strait of Hormuz traffic returns to normal by September 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '830255'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-september-15-20260810150912478
+  yes_token: '792896940617101609095080343806493099086366718518381398857436002509498065050'
+  volume_usd: 2543177.23
+  eligible: true
+  start: '2026-08-11T09:20:21.932904Z'
+  deadline_utc: '2026-09-16T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: d116f192129f8759977ef60fafe533a21e49dfdbe8e9375ce409f41c27f24691
+- id: '2774057'
+  question: Strait of Hormuz traffic returns to normal by September 30?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '660109'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-september-30-20260702154339440
+  yes_token: '23545193122217391289335133742859160842475987880562465754342378273033942179195'
+  volume_usd: 12299800.91
+  eligible: true
+  start: '2026-07-02T21:49:47.480763Z'
+  deadline_utc: '2026-10-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 7a00b90f8fe8d574324b53f75974e5e7a80cf28447d9f9acfc2df808784d223e
+- id: '3501950'
+  question: Strait of Hormuz traffic returns to normal by October 31?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '830253'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-october-31-20260810151043583
+  yes_token: '65318042793305154928481822061228422214615698483328483747495637152414701080541'
+  volume_usd: 4685529.45
+  eligible: true
+  start: '2026-08-11T09:19:18.848969Z'
+  deadline_utc: '2026-11-01T03:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 775b5618156abde3edd5c87b4976c8119615031556499e35c3b65b637983d9d5
+- id: '3501951'
+  question: Strait of Hormuz traffic returns to normal by November 30?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '830254'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-november-30-20260810151158765
+  yes_token: '18077313030201522388676673488157544588986077823815688276055531102255531898625'
+  volume_usd: 2804163.32
+  eligible: true
+  start: '2026-08-11T09:20:18.921762Z'
+  deadline_utc: '2026-12-01T04:59:59Z'
+  closed: true
+  outcome_prices: '["0", "1"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 90a4ed8d8c36a715fd410b007457c6344052879c770d763955c3397f941a6ead
+- id: '7049746'
+  question: Strait of Hormuz traffic returns to normal by December 15?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '455875'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-december-15-20260721191746747
+  yes_token: '23957524349067696817109673095415793809196616927159072441278267136191295853436'
+  volume_usd: 0.0
+  eligible: false
+  start: '2026-11-14T22:41:57Z'
+  deadline_utc: '2026-12-16T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.5", "0.5"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: c6a0fe223874e04473425e4a84d70a91a88b7956144bdb8c3d705d9d470c8a3d
+- id: '2176270'
+  question: Strait of Hormuz traffic returns to normal by December 31?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '455875'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-december-31
+  yes_token: '83783489454659420807679723574840032660002326710045123865554753994450797728825'
+  volume_usd: 19797950.79
+  eligible: true
+  start: '2026-05-11T13:03:57.905316Z'
+  deadline_utc: '2027-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.0025", "0.9975"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: cb371ec8e828421f47cbb688988125d12401981984ee047e317fc25d02bc0b07
+- id: '7029324'
+  question: Strait of Hormuz traffic returns to normal by January 31, 2027?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '1383700'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-january-31-2027
+  yes_token: '47773721536708465857978427277862619955760056697021234888151915320049378353879'
+  volume_usd: 89883.7
+  eligible: false
+  start: '2026-11-14T02:32:40Z'
+  deadline_utc: '2027-02-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.0215", "0.9785"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 96deb9d4296d0e1825102fdafa5b2ee58df8eac1d2ecf194367238cf8bd3523e
+- id: '7029325'
+  question: Strait of Hormuz traffic returns to normal by March 31, 2027?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '1383700'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-march-31-2027
+  yes_token: '16673133238829642592046258386554496223505931984618140120464454881742125122425'
+  volume_usd: 92783.31
+  eligible: false
+  start: '2026-11-14T02:32:40Z'
+  deadline_utc: '2027-04-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.065", "0.935"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 96deb9d4296d0e1825102fdafa5b2ee58df8eac1d2ecf194367238cf8bd3523e
+- id: '7029326'
+  question: Strait of Hormuz traffic returns to normal by June 30, 2027?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '1383700'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-june-30-2027
+  yes_token: '76820747369371623392063108834179720272179307951244393494614047362505977767277'
+  volume_usd: 81469.12
+  eligible: false
+  start: '2026-11-14T02:32:40Z'
+  deadline_utc: '2027-07-01T03:59:59Z'
+  closed: false
+  outcome_prices: '["0.155", "0.845"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 96deb9d4296d0e1825102fdafa5b2ee58df8eac1d2ecf194367238cf8bd3523e
+- id: '7029327'
+  question: Strait of Hormuz traffic returns to normal by December 31, 2027?
+  arm: portwatch
+  family: traffic_normal
+  event_id: '1383700'
+  slug: strait-of-hormuz-traffic-returns-to-normal-by-december-31-2027
+  yes_token: '80250270975714597608597638532768861797159028694003271886305392431898483909636'
+  volume_usd: 85851.26
+  eligible: false
+  start: '2026-11-14T02:32:40Z'
+  deadline_utc: '2028-01-01T04:59:59Z'
+  closed: false
+  outcome_prices: '["0.28", "0.72"]'
+  names_portwatch: true
+  names_ship_count: true
+  rules_sha256: 96deb9d4296d0e1825102fdafa5b2ee58df8eac1d2ecf194367238cf8bd3523e
