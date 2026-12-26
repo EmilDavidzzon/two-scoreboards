@@ -1,8 +1,8 @@
 # Independent checks
 
-Four separate Claude sessions checked the finished analysis on 26 December 2026. None had seen the build, and each got only what its task needed. They share a model with the session that built the study, so they do not replace a human referee. A prompt for one more audit is in [SECOND_AUDIT_PROMPT.md](SECOND_AUDIT_PROMPT.md).
+Four separate Claude sessions checked the finished analysis on 26 December 2026. None had seen the build, and each got only what its task needed. They share a model with the session that built the study, so they do not replace a human referee. A second audit was made after publication: [report and what was done about it](SECOND_AUDIT.md), [prompt](SECOND_AUDIT_PROMPT.md).
 
-**Outcome.** One error in the code was found and corrected. No conclusion about a hypothesis changed. The wording of several conclusions became weaker: the question whether the link loosened after 1 August is now called open.
+**Outcome.** Two errors in the code were found and corrected: the dates of six currency series, and step counts of two variants that were shown nowhere. No conclusion about a hypothesis changed. The wording of several conclusions became weaker: the question whether the link loosened after 1 August is now called open.
 
 The registered main test was not changed. Where the code does what the registration says, a flaw in the design is reported next to the result and not repaired in it.
 
@@ -43,7 +43,7 @@ New code from the raw files and `PREREGISTRATION.md` alone ([replication/core.py
 
 ## 3. Claims and citations
 
-About 230 sentences with numbers in the paper, 85 elsewhere and all 28 cited works were compared with the result files and the texts. Every generated number was right. These statements were wrong or unsupported and have been corrected:
+About 230 sentences with numbers in the paper, 85 elsewhere and all 28 cited works were compared with the result files and the texts. Every generated number was right. These statements were wrong or unsupported and have been corrected (12 and 13 only in part at first, and completed after the second audit):
 
 1. The appendix on the checks was a placeholder, and `docs/AUDIT.md` was missing.
 2. "Actual traffic went the other way" after 1 August. The estimates do not show a steady rise.

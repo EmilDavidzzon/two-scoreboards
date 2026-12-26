@@ -9,4 +9,19 @@
 | Paper, dashboard, tests, workflows | done, live |
 | Four independent checks | done, see `AUDIT.md` |
 | Second audit prompt | `SECOND_AUDIT_PROMPT.md` |
+| Second audit | done after publication, answered in `SECOND_AUDIT.md`; new calculations in `results/after_second_audit.json`, none registered |
 | Portfolio | card in a pull request on the portfolio repository, for Emil to read and merge |
+
+## Last round, asked for by Emil on 26 December 2026
+
+For a restarted session: do the first open step.
+
+| Step | State |
+|---|---|
+| Ten corrections after the second audit | done in the files, see `SECOND_AUDIT.md` |
+| Tests, build, push, both workflows green | open |
+| Card and screenshots in portfolio pull request 6 | open |
+| Check by a fresh subagent that changes nothing, then fix real errors only | open |
+| Live dashboard and PDF equal the repository, at 375 and 1280 px | open |
+| Merge pull request 6, only if Emil's conditions hold | open |
+| Final commit named here | open |

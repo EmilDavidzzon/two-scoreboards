@@ -25,7 +25,7 @@ TAIL = """
 
 - **{abstract}:** the page with the abstract was not logged when it was read. A copy was logged afterwards, at {late}. No PDF was opened, so there is no hash of one.
 - **arXiv papers:** the log has the address without a version number. The version is the one stamped on the first page of the PDF. The address with the version number gives the same file.
-- **Licence pages:** the pages in the licence column are logged under `data/raw/licences/`, with four exceptions. The Bank of Canada's paper page and terms, the St. Louis Fed's legal page and the archive page for clarkmccracken2012 were read on 26 December 2026, but refused or timed out when the logging script asked for them.
+- **Licence pages:** the pages in the licence column are logged under `data/raw/licences/`, with five exceptions. The Bank of Canada's paper page and terms, the St. Louis Fed's legal page, the archive page for clarkmccracken2012 and the research database record for diebold1991 were read on 26 December 2026, but refused or timed out when the logging script asked for them.
 
 ## PDFs in this repository
 
@@ -63,8 +63,8 @@ UNREAD = (
     ("Kilian (2009)", "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market", "10.1257/aer.99.3.1053"),
     ("Manski (2006)", "Interpreting the predictions of prediction markets", "10.1016/j.econlet.2006.01.004"),
     ("Politis and Romano (1994)", "The Stationary Bootstrap", "10.1080/01621459.1994.10476870"),
-    ("Diebold and Mariano (1995)", "Comparing Predictive Accuracy. The record found is that of the NBER version of 1994", "10.3386/t0169"),
-    ("Harvey, Leybourne and Newbold (1997)", "Testing the equality of prediction mean squared errors", "10.1016/s0169-2070(96)00719-4"),
+    ("Diebold and Mariano (1995)", "Comparing Predictive Accuracy. The record found is that of the NBER version of 1994. The paper cites the discussion paper of 1991 instead (diebold1991)", "10.3386/t0169"),
+    ("Harvey, Leybourne and Newbold (1997)", "Testing the equality of prediction mean squared errors. The correction is cited from harvey2017, which restates it", "10.1016/s0169-2070(96)00719-4"),
     ("Arslanalp, Koepke and Verschuur (2021)", "Tracking Trade from Space: An Application to Pacific Island Countries", "10.5089/9781513593531.001"),
     ("IMF Working Paper 2026/218", "Fear and Shortages: Identifying Geopolitical Risk and Supply Disruptions in Energy Markets. The title is from the project's instructions. No record was found in Crossref", None),
     ("Ng, Peng, Tao and Zhou (2026)", "Price Discovery and Trading in Modern Prediction Markets. Crossref dates the record to 2025", "10.2139/ssrn.5331995"),
@@ -119,7 +119,7 @@ def text() -> str:
     late = m[f"data/raw/licences/{abstract[0]}.html"]["retrieved_utc"].replace("T", " ").rstrip("Z") + " UTC"
     unread = "\n".join(f"- **{a}:** {t}. " + (f"[doi:{d}](https://doi.org/{d.replace('(', '%28').replace(')', '%29')})" if d else "") for a, t, d in UNREAD).replace(". \n", ".\n")
     dead = "\n".join(f"- **{k}**, https://doi.org/{bib[k]['doi']}: {why}." for k, why in DEAD.items())
-    dead += "\n\nThe DOI links of caldara2022, mahrous2026 and stockwatson2002 refuse scripts with 403 and open in a browser."
+    dead += "\n\nThe DOI links of caldara2022, diebold1991, mahrous2026 and stockwatson2002 refuse scripts with 403 and open in a browser."
     return (HEAD.format(n=len(bib), read=len(bib) - len(abstract), abstract=" and ".join(abstract)) + "\n".join(rows) + "\n"
             + TAIL.format(abstract=" and ".join(abstract), late=late, kept="\n".join(kept), dead=dead, unread=unread, other=OTHER + "\n".join(other)))
 

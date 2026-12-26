@@ -2,6 +2,8 @@
 
 Paste everything below the line into a new Claude Code session. It reports and changes nothing.
 
+This is the prompt as it was used for the [second audit](SECOND_AUDIT.md). Where it says "9 times out of 10", the figure applies to the registered test, which caps the largest 1% of odds changes at each end. Without the cap a gap of 0.040 is not excluded.
+
 ---
 
 You are auditing a finished research project that another Claude session built: https://github.com/EmilDavidzzon/two-scoreboards. Site: https://emildavidzzon.github.io/two-scoreboards/. You did not build it and you owe it nothing. Assume that there are errors left and try to find them.

@@ -12,7 +12,7 @@ s_t = c + \sum_{l=1}^{5} B_l s_{t-l} + u_t, \qquad u_t \sim N(0, \Sigma).
 \end{equation}
 The odds indices $pol_t$ and $pw_t$ average the contracts of each group after correcting for their different deadlines, as in Figure~\ref{fig:odds}, and enter in log-odds. $brent_t$ is the daily Brent return in per cent. The three factors account for \VarFactorShare\% of the variance of the panel. Brent itself is not in the panel, but WTI is.
 
-The sample is short: \VarDays{} trading days, of which \VarFilled{} have a value carried forward because no contract had a usable price. (The registration says 23 of 179. It counted four days at the end on which no PortWatch contract had a price; the model ends on the last day with a price in both groups.) A Bayesian prior of the Minnesota type keeps the \VarPanel-series information from being overfitted. It pulls each odds index towards a random walk and everything else towards zero, more strongly at longer lags. The tightness of the prior is the value that maximises the marginal likelihood \citep{giannone2012}, here \VarLambda{} in the main ordering. That paper does this for systems without factors, and \citet{banbura2008} choose the tightness of a factor model in another way, so the combination is this study's own.
+The sample is short: \VarDays{} trading days, of which \VarFilled{} have a value carried forward because no contract had a usable price. A Bayesian prior of the Minnesota type keeps the \VarPanel-series information from being overfitted. It pulls each odds index towards a random walk and everything else towards zero, more strongly at longer lags. The tightness of the prior is the value that maximises the marginal likelihood \citep{giannone2012}, here \VarLambda{} in the main ordering. That paper does this for systems without factors, and \citet{banbura2008} choose the tightness of a factor model in another way, so the combination is this study's own.
 
 Surprises are identified by ordering: a variable can react on the same day to those before it, not to those after it. Brent comes last. Because the order of the two odds indices is arbitrary, both orders are reported, and two further versions place the odds before the factors. I call the results surprises in the odds. They are not causes: the same news can move the odds and oil at the same moment.
 
@@ -28,8 +28,6 @@ H3 is not supported. When the political index comes first, surprises in the poli
 \end{figure}
 
 The estimates lean the other way (Figure~\ref{fig:fevd}). The PortWatch share is the larger in all four orderings, with a probability between \VarOneProbRev{} and more than 0.99. This was not a registered hypothesis, so it is a description and not a finding. It also depends on the sample and the number of factors: with five factors and the political index first the two shares are nearly equal (Appendix~\ref{app:favar}).
-
-One reason to expect such a result is the kind of event. Whether ships return is close to the question of how much oil reaches the market. Whether a treaty is signed is one step further away.
 
 \begin{figure}[t]
 \centering

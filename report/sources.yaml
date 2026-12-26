@@ -115,6 +115,16 @@ clarkwest2005:
   version: Kansas City Fed Research Working Paper 05-05, 15 November 2005
   licence: None stated in the file or on its RePEc page
   page: https://ideas.repec.org/p/fip/fedkrw/rwp05-05.html
+diebold1991:
+  file: dm1991.pdf
+  version: Minneapolis Fed Discussion Paper 52, September 1991, a scan. Neither the NBER version of 1994 nor the article of 1995 was read
+  licence: CC BY-NC 4.0 according to the [record](https://doi.org/10.21034/dp.52) in the Bank's research database. The Bank's own page for the paper says that all rights are reserved, so the terms are not clear
+  page: https://www.minneapolisfed.org/research/discussion-papers/comparing-predictive-accuracy-i-an-asymptotic-test
+harvey2017:
+  file: hlw2017.pdf
+  version: Granger Centre Discussion Paper 17/03, 3 May 2017
+  licence: None stated in the file or on the centre's page
+  page: https://www.nottingham.ac.uk/research/groups/grangercentre/
 clarkmccracken2012:
   file: clark_mccracken2011.pdf
   version: St. Louis Fed Working Paper 2011-025B, revised July 2012

@@ -114,6 +114,18 @@ def numbers() -> dict[str, str]:
     ps = [(r[q]["cw_p"], r[q]["cw_p_holm"]) for r in t for q in ("B_vs_A", "C_vs_B")]
     N |= {"FcFixMinP": p(min(a for a, _ in ps)), "FcFixMinHolm": p(min(b for _, b in ps)),
           "FcFixBestFive": pct(max(r[f"r2_{s}"] for r in t if r["target"] == "r5" for s in "ABC"))}
+    # not registered: answers to the second audit
+    q = LOAD("after_second_audit")
+    F = q["without_family"]
+    for e, k in ((q["uncapped_without_step"], "Step"), (F["final_nuclear_deal"], "NoFinal"), (F["blockade_end"], "NoBlockade"), (q["without_controls"], "NoControls")):
+        N |= {f"Rob{k}Hone": f(e["theta1"]), f"Rob{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"Rob{k}Htwo": f(e["b2"]), f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"])}
+    e, z = q["political_late_without_blockade"], q["visibility"]
+    k, t = z["kpler"], {x["start"][5:7]: x for x in z["table_b6"]}
+    N |= {"ArmPolLateRest": f(e["est"]), "ArmPolLateRestCI": ci(e["lo"], e["hi"]), "VisVolLate": pct(z["with_volumes_late"], 0),
+          "ShareCrossMin": pct(min(x["crossings"] for x in k), 0), "ShareCrossMax": pct(max(x["crossings"] for x in k), 0),
+          "ShareVolMin": pct(min(x["volume"] for x in k), 0), "ShareVolMax": pct(max(x["volume"] for x in k), 0),
+          "VisJune": pct(t["06"]["ratio"], 0), "VisJuly": pct(t["07"]["ratio"], 0), "VisAugHalf": pct(t["08"]["ratio"], 0)}
+    N |= {"GthreeFirst": pct(pd.read_csv(ROOT / "results/gate/brent_coverage.csv").share[0]), "GthreeSecond": pct(j["covered_share"])}
     # visibility
     e, l = vis[~vis.late], vis[vis.late]
     N |= {"VisEarly": pct(e.ratio.mean(), 0), "VisLate": pct(l.ratio.mean(), 0), "VisEarlyR": f(e.ratio.mean()), "VisLateR": f(l.ratio.mean()), "VisN": f"{len(vis)}",

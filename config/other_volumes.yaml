@@ -1,0 +1,19 @@
+# Not registered. Added after the results, in answer to the second audit (docs/SECOND_AUDIT.md). The registered estimates are in
+# dark_estimates.yaml and do not change. Every value was read in the linked source on 26 December 2026.
+#
+# kpler: Total Hormuz Clearance, 7-day average, thousand barrels a day, from the same briefings as the tanker crossings in
+# dark_estimates.yaml. It is the measure used there for September. It counts strait transits without Iranian cargo plus net exports
+# by ship-to-ship transfer in the Gulf of Oman. The briefings call the latest days preliminary.
+kpler:
+  - {start: 2026-10-06, end: 2026-10-12, value: 9275, prewar: 17145, where: "briefing of 14 October, section 1"}
+  - {start: 2026-10-15, end: 2026-10-21, value: 12653, prewar: 17147, where: "briefing of 23 October, section 1"}
+  - {start: 2026-10-22, end: 2026-10-28, value: 8462, prewar: 17147, where: "briefing of 30 October, section 1"}
+  - {start: 2026-11-05, end: 2026-11-11, value: 8264, prewar: 17148, where: "briefing of 13 November, sections 1 and 2A"}
+  - {start: 2026-11-12, end: 2026-11-18, value: 9376, prewar: 17148, where: "briefing of 20 November, sections 1 and 2A"}
+# veetil: crude and condensate through the strait, million barrels a day, arXiv 2607.09951v5, Table B.6, PDF page 115. The table's note
+# says that March and April are IEA figures and that later months are Gulf exports less bypass.
+veetil:
+  - {start: 2026-05-01, end: 2026-05-31, value: 1.9, prewar: 16.1}
+  - {start: 2026-06-01, end: 2026-06-30, value: 6.7, prewar: 16.1}
+  - {start: 2026-07-01, end: 2026-07-31, value: 6.0, prewar: 16.1}
+  - {start: 2026-08-01, end: 2026-08-15, value: 4.0, prewar: 16.1}

@@ -23,7 +23,7 @@
     <a class="home" href="https://emildavidzzon.github.io/">Emil Fekete Davidsson</a>
     <h1>Two scoreboards for one war</h1>
     <p class="question">In 2026, some bets on the Strait of Hormuz paid out on a ship count that could no longer see most tankers. Others paid out on political events in the same war. Did the odds of the first kind lose touch with the oil price?</p>
-    <p class="answer"><strong>No difference was found.</strong> Both kinds of odds fell when oil rose, by about the same amount: the gap is 0.003 in log-odds (95% interval −0.020 to 0.026). The test would have found a gap of 0.040 about 9 times out of 10. The two kinds of bet are also about different events, so this does not prove that the settlement source is irrelevant.</p>
+    <p class="answer"><strong>No difference was found.</strong> Both kinds of odds fell when oil rose, by about the same amount: the gap is 0.003 in log-odds (95% interval −0.020 to 0.026). The registered test, which caps the largest 1% of odds changes at each end, would have found a gap of 0.040 about 9 times out of 10. Without the cap, a gap of that size is not excluded. The two kinds of bet are also about different events, so this does not prove that the settlement source is irrelevant.</p>
     <ul class="links">
       <li><a href="report.pdf">Paper (PDF)</a></li>
       <li><a href="https://github.com/EmilDavidzzon/two-scoreboards">Code and data</a></li>
@@ -54,7 +54,7 @@
   <p>PortWatch counts ships by their tracking signal. In 2026 many tankers switched it off. Measured against 13 published estimates, PortWatch saw about 26% of the tankers before 1 August and 7% after.</p>
   <figure>
     <div id="c-vis" class="needs-js"></div>
-    <figcaption>PortWatch saw 47.6 tankers a day in the year before the war and 1.1 a day from August to November. The estimates for those months lie between 18% and 83% of the pre-war level. They come from different methods and are converted to tankers a day, so read them as rough.</figcaption>
+    <figcaption>PortWatch saw 47.6 tankers a day in the year before the war and 1.1 a day from August to November. The estimates for those months lie between 18% and 83% of the pre-war level. They come from different methods and are converted to tankers a day, so read them as rough. Those for October and November are Kpler's tanker crossings, at 18% to 28%. Kpler's oil volumes for the same weeks are much higher, at 48% to 74%. With them, PortWatch saw about 5% of the tankers after 1 August instead of 7%. That calculation was made after the results and was not registered.</figcaption>
     <details><summary>Show the estimates and their sources</summary><div class="scroll" id="t-vis" tabindex="0" role="region" aria-label="Published estimates"></div></details>
   </figure>
 </div></section>
@@ -90,7 +90,7 @@
 
 <section aria-labelledby="s-favar"><div class="wrap">
   <h2 id="s-favar">Which surprises say more about oil?</h2>
-  <p>A second model follows the odds, oil and 37 market series from day to day. The registered guess was that surprises in the political odds would explain more of Brent. They do not. If anything the PortWatch odds explain more.</p>
+  <p>A second model follows the odds, oil and 37 market series from day to day. The registered guess was that surprises in the political odds would explain more of Brent. They do not.</p>
   <figure>
     <div id="c-favar" class="needs-js"></div>
     <figcaption>With the political odds placed first, their surprises explain 2.7% of Brent's variance over 10 days (90% band 0.8 to 6.6) and PortWatch surprises 5.7% (2.5 to 10.6). The result depends on the order in which the variables are placed, so four orders are shown. A surprise is not a cause: the same news can move odds and oil at once.</figcaption>
@@ -143,12 +143,12 @@
   <h2 id="s-lim">Limits and sources</h2>
   <ul class="plain">
     <li>The two kinds of contract differ in what they are about and not only in how they settle. The study can't separate the two.</li>
-    <li>The date of 1 August is rough. The count was poor from the start of the war, no estimate covers July on its own, and one study with corrected counts for all ships shows no break at that date.</li>
+    <li>The date of 1 August is rough. The count was poor from the start of the war, and one study with corrected counts for all ships shows no break at that date. Set against the oil volumes in the same study, PortWatch saw about 27% of the tankers in June, 27% in July and 15% in the first half of August. Those volumes are Gulf exports less the oil that bypassed the strait. This was calculated after the results.</li>
     <li>There are only 15 PortWatch contracts, all on the same question with different deadlines, from one war.</li>
-    <li>One of seven feasibility checks failed on the first run. Its wording was corrected before any odds had been compared with oil returns. If steps that jump between contract months count as missing, the Brent check gives 87.0%, below its 90% limit. The paper's appendix has the details.</li>
-    <li>Four separate Claude sessions checked the finished work. They found one error in the code, which was corrected and changed no conclusion, and weaknesses in the oil and odds data. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>.</li>
-    <li>With those weaknesses removed, the change in the gap after 1 August is 0.037 (p = 0.062, or 0.12 after the correction for two tests). As registered it is 0.028 (p = 0.14, or 0.28). Neither passes. In other versions of the registered test the change nearly disappears: 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, and 0.002 when only the starting price must be usable. It turns negative (−0.014) without winsorising, that is, when extreme odds changes are kept as they are.</li>
-    <li>Without winsorising, a gap of 0.040 over the whole period can no longer be ruled out: the interval is −0.010 to 0.060.</li>
+    <li>One of seven feasibility checks failed on the first run: a Brent price was there for 87.9% of the steps, and the limit was 90%. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave 95.6%. If steps that jump between contract months count as missing, it gives 87.0%, below the limit. The paper's appendix has the details.</li>
+    <li>Four separate Claude sessions checked the finished work. They found two errors in the code, which were corrected and changed no conclusion, and weaknesses in the oil and odds data. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>. A <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/SECOND_AUDIT.md">second audit</a> after publication confirmed the main result and led to more exact wording.</li>
+    <li>With those weaknesses removed, the change in the gap after 1 August is 0.037 (p = 0.062, or 0.12 after the correction for two tests). As registered it is 0.028 (p = 0.14, or 0.28). Neither passes. In other versions of the registered test the change nearly disappears: 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, and 0.002 when only the starting price must be usable. It turns negative (−0.014) without the cap on extreme odds changes.</li>
+    <li>Without that cap, a gap of 0.040 over the whole period is not excluded: the estimate is 0.025 (95% interval −0.010 to 0.060). Most of it comes from one step, 12 June 12:00 to 15 June 00:00 UTC. Without that step it is 0.006 (−0.020 to 0.031), but the step was picked after seeing the results.</li>
     <li>The contracts were chosen by their lifetime volume, which was not known while they traded. Nothing here is trading advice.</li>
   </ul>
   <h3>Data</h3>

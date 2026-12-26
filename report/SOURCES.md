@@ -1,6 +1,6 @@
 # Sources of the paper
 
-The paper cites 28 works. Of these, 27 were read in the version named here. For wang2026 only the abstract was read, and the reference list says so. What each work is used for, with page numbers, is in [citation_audit.md](citation_audit.md). Datasets and tanker estimates are in [DATA_TERMS.md](../docs/DATA_TERMS.md) and [dark_estimates.yaml](../config/dark_estimates.yaml).
+The paper cites 30 works. Of these, 29 were read in the version named here. For wang2026 only the abstract was read, and the reference list says so. What each work is used for, with page numbers, is in [citation_audit.md](citation_audit.md). Datasets and tanker estimates are in [DATA_TERMS.md](../docs/DATA_TERMS.md) and [dark_estimates.yaml](../config/dark_estimates.yaml).
 
 Links, download times and hashes come from [data/manifest.jsonl](../data/manifest.jsonl), which logs every download. Every PDF link below was opened again on 26 December 2026 and gave a file with the same SHA-256. The licence column says what the file or its download page states, in a plain reading by a non-lawyer. A PDF is in this repository only if that licence clearly allows redistribution.
 
@@ -32,6 +32,8 @@ This file is written by `src/report/sources.py`.
 | jorda2004 | Model-Free Impulse Responses | Manuscript of January 2004 | [PDF](https://econwpa.ub.uni-muenchen.de/econ-wp/mac/papers/0403/0403016.pdf) | 2026-12-26 19:04:25 | `2fe3c712f9942e8df3692005ca072f5a6b9177e0424f9382e10ef2dbb89f1774` | None stated in the file or on its RePEc page ([page](https://ideas.repec.org/p/wpa/wuwpma/0403016.html)) | no |
 | politiswhite2003 | Automatic Block-Length Selection for the Dependent Bootstrap | Manuscript of February 2003 | [PDF](https://mathweb.ucsd.edu/~politis/SBblock-revER.pdf) | 2026-12-26 19:08:08 | `4147841bf492f8fcd5cebc92281681ef68e0681452e68b46a0330a980b3fc7cb` | None stated in the file or on the author's page ([page](https://mathweb.ucsd.edu/~politis/)) | no |
 | clarkwest2005 | Approximately Normal Tests for Equal Predictive Accuracy in Nested Models | Kansas City Fed Research Working Paper 05-05, 15 November 2005 | [PDF](https://www.kansascityfed.org/documents/5368/pdf-RWP05-05.pdf) | 2026-12-26 19:04:28 | `ef81822e284910b620d0162cee91b9c1449798cc5e77b40430b1467a63162f53` | None stated in the file or on its RePEc page ([page](https://ideas.repec.org/p/fip/fedkrw/rwp05-05.html)) | no |
+| diebold1991 | Comparing Predictive Accuracy I: An Asymptotic Test | Minneapolis Fed Discussion Paper 52, September 1991, a scan. Neither the NBER version of 1994 nor the article of 1995 was read | [PDF](https://www.minneapolisfed.org/research/DP/DP52.pdf) · [doi](https://doi.org/10.21034/dp.52) | 2026-12-26 22:04:07 | `d75471cf4bb78746a315ffdc4cb7e1c60a3d3b07b928bb8281e920c28cf1908c` | CC BY-NC 4.0 according to the [record](https://doi.org/10.21034/dp.52) in the Bank's research database. The Bank's own page for the paper says that all rights are reserved, so the terms are not clear ([page](https://www.minneapolisfed.org/research/discussion-papers/comparing-predictive-accuracy-i-an-asymptotic-test)) | no |
+| harvey2017 | Forecast Evaluation Tests and Negative Long-Run Variance Estimates in Small Samples | Granger Centre Discussion Paper 17/03, 3 May 2017 | [PDF](https://www.nottingham.ac.uk/research/groups/grangercentre/documents/17-03.pdf) | 2026-12-26 22:04:08 | `6e2280eb9ee0908b5e4b59d3ca00d9f9ae6763168e83be791585a763dd25e3ce` | None stated in the file or on the centre's page ([page](https://www.nottingham.ac.uk/research/groups/grangercentre/)) | no |
 | clarkmccracken2012 | Advances in Forecast Evaluation | St. Louis Fed Working Paper 2011-025B, revised July 2012 | [PDF](https://s3.amazonaws.com/real.stlouisfed.org/wp/2011/2011-025.pdf) · [doi](https://doi.org/10.20955/wp.2011.025) | 2026-12-26 19:05:14 | `8b30b8c666bf1e244189d49c68a2e066f319fbcf7db1e8cfdb3abfe356c5476b` | None stated in the file or on its page. The Bank's [legal page](https://www.stlouisfed.org/about-us/legal-information) lets others reprint research that the Bank wrote, and one of the authors is at another Bank ([page](https://fraser.stlouisfed.org/title/working-papers-federal-reserve-bank-st-louis-9029/advances-forecast-evaluation-716620)) | no |
 | zouhastie2004 | Regularization and Variable Selection via the Elastic Net | Manuscript, revised August 2004 | [PDF](https://hastie.su.domains/Papers/elasticnet.pdf) | 2026-12-26 19:02:18 | `f4508b15aa5934438c3ac05a50b18edd39f2261f570ce2de465b6326522d03ae` | None stated in the file. The author's site says "All rights reserved" ([page](https://hastie.su.domains/)) | no |
 | breiman2001 | Random Forests | Manuscript of January 2001 | [PDF](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf) | 2026-12-26 19:02:21 | `aaa9bc464d1d63eacc807ac8251331aa93b2aeb1c9411033e58cb7e8423fb920` | None stated in the file or on the author's page ([page](https://www.stat.berkeley.edu/~breiman/)) | no |
@@ -41,7 +43,7 @@ This file is written by `src/report/sources.py`.
 
 - **wang2026:** the page with the abstract was not logged when it was read. A copy was logged afterwards, at 2026-12-26 21:00:12 UTC. No PDF was opened, so there is no hash of one.
 - **arXiv papers:** the log has the address without a version number. The version is the one stamped on the first page of the PDF. The address with the version number gives the same file.
-- **Licence pages:** the pages in the licence column are logged under `data/raw/licences/`, with four exceptions. The Bank of Canada's paper page and terms, the St. Louis Fed's legal page and the archive page for clarkmccracken2012 were read on 26 December 2026, but refused or timed out when the logging script asked for them.
+- **Licence pages:** the pages in the licence column are logged under `data/raw/licences/`, with five exceptions. The Bank of Canada's paper page and terms, the St. Louis Fed's legal page, the archive page for clarkmccracken2012 and the research database record for diebold1991 were read on 26 December 2026, but refused or timed out when the logging script asked for them.
 
 ## PDFs in this repository
 
@@ -58,7 +60,7 @@ Tried on 26 December 2026 with a script and in a browser. All four are DOI links
 - **fernandezvillaverde2025**, https://doi.org/10.3386/w33486: the DOI leads to the NBER's PDF, which answered 403. The NBER's [page for the paper](https://www.nber.org/papers/w33486) opens.
 - **wang2026**, https://doi.org/10.1016/j.econlet.2026.113176: ScienceDirect refused the browser with 403. The RePEc page with the abstract opens and gives the same DOI.
 
-The DOI links of caldara2022, mahrous2026 and stockwatson2002 refuse scripts with 403 and open in a browser.
+The DOI links of caldara2022, diebold1991, mahrous2026 and stockwatson2002 refuse scripts with 403 and open in a browser.
 
 ## Not read and not cited
 
@@ -67,8 +69,8 @@ No open copy of these works could be opened. The paper does not cite them. Title
 - **Kilian (2009):** Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market. [doi:10.1257/aer.99.3.1053](https://doi.org/10.1257/aer.99.3.1053)
 - **Manski (2006):** Interpreting the predictions of prediction markets. [doi:10.1016/j.econlet.2006.01.004](https://doi.org/10.1016/j.econlet.2006.01.004)
 - **Politis and Romano (1994):** The Stationary Bootstrap. [doi:10.1080/01621459.1994.10476870](https://doi.org/10.1080/01621459.1994.10476870)
-- **Diebold and Mariano (1995):** Comparing Predictive Accuracy. The record found is that of the NBER version of 1994. [doi:10.3386/t0169](https://doi.org/10.3386/t0169)
-- **Harvey, Leybourne and Newbold (1997):** Testing the equality of prediction mean squared errors. [doi:10.1016/s0169-2070(96)00719-4](https://doi.org/10.1016/s0169-2070%2896%2900719-4)
+- **Diebold and Mariano (1995):** Comparing Predictive Accuracy. The record found is that of the NBER version of 1994. The paper cites the discussion paper of 1991 instead (diebold1991). [doi:10.3386/t0169](https://doi.org/10.3386/t0169)
+- **Harvey, Leybourne and Newbold (1997):** Testing the equality of prediction mean squared errors. The correction is cited from harvey2017, which restates it. [doi:10.1016/s0169-2070(96)00719-4](https://doi.org/10.1016/s0169-2070%2896%2900719-4)
 - **Arslanalp, Koepke and Verschuur (2021):** Tracking Trade from Space: An Application to Pacific Island Countries. [doi:10.5089/9781513593531.001](https://doi.org/10.5089/9781513593531.001)
 - **IMF Working Paper 2026/218:** Fear and Shortages: Identifying Geopolitical Risk and Supply Disruptions in Energy Markets. The title is from the project's instructions. No record was found in Crossref.
 - **Ng, Peng, Tao and Zhou (2026):** Price Discovery and Trading in Modern Prediction Markets. Crossref dates the record to 2025. [doi:10.2139/ssrn.5331995](https://doi.org/10.2139/ssrn.5331995)

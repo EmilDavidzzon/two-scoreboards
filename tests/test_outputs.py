@@ -96,3 +96,23 @@ def test_the_dashboard_rounds_like_the_paper():
     for e, s in zip(raw, site["tests"]):
         assert [f"{x:.3f}" for x in s["h1"] + s["h2"]] == [f"{e[k]:.3f}" for k in ("theta1", "theta1_lo", "theta1_hi", "b2", "b2_lo", "b2_hi")], s["name"]
         assert [p(x) for x in (s["h1_p"], s["h2_p"], s["h2_two"])] == [p(x) for x in (e["p1"], e["p2_calibrated"], two(e))], s["name"]
+
+
+def test_the_power_figure_always_has_its_condition():
+    """Outside the registered sentence, "times out of 10" is said of the registered test and stands next to the cap."""
+    registered = "The test would have found a gap of the size in G6 about 9 times out of 10"
+    seen = 0
+    for path in [*(ROOT / "report/sections").glob("*.tex"), ROOT / "README.md", ROOT / "site/index.html", ROOT / "docs/portfolio_card.html"]:
+        text = path.read_text().replace(r"\PowerTimes{}", "9")
+        for x in re.finditer(r"9 times out of 10", text.replace(registered, "")):
+            near = text.replace(registered, "")[max(0, x.start() - 250):x.end() + 200]
+            assert "registered test" in near and re.search(r"\bcaps?\b|limits the weight", near), path.name
+            seen += 1
+    assert seen >= 6
+
+
+def test_the_second_audit_changed_no_registered_estimate():
+    a, m = [json.loads((ROOT / f"results/{x}.json").read_text()) for x in ("after_second_audit", "main")]
+    assert a["registered"] is False
+    assert all(a["main"][k] == pytest.approx(m["main"][k], abs=1e-12) for k in ("theta1", "theta1_lo", "theta1_hi", "b2", "b2_lo", "b2_hi", "p1", "p2"))
+    assert a["visibility"]["registered_late"] == pytest.approx(float(N["VisLateR"]), abs=5e-4)

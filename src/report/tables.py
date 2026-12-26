@@ -67,8 +67,16 @@ def checks():
     V = (("Registered test", a["registered"]), ("Without steps that use late odds prices", a["late_prices_dropped"]),
          ("Without the four missed changes of delivery month", a["missed_changes_dropped"]), ("Without either", a["both"]),
          ("Without prices stamped before the contract's listed start", b["after_listed_start"]), ("Odds changes not winsorised", b["not_winsorised"]))
-    rows = [[n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(two(e)), e["steps"]] for n, e in V]
-    write("tab_checks", "lrrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Holm $p$ & Steps", rows)
+    c = json.loads((ROOT / "results/after_second_audit.json").read_text())
+    V += (("Not winsorised, without 12 June 12:00 to 15 June 00:00 UTC", c["uncapped_without_step"]),)
+    row = lambda n, e: [n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(two(e)), e["steps"]]
+    head = "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Holm $p$ & Steps"
+    write("tab_checks", "lrrrrrrrr", head, [row(n, e) for n, e in V])
+    F = (("hormuz_agreement", "agreement on the strait"), ("blockade_end", "end of the blockade"), ("peace_deal", "peace deal"),
+         ("nuclear_deal", "nuclear agreement"), ("final_nuclear_deal", "final nuclear deal"))
+    assert {k for k, _ in F} == set(c["without_family"])
+    write("tab_family", "lrrrrrrrr", head, [row("Registered test", a["registered"])]
+          + [row(f"Without {n} ({c['without_family'][k]['contracts']} contracts)", c["without_family"][k]) for k, n in F] + [row("Without the controls", c["without_controls"])])
 
 
 def contracts():

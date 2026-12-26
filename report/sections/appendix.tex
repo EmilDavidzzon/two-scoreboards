@@ -39,7 +39,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 
 \paragraph{Main test.} Weights give each group a total weight of one half in every step and are equal within a group. The controls are the absolute log-odds at the start of the step, the logarithm of days to the deadline and the logarithm of lifetime volume, each centred on its sample mean. The volatility of oil is an exponentially weighted average of squared returns with a decay of 0.94, started on the first 20 steps from 3 February. The $p$-value for H1 is the share of bootstrap draws whose distance from the estimate is at least as large as the estimate's distance from zero. Intervals are symmetric, with the 95\% quantile of that distance as half-width.
 
-\paragraph{Roll dates.} ICE Brent contracts expire on the last business day of the second month before delivery. Steps that overlap the 24 hours after 19:30 UTC on 31 March, 30 April, 29 May, 30 June, 31 July, 28 August, 30 September and 30 October have no return. The dates are right for the futures, but Yahoo's series had usually moved to the next month before them (Section~\ref{sec:data}).
+\paragraph{Roll dates.} ICE Brent contracts expire on the last business day of the second month before delivery. Steps that overlap the 24 hours after 19:30 UTC on 31 March, 30 April, 29 May, 30 June, 31 July, 28 August, 30 September and 30 October have no return. The dates are right for the futures, but Yahoo's series had usually moved to the next month before them (Section~\ref{sec:data}). Of the four changes of delivery month that the rule for jumps misses, three came when WTI fell or changed month in the same hour, and one was smaller than 2\%.
 
 \paragraph{Factor model.} The prior on the coefficients and the error covariance is normal-inverse-Wishart. The prior mean is one for the first own lag of the odds indices and zero elsewhere. The prior variance of the coefficient on lag $l$ of variable $j$ is proportional to $\lambda^2 / (l^2 \psi_j)$, where $\psi_j$ is the residual variance of a first-order autoregression. The intercept has a prior variance of $10^6$. The degrees of freedom are the number of variables plus two. The hyperparameter $\lambda$ maximises the closed-form marginal likelihood under a flat prior on $\lambda$, a simplification of \citet{giannone2012}, who also treat $\psi$ as unknown and add further priors. \citet{baing2002} give criteria for the number of factors. I fixed it at three in advance and report two and five.
 
@@ -52,7 +52,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 \widetable{tab_panel}
 \end{table}
 
-\paragraph{Daily data.} Four definitions were not spelled out in the registration. Weekdays without a Brent price at 00:00 UTC are skipped, and their moves belong to the next day. OVX and VIX enter the forecasts as logarithms. Shares are adjusted for dividends. Six currency series are dated by the day that had ended when the price was set, because Yahoo's bar for a date holds the price at its start; the yuan and the rupee keep their own date, since their prices match about 01:00 UTC. An independent recalculation of one forecast cell differed until the first three were known.
+\paragraph{Daily data.} The registration says that 23 of 179 days have an odds value carried forward. It counted four days at the end on which no PortWatch contract had a price, and the model ends before them. Four definitions were not spelled out in the registration. Weekdays without a Brent price at 00:00 UTC are skipped, and their moves belong to the next day. OVX and VIX enter the forecasts as logarithms. Shares are adjusted for dividends. Six currency series are dated by the day that had ended when the price was set, because Yahoo's bar for a date holds the price at its start; the yuan and the rupee keep their own date, since their prices match about 01:00 UTC. An independent recalculation of one forecast cell differed until the first three were known.
 
 \paragraph{Forecasts.} Tuning grids: ridge penalty 1, 10, 100, 1,000; elastic net penalty 0.01, 0.1, 1 with an L1 share of 0.2 or 0.8; random forest with 300 trees, a third of the variables per split and at least 5 or 20 observations per leaf; boosting with depth 2, learning rate 0.05, 50 or 150 rounds and at least 10 observations per leaf. The software is scikit-learn 1.10.0 with the random seed 20261226.
 
@@ -68,9 +68,16 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 
 \begin{table}[H]
 \centering
-\caption{The main test after the independent checks. Only the first row was registered. Columns as in Table~\ref{tab:robust}.}
+\caption{The main test after the independent checks. Only the first row was registered. The step left out in the last row was picked after seeing the results. Columns as in Table~\ref{tab:robust}.}
 \label{tab:checks}
 \widetable{tab_checks}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{The main test without each family of political contracts in turn, and without the three controls. Not registered, and done after the results. The cap on odds changes is that of the full sample. Columns as in Table~\ref{tab:robust}.}
+\label{tab:family}
+\widetable{tab_family}
 \end{table}
 
 \input{generated/tab_loo}
@@ -97,7 +104,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 
 \begin{table}[H]
 \centering
-\caption{Further $p$-values, one-sided and not adjusted for the number of tests. The first pair is from Diebold-Mariano tests with the small-sample correction. The last three columns are Clark-West tests of each information set against the benchmark.}
+\caption{Further $p$-values, one-sided and not adjusted for the number of tests. The first pair is from Diebold-Mariano tests \citep{diebold1991} with the small-sample correction in equation (2) of \citet{harvey2017}. The last three columns are Clark-West tests of each information set against the benchmark.}
 \label{tab:dm}
 \adjustbox{max width=\linewidth}{\input{generated/tab_dm}}
 \end{table}
@@ -121,6 +128,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 The plan left some choices open. They were logged with alternatives and reasons in \texttt{docs/DECISIONS.md}. Those that matter most for the results are these.
 
 \begin{itemize}
+\item Odds changes are capped at the 1st and 99th percentiles. The project's instructions set this and it was registered, so it was not logged as a choice at the time. Dropping the cap moves the average gap more than any registered variant does (Table~\ref{tab:checks}).
 \item Deadlines are read from the contract's question, because the date field in the data is wrong for at least one contract.
 \item One contract, on traffic \emph{not} returning to normal in 2026, is left out because it mirrors another.
 \item Steps that start and end on different delivery months of Brent have no return in the main test. Keeping them and replacing the jump with WTI's move are both reported.
@@ -129,7 +137,7 @@ The plan left some choices open. They were logged with alternatives and reasons 
 \item The spot price of dated Brent is used in charts, because the futures data may not be republished.
 \end{itemize}
 
-After the registration, two errors in the code were corrected before the affected results were seen. The posterior draws of the error covariance in the factor model had left out the prior scale, which a test on simulated data revealed. And the first forecast run stopped because one information set had been taken from the wrong sample. One more error was found by the independent checks and corrected afterwards. That and the other changes they led to are described in Appendix~\ref{app:audits}.
+After the registration, two errors in the code were corrected before the affected results were seen. The posterior draws of the error covariance in the factor model had left out the prior scale, which a test on simulated data revealed. And the first forecast run stopped because one information set had been taken from the wrong sample. Two more errors were found by the independent checks and corrected afterwards. They and the other changes that followed are described in Appendix~\ref{app:audits}.
 
 \section{Independent checks}
 \label{app:audits}
@@ -139,4 +147,4 @@ After the registration, two errors in the code were corrected before the affecte
 \section{Sources that could not be read}
 \label{app:sources}
 
-Every reference was opened in a freely available version, which for many papers is a working paper and not the journal version. The version is named in the reference list, and \texttt{report/citation\_audit.md} records what each is cited for. The exception is \citet{wang2026}, of which only the abstract was available. Several standard references could not be opened and are left out, among them the original papers on the stationary bootstrap, the Diebold-Mariano test and its small-sample correction, and the paper that describes how PortWatch counts ships.
+Every reference was opened in a freely available version, which for many papers is a working paper and not the journal version. The version is named in the reference list, and \texttt{report/citation\_audit.md} records what each is cited for. The exception is \citet{wang2026}, of which only the abstract was available. The test of Diebold and Mariano is cited from the discussion paper of September 1991, since neither the NBER version of 1994 nor the article of 1995 was read. Its small-sample correction, by Harvey, Leybourne and Newbold, is cited from a later discussion paper by Harvey, Leybourne and Whitehouse. Several standard references could not be opened and are left out, among them the original papers on the stationary bootstrap and on that correction, and the paper that describes how PortWatch counts ships.

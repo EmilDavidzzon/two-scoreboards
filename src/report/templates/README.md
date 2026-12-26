@@ -2,13 +2,15 @@
 
 Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. From 1 August PortWatch saw about {{VisLate}}% of the tankers implied by published estimates. This project tests whether the odds that settled on the count followed the oil price less closely.
 
-**No difference was found. The test would have found a gap of the size in G6 about {{PowerTimes}} times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is {{GapSix}} in log-odds per standard deviation of the 12-hour Brent return. The estimate is {{MainHoneEst}} (95% interval {{MainHoneCI}}). The change after 1 August is {{MainHtwoEst}} ({{MainHtwoCI}}, p = {{MainHtwoCal}}, or {{MainHtwoHolm}} after the correction for two tests). The political odds alone move by {{YardEst}}.
+**No difference was found. The test would have found a gap of the size in G6 about {{PowerTimes}} times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is {{GapSix}} in log-odds per standard deviation of the 12-hour Brent return. This applies to the registered test, which caps the largest 1% of odds changes at each end. Without the cap a gap of {{GapSix}} is not excluded: the estimate is then {{RobRawHone}} (95% interval {{RobRawHoneCI}}).
+
+The registered estimate is {{MainHoneEst}} (95% interval {{MainHoneCI}}). The change after 1 August is {{MainHtwoEst}} ({{MainHtwoCI}}, p = {{MainHtwoCal}}, or {{MainHtwoHolm}} after the correction for two tests). The political odds alone move by {{YardEst}}.
 
 The test for a change after 1 August is weak. Both groups followed oil so loosely by then that it would have found even a complete loss of the PortWatch group's response in only {{PowerLoss}}% of samples. That question stays open.
 
-Separate Claude sessions then checked the work and found faults in the oil and odds data. With those removed, the change after 1 August is {{RobFixHtwo}} (p = {{RobFixHtwoCal}}, or {{RobFixHtwoHolm}} after the correction for two tests), which does not pass. In other versions of the registered test the change nearly disappears: {{RobDailyHtwo}} with daily steps, {{RobLimitsHtwo}} with price limits of 0.05 and 0.95, and {{RobStartHtwo}} when only the starting price must be usable. It turns negative ({{RobRawHtwo}}) without winsorising, that is, when extreme odds changes are kept as they are. A gap of {{GapSix}} over the whole period is then no longer excluded either ({{RobRawHoneCI}}).
+Separate Claude sessions then checked the work and found faults in the oil and odds data. With those removed, the change after 1 August is {{RobFixHtwo}} (p = {{RobFixHtwoCal}}, or {{RobFixHtwoHolm}} after the correction for two tests), which does not pass. In other versions of the registered test the change nearly disappears: {{RobDailyHtwo}} with daily steps, {{RobLimitsHtwo}} with price limits of 0.05 and 0.95, and {{RobStartHtwo}} when only the starting price must be usable. It turns negative ({{RobRawHtwo}}) without the cap on extreme odds changes.
 
-If steps that jump between contract months count as missing, the Brent check gives {{GthreeStrict}}%, below its 90% limit.
+One of seven feasibility checks failed on the first run: a Brent price was there for {{GthreeFirst}}% of the steps, and the limit was 90%. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave {{GthreeSecond}}%. If steps that jump between contract months count as missing, it gives {{GthreeStrict}}%, below the limit.
 
 The main caveat: the two groups are about different events, not only different settlement sources.
 
@@ -17,6 +19,7 @@ The main caveat: the two groups are about different events, not only different s
 - [Preregistration](PREREGISTRATION.md), committed before any odds were compared with oil returns
 - [Feasibility checks](GATE.md), including the first run, which failed one check
 - [Independent checks and what they changed](docs/AUDIT.md)
+- [Second audit, after publication, and what was done about it](docs/SECOND_AUDIT.md)
 
 Two further results: surprises in the political odds do not explain more of Brent than surprises in the PortWatch-settled odds, and none of {{FcTests}} tests found that adding odds improves a forecast of Brent.
 
@@ -52,6 +55,7 @@ The full analysis needs the raw files, which are not committed. `data/manifest.j
 .venv/bin/python -m src.analysis.after_audit      # not registered, answers the referee report
 .venv/bin/python -m src.analysis.after_replication # not registered
 .venv/bin/python -m src.analysis.after_timing      # not registered
+.venv/bin/python -m src.analysis.after_second_audit # not registered, answers the second audit
 .venv/bin/python -m src.report.site
 .venv/bin/python -m src.report.tables
 ```

@@ -3,7 +3,7 @@
 
 \subsection{What was fixed in advance}
 
-The design was written down, committed and pushed to the public repository on 26 December 2026 at 19:14 UTC (commit \PreregHash). The first script that joins odds with oil was committed after that, and the main analysis ran once at \RunTime{} UTC from commit \CodeHash. The registration lists what I already knew: the war, the path of oil prices, monthly averages of Brent and of PortWatch's counts for October and November, the visibility data, and the spread of the odds. It also fixes the sentences that each combination of results may be described with. The sentence that applies here is ``No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10'', where G6 is the power check described below.
+The design was written down, committed and pushed to the public repository on 26 December 2026 at 19:14 UTC (commit \PreregHash). The power simulation in the same commit joins odds with shuffled oil returns. The first script that joins them with the returns in their real order was committed after that, and the main analysis ran once at \RunTime{} UTC from commit \CodeHash. The registration lists what I already knew: the war, the path of oil prices, monthly averages of Brent and of PortWatch's counts for October and November, the visibility data, and the spread of the odds. It also fixes the sentences that each combination of results may be described with. The sentence that applies here is ``No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10'', where G6 is the power check described below.
 
 Before the registration came seven checks on data and feasibility, with thresholds set in advance. The first run failed one of them, and I corrected the wording of that check after seeing the number. Appendix~\ref{app:gate} tells the whole story. No odds had been compared with the real order of oil returns at that point.
 
@@ -17,7 +17,7 @@ Let $i$ be a contract and $t$ a 12-hour step. The equation is
 \end{split}
 \label{eq:main}
 \end{equation}
-Here $\Delta y_{it}$ is the change in log-odds over the step, winsorised at the 1st and 99th percentiles, and $r_t$ is the scaled Brent return. $PW_i$ marks the PortWatch group and $Late_t$ marks steps from 1 August. Contract effects $a_i$ remove each contract's own trend. Step effects $d_t$ remove everything that moves all odds in the same step, including the common response to oil. What is left in $b_1$ and $b_2$ is the difference between the groups.
+Here $\Delta y_{it}$ is the change in log-odds over the step, winsorised, that is capped, at the 1st and 99th percentiles, and $r_t$ is the scaled Brent return. $PW_i$ marks the PortWatch group and $Late_t$ marks steps from 1 August. Contract effects $a_i$ remove each contract's own trend. Step effects $d_t$ remove everything that moves all odds in the same step, including the common response to oil. What is left in $b_1$ and $b_2$ is the difference between the groups.
 
 $Z_{it}$ holds three traits that could make contracts respond differently whatever they settle on: the distance of the odds from even, the time to the deadline and the trading volume. Each is allowed its own response to oil, before and after 1 August. Both groups get the same total weight in every step, so the larger political group does not dominate.
 
