@@ -1,0 +1,32 @@
+\section{Robustness}
+\label{sec:robustness}
+
+The registration lists twelve checks. All are reported, in Figure~\ref{fig:robust}, Figure~\ref{fig:placebo} and Appendix~\ref{app:robust}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_robust}
+\caption{The two registered estimates in the main test, the matched version and eleven variants, with 95\% intervals. Positive values mean that the PortWatch group responds less. On the left every interval includes zero. On the right all estimates are at or above zero, and one interval excludes it. Sample: 10 March to 25 November 2026.}
+\label{fig:robust}
+\end{figure}
+
+\paragraph{The average gap.} It stays small everywhere. Across the eleven variants the estimate runs from \RobHoneMin{} to \RobHoneMax{} and no $p$-value is below 0.05. The widest interval comes from daily steps, which halve the number of observations. Leaving out one contract at a time moves the estimate between \LooHoneMin{} and \LooHoneMax.
+
+\paragraph{The change after 1 August.} Here the picture is less even. The estimate is never negative, and in one of the eleven variants it passes 5\% on its own: with WTI in place of Brent it is \RobWtiHtwo{} (\RobWtiHtwoCI, $p = \RobWtiHtwoCal$). WTI has no jumps between delivery months, so this version uses \RobWtiSteps{} steps instead of \MainSteps. With the break on 1 July the estimate is \RobJulyHtwo{} ($p = \RobJulyHtwoCal$). With the jumps in Brent replaced by WTI's move it is \RobAdjHtwo{} ($p = \RobAdjHtwoCal$).
+
+Other variants point to nothing. With odds limited to between 0.05 and 0.95 the estimate is \RobLimitsHtwo, with daily steps \RobDailyHtwo, and with contracts that only need a usable price at the start of a step \RobStartHtwo. The first and the last differ from the main test only in which cheap or expiring contracts are counted. A result that vanishes with that choice is not one to build on.
+
+One pass among eleven related variants is what chance would often give, and the registration does not allow a variant to replace the main test. Still, the sign is the one the idea predicts, and I can't rule out a modest weakening that this sample is too short to establish.
+
+\paragraph{Random dates.} If 1 August were special, a break on that date should give a larger estimate than a break on other dates. It does not. Of \PlaceboN{} random dates, \PlaceboShare\% give an estimate at least as large (Figure~\ref{fig:placebo}). Dates in early July and in late September give larger ones. Every random date gives a positive estimate. That would fit a slow weakening of the PortWatch group's response over the whole period, or a few influential steps early in the sample. It does not single out 1 August.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_placebo}
+\caption{The estimate of H2 when the break is put on \PlaceboN{} random dates. The diamond is the registered date. It sits in the middle of the cloud, not above it. Sample: 10 March to 25 November 2026, with at least 40 steps on each side of the date.}
+\label{fig:placebo}
+\end{figure}
+
+\paragraph{Darkness as a number.} The dummy for the period after 1 August treats all later dates alike. With the visibility ratio itself in its place, a one-unit rise in the logarithm of darkness weakens the PortWatch group's relative response by \RobDarkHtwo{} (\RobDarkHtwoCI, $p = \RobDarkHtwoCal$). The conclusion is the same.
+
+\paragraph{Timing.} One contract group might follow oil with a delay. Adding the previous and the next step's oil return gives gaps of \RobLagCoef{} and \RobLeadCoef{} for them and leaves the main estimates as they were.

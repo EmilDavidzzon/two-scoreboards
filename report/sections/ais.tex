@@ -1,0 +1,21 @@
+\section{How the ship count broke}
+\label{sec:ais}
+
+PortWatch counts ships that broadcast their position. Switching off the transponder removes a ship from the count. The practice is older than this war: \citet{fernandezvillaverde2025} estimate that ships sailing dark carried 43\% of the world's seaborne crude exports between 2017 and 2023, mostly to evade sanctions, and note that identifying them takes more than AIS data.
+
+In 2026 the practice moved into the strait itself. \citet{veetil2026} compare PortWatch's count with one corrected for dark traffic, using the totals of commercial monitors. PortWatch shows 2.8 transits a day in March and 4.0 in the first half of August, from 69.9 in February. The corrected figures are 12.4 and 10.1. Over the whole period from 1 March to 15 August, they find that the raw count puts transits at less than a tenth of the level before the closure, while the corrected count and the oil volume both give about a quarter.
+
+For the present test I need to know when the count lost the tankers, not only that it did. I collected \VisN{} published estimates of actual tanker or oil traffic through the strait from the International Energy Agency, the US Energy Information Administration, Kpler and Windward. Each is expressed as a share of the same publisher's pre-war level and multiplied by the average number of tankers PortWatch saw per day in the year before the war, \TankBase. Dividing the number of tankers PortWatch saw in the same window by this estimate gives a visibility ratio.
+
+Figure~\ref{fig:visibility} shows the result. The average ratio is \VisEarly\% for the \VisNEarly{} estimates before 1 August and \VisLate\% for the \VisNLate{} after. PortWatch saw \TankLate{} tankers a day from August to November, fewer than the \TankEarly{} it saw between March and July. The estimates of actual traffic went the other way. After 1 August they lie between \ShareLateMin\% and \ShareLateMax\% of the pre-war level, against 12\% to 23\% before. The strait was reopening in part, and the scoreboard did not show it. The count was poor from the start of the war, so the comparison before and after 1 August is one between a scoreboard that missed about three tankers in four and one that missed almost all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_visibility}
+\caption{Tankers in the Strait of Hormuz. The black line is PortWatch's 7-day average. Each orange bar is a published estimate of actual traffic, drawn over the period it covers and converted to tankers a day with the publisher's own pre-war level. Look at the distance between bars and line after the dashed line at 1 August. Sample: 1 February to 30 November 2026.}
+\label{fig:visibility}
+\end{figure}
+
+The break is dated to 1 August because of these data. The date was chosen from the visibility ratios before any odds were compared with oil, and it is a date after which the count was clearly broken, not the day on which it broke. Two alternatives, 1 July and 1 September, and a continuous version of the ratio are part of the registered robustness checks.
+
+The conversion is rough. Some estimates are oil volumes and others are tanker crossings, the pre-war levels differ between publishers, and one of the Kpler levels had to be derived from two figures on its page. An error of a third in any one estimate would not change the picture, since the fall in the average ratio is by a factor of four. Appendix~\ref{app:gate} lists every estimate.

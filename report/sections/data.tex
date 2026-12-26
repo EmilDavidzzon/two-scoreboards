@@ -1,0 +1,27 @@
+\section{Data}
+\label{sec:data}
+
+\paragraph{Odds.} The contracts come from Polymarket's public interface. Eight searches were run and every contract whose question matched one of six patterns was kept, its rules were read, and it was assigned to one of the two groups before any price was looked at together with oil. The main sample keeps the 83 contracts with a lifetime volume of at least 100,000 dollars: 15 in the PortWatch group and 68 in the political group. Together they traded 841 million dollars.
+
+Prices are read every 12 hours, at 00:00 and 12:00 UTC. Polymarket's history gives the first price in each 12-hour bucket. In a check on 40 points where minute data were still available, that price equalled the price at the start of the bucket every time; for eight more points no minute price existed in the first ten minutes, so those prices were set later. A price is used when it lies between 0.03 and 0.97 and the deadline is at least three days away. The archive has holes of up to 13 days in April, which is why the figures below have gaps.
+
+The odds enter as $y = \log\left(p/(1-p)\right)$. A change of 0.10 in $y$ is a change of about 10\% in the odds $p/(1-p)$. At a price of 0.25 that is a little less than two cents.
+
+\paragraph{Oil.} The oil price is the front contract of ICE Brent from Yahoo Finance, in hourly bars. The bars are stamped with the time at which they start, so the price at 12:00 is the close of the bar stamped 11:00. A return is divided by the volatility known at the start of the step, measured by an exponentially weighted average of past squared returns with a decay of 0.94. The scaling keeps a few very volatile days from deciding the result. In the text, one unit of return is therefore a move of about one standard deviation.
+
+Brent does not trade from Friday evening to Sunday evening. A step whose end falls in that window is merged with the next open one, for the odds as well as for oil. Steps around the expiry of a futures contract have no return, because the price series then changes from one delivery month to the next.
+
+\paragraph{A fault in the oil data.} Yahoo's Brent series also jumps between delivery months at other times and then jumps back. On 22 July it fell by 11\% within an hour and rose by 10\% three hours later, while West Texas Intermediate (WTI) hardly moved. The rule adopted here marks an hour in which Brent moves by more than 2\% and by more than 2\% relative to WTI in the same direction. Steps with such a jump have no return in the main test. The rule was written before any odds were joined and uses oil prices only. The fault matters for how the registration is read, and Appendix~\ref{app:gate} gives the numbers.
+
+\paragraph{The final sample.} The main test uses steps with a return and at least one usable contract in each group. There are \MainSteps{} of them between 10 March and 25 November 2026, \MainEarly{} before 1 August and \MainLate{} after, with \MainRows{} contract-steps from \MainPw{} PortWatch and \MainPol{} political contracts. The other eight political contracts never had usable prices at both ends of a step that qualifies.
+
+\paragraph{Other series.} PortWatch's daily counts come from the platform's public data service. The factor model and the forecasts use \VarPanel{} daily series on energy, volatility, yields, currencies, metals, shares and tanker companies (Appendix~\ref{app:estimation}). Public charts of the oil price show the spot price of dated Brent from the US Energy Information Administration instead of the futures price, because Yahoo's terms do not allow its data to be republished.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_odds}
+\caption{Top: the average odds in each group, expressed as the probability that the event happens within 60 days. The two lines move together in spring; from August both are lower and the PortWatch line hardly moves. Bottom: dated Brent, spot. The shaded area starts on 1 August. Events are dated from the contracts' own rules. Gaps are days without a usable price. Sample: 10 March to 25 November 2026.}
+\label{fig:odds}
+\end{figure}
+
+Figure~\ref{fig:odds} shows the two groups. Because the contracts have different deadlines, each price is turned into a rate per day and the average rate is expressed as a probability within 60 days. The political line jumps to nearly 100\% in mid-June, when the United States and Iran announced an agreement and several contracts paid out. The PortWatch line rises to about two thirds at the same time and then falls back without reaching the threshold.

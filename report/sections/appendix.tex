@@ -1,0 +1,132 @@
+\section{Feasibility checks and the correction to one of them}
+\label{app:gate}
+
+Seven checks had to pass before any result was computed. The full reports are in \texttt{GATE.md} in the repository, the failed one included.
+
+\paragraph{The first run failed.} Check G3 asked for a Brent price at both ends of at least 90\% of the 12-hour steps with usable odds. The first run found 275 of 313, or 87.9\%, and the work stopped. Of the 38 missing steps, 32 were Friday 12:00 to Saturday 00:00 UTC. Brent does not trade on Friday evening, so the price asked for does not exist.
+
+\paragraph{What was changed.} I corrected the wording of the check after seeing the result. The main test had always been meant to merge closed periods into the next open step, and the check contradicted that. Under the corrected calendar, points run from Monday 00:00 to Friday 12:00 UTC, and Friday 12:00 to Monday 00:00 is one step. Holidays and holes in the data count as missing. The threshold of 90\% was not changed. The second run found 302 of 316, or 95.6\%. At the same time the cut-off for H2 was calibrated, because the first power simulation had shown 8.1\% false alarms, and one paper \citep{wang2026} was added to the search for earlier work.
+
+\textbf{No odds had been compared with the real order of oil returns when the first run failed or when the correction was made.}
+
+\paragraph{A weakness that remains.} The oil series jumps between delivery months, as described in Section~\ref{sec:data}. A step that starts on one delivery month and ends on another has a price at both ends and so counts as covered. If such steps counted as missing, the share would be 275 of 316, or 87.0\%, and the check would fail. This was found before the registration and is stated there. The corrected definition was kept as it was worded, and the steps in question have no return in the main test.
+
+\paragraph{The other checks.} There were 15 PortWatch and 68 political contracts against thresholds of 12 and 40; 316 steps with usable odds in both groups against 280; a visibility ratio after 1 August of a quarter of the earlier one against a threshold of a half; no earlier test of the question; and the power reported in Table~\ref{tab:power}.
+
+\begin{table}[H]
+\centering
+\caption{Published estimates of traffic and what PortWatch saw. The share is relative to the publisher's own pre-war level. Tankers are daily averages. The ratio is visible over estimated tankers.}
+\label{tab:visibility}
+\widetable{tab_visibility}
+\end{table}
+
+\section{Power simulation}
+\label{app:power}
+
+The simulation keeps the odds of all contracts and the \MainSteps{} steps of the main test. The oil returns are cut into blocks and the order of the blocks is shuffled, so that each block is used once. The response of each group is then added back as a multiple of the shuffled return, sized to give the stated correlation between the group's average odds change and oil. Each of the \PowerSims{} samples goes through the whole procedure, with 1,999 bootstrap draws. The cut-off for H2 comes from samples 1 to 2,000, and its power and false alarms are measured on samples 2,001 to 4,000.
+
+\begin{table}[H]
+\centering
+\caption{Rejection rates at the 5\% level in \PowerSims{} simulated samples. The injected correlations are between each group's average odds change and oil.}
+\label{tab:power}
+\widetable{tab_power}
+\end{table}
+
+The standard deviation of the average odds change is \SdPol{} in the political group and \SdPw{} in the PortWatch group. For the latter it falls from \SdPwEarly{} before 1 August to \SdPwLate{} after. The correlation between the two averages is \ArmCorr. When contracts only need a usable price at the start of a step, power is \PowerHoneStart\% for H1 and \PowerHtwoStart\% for H2.
+
+\section{Estimation details}
+\label{app:estimation}
+
+\paragraph{Main test.} Weights give each group a total weight of one half in every step and are equal within a group. The controls are the absolute log-odds at the start of the step, the logarithm of days to the deadline and the logarithm of lifetime volume, each centred on its sample mean. The volatility of oil is an exponentially weighted average of squared returns with a decay of 0.94, started on the first 20 steps from 3 February. The $p$-value for H1 is the share of bootstrap draws whose distance from the estimate is at least as large as the estimate's distance from zero. Intervals are symmetric, with the 95\% quantile of that distance as half-width.
+
+\paragraph{Roll dates.} ICE Brent contracts expire on the last business day of the second month before delivery. Steps that overlap the 24 hours after 19:30 UTC on 31 March, 30 April, 29 May, 30 June, 31 July, 28 August, 30 September and 30 October have no return.
+
+\paragraph{Factor model.} The prior on the coefficients and the error covariance is normal-inverse-Wishart. The prior mean is one for the first own lag of the odds indices and zero elsewhere. The prior variance of the coefficient on lag $l$ of variable $j$ is proportional to $\lambda^2 / (l^2 \psi_j)$, where $\psi_j$ is the residual variance of a first-order autoregression. The intercept has a prior variance of $10^6$. The degrees of freedom are the number of variables plus two. The hyperparameter $\lambda$ maximises the closed-form marginal likelihood under a flat prior on $\lambda$, a simplification of \citet{giannone2012}, who also treat $\psi$ as unknown and add further priors. \citet{baing2002} give criteria for the number of factors. I fixed it at three in advance and report two and five.
+
+\paragraph{Odds indices.} Each price $p$ with $D$ days to the deadline gives a rate $-\ln(1-p)/D$. The average rate $h$ in a group becomes the probability $1 - e^{-60h}$, which enters the model as log-odds.
+
+\begin{table}[H]
+\centering
+\caption{The \VarPanel{} daily series, by Yahoo symbol. Yields enter as changes, all others as changes in logarithms.}
+\label{tab:panel}
+\widetable{tab_panel}
+\end{table}
+
+\paragraph{Forecasts.} Tuning grids: ridge penalty 1, 10, 100, 1,000; elastic net penalty 0.01, 0.1, 1 with an L1 share of 0.2 or 0.8; random forest with 300 trees, a third of the variables per split and at least 5 or 20 observations per leaf; boosting with depth 2, learning rate 0.05, 50 or 150 rounds and at least 10 observations per leaf. The software is scikit-learn 1.10.0 with the random seed 20261226.
+
+\section{All robustness results}
+\label{app:robust}
+
+\begin{table}[H]
+\centering
+\caption{Registered variants of the main test. H1 is the average gap and H2 the change after the break. $p$ for H2 is one-sided and calibrated. In the row ``Visibility ratio for Late'' H2 is per unit of the log ratio.}
+\label{tab:robust}
+\widetable{tab_robust}
+\end{table}
+
+\input{generated/tab_loo}
+
+\section{All results from the factor model}
+\label{app:favar}
+
+\begin{table}[H]
+\centering
+\caption{Share of Brent's 10-day forecast error variance, in per cent, that surprises in each group of odds account for. $P$ is the posterior probability that the political share is the larger. Posterior medians and 90\% bands from \VarDraws{} draws.}
+\label{tab:favar}
+\widetable{tab_favar}
+\end{table}
+
+\section{All forecast results}
+\label{app:forecasts}
+
+\begin{table}[H]
+\centering
+\caption{The forecast comparison with every contract in the two groups, whatever its volume. Columns as in Table~\ref{tab:forecast}.}
+\label{tab:forecastevery}
+\widetable{tab_forecast_every}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Further $p$-values, one-sided and not adjusted for the number of tests. The first pair is from Diebold-Mariano tests with the small-sample correction. The last three columns are Clark-West tests of each information set against the benchmark.}
+\label{tab:dm}
+\adjustbox{max width=\linewidth}{\input{generated/tab_dm}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Permutation importance of each group of variables in set C: the rise in squared error, in per cent of the model's error, when the group's values are replaced by those of other test days. 95\% intervals from the block bootstrap.}
+\label{tab:importance}
+\widetable{tab_importance}
+\end{table}
+
+\section{Contracts}
+\label{app:contracts}
+
+\input{generated/tab_contracts}
+
+\section{Decisions log}
+\label{app:decisions}
+
+The plan left some choices open. They were logged with alternatives and reasons in \texttt{docs/DECISIONS.md}. Those that matter most for the results are these.
+
+\begin{itemize}
+\item Deadlines are read from the contract's question, because the date field in the data is wrong for at least one contract.
+\item One contract, on traffic \emph{not} returning to normal in 2026, is left out because it mirrors another.
+\item Steps that start and end on different delivery months of Brent have no return in the main test. Keeping them and replacing the jump with WTI's move are both reported.
+\item The threshold for such a jump is 2\%. Thresholds of 2.5\% and 3\% change the number of affected steps from 30 to 31 and 28.
+\item The cut-off for H2 is set on one half of the simulated samples and judged on the other half.
+\item The spot price of dated Brent is used in charts, because the futures data may not be republished.
+\end{itemize}
+
+After the registration, two errors in the code were corrected before the affected results were seen. The posterior draws of the error covariance in the factor model had left out the prior scale, which a test on simulated data revealed. And the first forecast run stopped because one information set had been taken from the wrong sample. Changes made after the independent checks are listed in Appendix~\ref{app:audits}.
+
+\section{Independent checks}
+\label{app:audits}
+
+\input{sections/audits}
+
+\section{Sources that could not be read}
+\label{app:sources}
+
+Every reference was opened in a freely available version, which for many papers is a working paper and not the journal version. The version is named in the reference list, and \texttt{report/citation\_audit.md} records what each is cited for. The exception is \citet{wang2026}, of which only the abstract was available. Several standard references could not be opened and are left out, among them the original papers on the stationary bootstrap, the Diebold-Mariano test and its small-sample correction, and the paper that describes how PortWatch counts ships.

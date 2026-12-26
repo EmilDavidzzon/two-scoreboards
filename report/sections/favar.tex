@@ -1,0 +1,43 @@
+\section{How much of Brent each group explains}
+\label{sec:favar}
+
+The main test compares movements within the same 12 hours. A second question is whether unexpected moves in the odds say something about oil over the following days. The registered hypothesis, H3, was that surprises in the political odds explain more of Brent than surprises in the PortWatch-settled odds.
+
+\subsection{Model}
+
+The model is a factor-augmented vector autoregression, a system in which each variable depends on past values of all of them, and where a few common factors stand in for a large panel of market data \citep{bernanke2004}. Let $x_t$ hold the \VarPanel{} standardised daily series and let $F_t$ be their first three principal components \citep{stockwatson2002}. With $s_t = (F_t', pol_t, pw_t, brent_t)'$,
+\begin{equation}
+s_t = c + \sum_{l=1}^{5} B_l s_{t-l} + u_t, \qquad u_t \sim N(0, \Sigma).
+\label{eq:favar}
+\end{equation}
+The odds indices $pol_t$ and $pw_t$ average the contracts of each group after correcting for their different deadlines, as in Figure~\ref{fig:odds}, and enter in log-odds. $brent_t$ is the daily Brent return in per cent. The three factors account for \VarFactorShare\% of the variance of the panel. Brent itself is not in the panel, but WTI is.
+
+The sample is short: \VarDays{} trading days, of which \VarFilled{} have a value carried forward because no contract had a usable price. A Bayesian prior of the Minnesota type keeps the \VarPanel-series information from being overfitted. It pulls each odds index towards a random walk and everything else towards zero, more strongly at longer lags. The tightness of the prior is the value that maximises the marginal likelihood \citep{giannone2012}, here \VarLambda{} in the main ordering. That paper does this for systems without factors, and \citet{banbura2008} choose the tightness of a factor model in another way, so the combination is this study's own.
+
+Surprises are identified by ordering: a variable can react on the same day to those before it, not to those after it. Brent comes last. Because the order of the two odds indices is arbitrary, both orders are reported, and two further versions place the odds before the factors. I call the results surprises in the odds. They are not causes: the same news can move the odds and oil at the same moment.
+
+\subsection{Result}
+
+H3 is not supported. When the political index comes first, surprises in the political odds account for \VarOnePol\% of the variance of Brent at 10 days (90\% band \VarOnePolCI) and surprises in the PortWatch odds for \VarOnePw\% (\VarOnePwCI). The posterior probability that the political share is the larger is \VarOneProb. With the order reversed the shares are \VarTwoPol\% and \VarTwoPw\% and the probability is \VarTwoProb. The registration asked for at least 0.95 in both.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_fevd}
+\caption{Share of Brent's forecast error variance after 10 trading days that surprises in each group of odds account for, under four orderings. Marks are posterior medians, thick lines 68\% and thin lines 90\% bands. The square lies to the right of the circle in every row. Sample: \VarDays{} trading days, 11 March to 20 November 2026.}
+\label{fig:fevd}
+\end{figure}
+
+The estimates lean the other way (Figure~\ref{fig:fevd}). The PortWatch share is the larger in all four orderings, with a probability between \VarOneProbRev{} and more than 0.99. This was not a registered hypothesis, so it is a description and not a finding. It also depends on the sample and the number of factors: with five factors and the political index first the two shares are nearly equal (Appendix~\ref{app:favar}).
+
+One reason to expect such a result is the kind of event. Whether ships return is close to the question of how much oil reaches the market. Whether a treaty is signed is one step further away.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_irf}
+\caption{Cumulative response of Brent, in per cent, to a surprise of one standard deviation in each group of odds, political index first. Bands are 68\% and 90\%. The dashed line is a local projection of the same surprise. In both panels Brent falls at once. The 90\% band comes to include zero after 3 days on the left and after 13 on the right. Sample as in Figure~\ref{fig:fevd}.}
+\label{fig:irf}
+\end{figure}
+
+Figure~\ref{fig:irf} shows the direction. Better odds of de-escalation come with cheaper oil in both groups. After 10 days Brent is lower by about 1\% following a surprise of one standard deviation in either index. The interval for the political index just includes zero (\IrfOnePolCI) and the one for the PortWatch index does not (\IrfOnePwCI). Local projections, which estimate each horizon with a separate regression \citep{jorda2004}, give \LpPol\% and \LpPw\% with wider intervals.
+
+The total explained by the odds is modest. More than half of Brent's variance comes from its own surprises. The bands are wide for a reason: \VarDays{} days are few for a system of six variables and five lags. In the main ordering \VarExplosive{} explosive draws were discarded before \VarDraws{} were kept. The data say little about how long the effects last.

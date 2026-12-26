@@ -1,0 +1,46 @@
+\section{Design and registration}
+\label{sec:design}
+
+\subsection{What was fixed in advance}
+
+The design was written down, committed and pushed to the public repository on 26 December 2026 at 19:14 UTC (commit \PreregHash). The first script that joins odds with oil was committed after that, and the main analysis ran once at \RunTime{} UTC from commit \CodeHash. The registration lists what I already knew: the war, the path of oil prices, the visibility data, and the spread of the odds. It also fixes the sentences that each combination of results may be described with. The sentence that applies here is ``No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10'', where G6 is the power check described below.
+
+Before the registration came seven checks on data and feasibility, with thresholds set in advance. The first run failed one of them, and I corrected the wording of that check after seeing the number. Appendix~\ref{app:gate} tells the whole story. No odds had been compared with the real order of oil returns at that point.
+
+\subsection{The main equation}
+
+Let $i$ be a contract and $t$ a 12-hour step. The equation is
+\begin{equation}
+\begin{split}
+\Delta y_{it} = {}& a_i + d_t + c\,(PW_i \times Late_t) + b_1\,(r_t \times PW_i) + b_2\,(r_t \times PW_i \times Late_t) \\
+& + h'Z_{it} + g'(r_t \times Z_{it}) + k'(r_t \times Z_{it} \times Late_t) + e_{it}.
+\end{split}
+\label{eq:main}
+\end{equation}
+Here $\Delta y_{it}$ is the change in log-odds over the step, winsorised at the 1st and 99th percentiles, and $r_t$ is the scaled Brent return. $PW_i$ marks the PortWatch group and $Late_t$ marks steps from 1 August. Contract effects $a_i$ remove each contract's own trend. Step effects $d_t$ remove everything that moves all odds in the same step, including the common response to oil. What is left in $b_1$ and $b_2$ is the difference between the groups.
+
+$Z_{it}$ holds three traits that could make contracts respond differently whatever they settle on: the distance of the odds from even, the time to the deadline and the trading volume. Each is allowed its own response to oil, before and after 1 August. Both groups get the same total weight in every step, so the larger political group does not dominate.
+
+There are two hypotheses.
+\begin{description}
+\item[H1] The average gap is not zero: $\theta_1 = b_1 + b_2 \times \overline{Late} \neq 0$, two-sided.
+\item[H2] The PortWatch group's response weakened after 1 August relative to the political group's: $b_2 > 0$, one-sided. The sign is positive because odds of de-escalation should fall when oil rises.
+\end{description}
+
+\subsection{Inference}
+
+Odds of related contracts move together, and shocks can last for several steps. I therefore resample whole steps in blocks, with all contracts of a step kept together. The method is the stationary bootstrap of Politis and Romano, as described by \citet{politiswhite2003}, with blocks of 10 steps on average and 1,999 draws. The two $p$-values are adjusted for testing two hypotheses with Holm's method.
+
+The bootstrap test of H2 rejects a little too often. In samples with no true gap it did so in \FalseHtwoRaw\% of cases at a nominal 5\%. The cut-off was therefore taken from 2,000 simulated samples without a gap: H2 needs a bootstrap $p$-value of at most \CutHtwo. The $p$-values reported for H2 are calibrated in the same way, as ranks among the simulated ones.
+
+\subsection{Power}
+
+A null result says little unless the test could have found something. The power check uses the real odds of all contracts and the real steps, but shuffles oil returns in blocks, so any true relation is destroyed. A known relation is then added back. When the political group's average odds have a correlation of 0.4 with oil and the PortWatch group's 0.2, the gap in equation~\eqref{eq:main} is \GapSix, and the test finds it in \PowerHone\% of \PowerSims{} samples. Without a gap it raises a false alarm in \FalseHone\%. When the PortWatch group's correlation falls from 0.4 to 0.1 on 1 August, H2 finds it in \PowerHtwo\% of samples with the calibrated cut-off. Table~\ref{tab:power} in the appendix has all cases.
+
+These correlations were guesses made before the real ones were known. The gap of \GapSix{} is the reference for everything the paper says about the size of an effect that would have been detected.
+
+\subsection{Yardstick and matching}
+
+If the political odds had not followed oil, a lack of difference would mean nothing. The first regression therefore uses the political group alone and asks whether its odds fall when oil rises.
+
+The groups also differ in how likely and how distant their events are. The controls in $Z_{it}$ handle this in a linear way. A second version of the test pairs each PortWatch observation with political observations from the same step whose log-odds are within 0.5 and whose time to the deadline is within a factor of two. If fewer than half of the PortWatch observations after 1 August had found a match, H2 would have been treated as exploratory.

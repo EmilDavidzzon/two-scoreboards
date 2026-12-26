@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
 import pandas as pd
@@ -13,12 +14,12 @@ LOAD = lambda n: json.loads((ROOT / f"results/{n}.json").read_text())
 
 
 def f(x, d=3):
-    s = f"{x:.{d}f}"
-    return s.replace("-", "\u2212") if float(s) != 0 else f"{0:.{d}f}"
+    q = Decimal(str(round(float(x), 10))).quantize(Decimal(1).scaleb(-d), ROUND_HALF_UP)
+    return f"{q:.{d}f}".replace("-", "\u2212") if q != 0 else f"{0:.{d}f}"
 
 
 def p(x):
-    return "0.0005" if x <= 0.0005 else f"{x:.3f}" if x < 0.1 else f"{x:.2f}"
+    return "0.0005" if x <= 0.0005 else f(x, 3) if x < 0.1 else f(x, 2)
 
 
 def pct(x, d=1):
@@ -51,6 +52,7 @@ def numbers() -> dict[str, str]:
         for q, s in (("early", "Early"), ("late", "Late")):
             e = A[a][q]
             N |= {f"Arm{k}{s}": f(e["est"]), f"Arm{k}{s}CI": ci(e["lo"], e["hi"]), f"Arm{k}{s}P": p(e["p"])}
+    N["HtwoShare"] = f"{100 * M['b2_hi'] / -A['portwatch']['early']['est']:.0f}"
     s = X["match_share"]
     N |= {"MatchShareLate": f"{100 * s['late']:.0f}", "MatchShareEarly": f"{100 * s['early']:.0f}", "MatchN": f"{s['pw_matched']}", "MatchOf": f"{s['pw_rows']}"}
     R = {x["name"]: x for x in r["variants"]}
@@ -80,6 +82,7 @@ def numbers() -> dict[str, str]:
     e, l = vis[~vis.late], vis[vis.late]
     N |= {"VisEarly": pct(e.ratio.mean(), 0), "VisLate": pct(l.ratio.mean(), 0), "VisEarlyR": f(e.ratio.mean()), "VisLateR": f(l.ratio.mean()), "VisN": f"{len(vis)}",
           "VisNEarly": f"{len(e)}", "VisNLate": f"{len(l)}"}
+    N |= {"ShareLateMin": pct(l.share.min(), 0), "ShareLateMax": pct(l.share.max(), 0)}
     w = portwatch_daily().set_index("date")
     base, war = w["2025-02-28":"2026-02-27"], w["2026-03-01":"2026-11-25"]
     N |= {"TankBase": f(base.n_tanker.mean(), 1), "TransitBase": f(base.n_total.mean(), 1), "MaxWeek": f(w.n_total.rolling(7).mean()["2026-03-08":"2026-11-25"].max(), 1),
