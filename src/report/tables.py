@@ -62,6 +62,15 @@ def results():
           "The main test with one contract left out at a time. $p$ for H2 is calibrated.", "tab:loo", r"\footnotesize")
 
 
+def checks():
+    a, b = json.loads((ROOT / "results/after_timing.json").read_text())["main"], json.loads((ROOT / "results/after_replication.json").read_text())
+    V = (("Registered test", a["registered"]), ("Without steps that use late odds prices", a["late_prices_dropped"]),
+         ("Without the four missed changes of delivery month", a["missed_changes_dropped"]), ("Without either", a["both"]),
+         ("Without prices stamped before the contract's listed start", b["after_listed_start"]), ("Odds changes not winsorised", b["not_winsorised"]))
+    rows = [[n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), e["steps"]] for n, e in V]
+    write("tab_checks", "lrrrrrrr", "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Steps", rows)
+
+
 def contracts():
     c = yaml.safe_load((ROOT / "config/contracts.yaml").read_text())
     rows = []
@@ -139,6 +148,7 @@ def macros():
 if __name__ == "__main__":
     macros()
     results()
+    checks()
     contracts()
     gate()
     favar()

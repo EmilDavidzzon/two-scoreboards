@@ -174,6 +174,76 @@
 \newcommand{\ArmCorr}{0.58}
 \newcommand{\SdPwEarly}{0.219}
 \newcommand{\SdPwLate}{0.118}
+\newcommand{\PowerLoss}{44}
+\newcommand{\PowerHoneHolm}{88.7}
+\newcommand{\GapEighty}{0.032}
+\newcommand{\DropEighty}{0.061}
+\newcommand{\GapDiscount}{0.013}
+\newcommand{\PowerDiscount}{21}
+\newcommand{\GapLate}{0.016}
+\newcommand{\GapLateCI}{$-$0.008 to 0.041}
+\newcommand{\GapSixShare}{63}
+\newcommand{\ShareFamGone}{59}
+\newcommand{\ShareFamLate}{76}
+\newcommand{\ShareFamLateBefore}{14}
+\newcommand{\RobRawHone}{0.025}
+\newcommand{\RobRawHoneCI}{$-$0.010 to 0.060}
+\newcommand{\RobRawHoneP}{0.17}
+\newcommand{\RobRawHtwo}{$-$0.014}
+\newcommand{\RobRawHtwoCI}{$-$0.088 to 0.061}
+\newcommand{\RobRawHtwoCal}{0.68}
+\newcommand{\RobRawHtwoP}{0.69}
+\newcommand{\RobRawSteps}{264}
+\newcommand{\RobListedHone}{0.000}
+\newcommand{\RobListedHoneCI}{$-$0.022 to 0.022}
+\newcommand{\RobListedHoneP}{1.00}
+\newcommand{\RobListedHtwo}{0.032}
+\newcommand{\RobListedHtwoCI}{$-$0.012 to 0.076}
+\newcommand{\RobListedHtwoCal}{0.084}
+\newcommand{\RobListedHtwoP}{0.064}
+\newcommand{\RobListedSteps}{264}
+\newcommand{\RobFixHone}{0.003}
+\newcommand{\RobFixHoneCI}{$-$0.019 to 0.026}
+\newcommand{\RobFixHoneP}{0.79}
+\newcommand{\RobFixHtwo}{0.037}
+\newcommand{\RobFixHtwoCI}{$-$0.009 to 0.082}
+\newcommand{\RobFixHtwoCal}{0.062}
+\newcommand{\RobFixHtwoP}{0.046}
+\newcommand{\RobFixSteps}{256}
+\newcommand{\RobOntimeHone}{0.002}
+\newcommand{\RobOntimeHoneCI}{$-$0.020 to 0.024}
+\newcommand{\RobOntimeHoneP}{0.83}
+\newcommand{\RobOntimeHtwo}{0.034}
+\newcommand{\RobOntimeHtwoCI}{$-$0.014 to 0.083}
+\newcommand{\RobOntimeHtwoCal}{0.078}
+\newcommand{\RobOntimeHtwoP}{0.059}
+\newcommand{\RobOntimeSteps}{260}
+\newcommand{\RobMissedHone}{0.004}
+\newcommand{\RobMissedHoneCI}{$-$0.021 to 0.028}
+\newcommand{\RobMissedHoneP}{0.74}
+\newcommand{\RobMissedHtwo}{0.030}
+\newcommand{\RobMissedHtwoCI}{$-$0.020 to 0.080}
+\newcommand{\RobMissedHtwoCal}{0.14}
+\newcommand{\RobMissedHtwoP}{0.12}
+\newcommand{\RobMissedSteps}{260}
+\newcommand{\RobRawHoneHigh}{0.060}
+\newcommand{\RobRawRows}{60}
+\newcommand{\RobListedRows}{35}
+\newcommand{\RobStaleEarly}{14}
+\newcommand{\RobStaleLate}{38}
+\newcommand{\TimeLate}{66}
+\newcommand{\TimePoints}{5,411}
+\newcommand{\TimeWorst}{27}
+\newcommand{\VarIndexMax}{13.7}
+\newcommand{\VarIndexShare}{93}
+\newcommand{\VarAltMin}{0.14}
+\newcommand{\VarAltMax}{0.64}
+\newcommand{\VarAltTwoMax}{0.02}
+\newcommand{\VarFixOne}{0.13}
+\newcommand{\VarFixTwo}{0.02}
+\newcommand{\FcFixMinP}{0.029}
+\newcommand{\FcFixMinHolm}{0.69}
+\newcommand{\FcFixBestFive}{13.7}
 \newcommand{\VisEarly}{26}
 \newcommand{\VisLate}{7}
 \newcommand{\VisEarlyR}{0.258}
@@ -188,42 +258,44 @@
 \newcommand{\MaxWeek}{31.9}
 \newcommand{\TankLate}{1.1}
 \newcommand{\TankEarly}{3.1}
-\newcommand{\VarOnePol}{3.1}
-\newcommand{\VarOnePolCI}{0.9 to 7.1}
-\newcommand{\IrfOnePol}{$-$1.0}
-\newcommand{\IrfOnePolCI}{$-$2.2 to 0.1}
-\newcommand{\VarOnePw}{6.0}
-\newcommand{\VarOnePwCI}{2.5 to 10.8}
+\newcommand{\TankPeak}{14}
+\newcommand{\ShareThreshold}{71}
+\newcommand{\VarOnePol}{2.7}
+\newcommand{\VarOnePolCI}{0.8 to 6.6}
+\newcommand{\IrfOnePol}{$-$0.9}
+\newcommand{\IrfOnePolCI}{$-$2.1 to 0.2}
+\newcommand{\VarOnePw}{5.7}
+\newcommand{\VarOnePwCI}{2.5 to 10.6}
 \newcommand{\IrfOnePw}{$-$1.0}
 \newcommand{\IrfOnePwCI}{$-$1.9 to $-$0.2}
-\newcommand{\VarOneProb}{0.18}
-\newcommand{\VarOneProbRev}{0.82}
-\newcommand{\VarTwoPol}{1.6}
-\newcommand{\VarTwoPolCI}{0.4 to 4.3}
-\newcommand{\IrfTwoPol}{$-$0.7}
-\newcommand{\IrfTwoPolCI}{$-$1.8 to 0.3}
-\newcommand{\VarTwoPw}{7.5}
-\newcommand{\VarTwoPwCI}{3.4 to 13.1}
-\newcommand{\IrfTwoPw}{$-$1.3}
-\newcommand{\IrfTwoPwCI}{$-$2.3 to $-$0.4}
-\newcommand{\VarTwoProb}{0.02}
-\newcommand{\VarTwoProbRev}{0.98}
-\newcommand{\VarThreePol}{5.3}
-\newcommand{\VarThreePolCI}{1.6 to 11.5}
+\newcommand{\VarOneProb}{0.16}
+\newcommand{\VarOneProbRev}{0.84}
+\newcommand{\VarTwoPol}{1.5}
+\newcommand{\VarTwoPolCI}{0.4 to 4.1}
+\newcommand{\IrfTwoPol}{$-$0.6}
+\newcommand{\IrfTwoPolCI}{$-$1.8 to 0.4}
+\newcommand{\VarTwoPw}{7.0}
+\newcommand{\VarTwoPwCI}{3.2 to 12.6}
+\newcommand{\IrfTwoPw}{$-$1.2}
+\newcommand{\IrfTwoPwCI}{$-$2.3 to $-$0.3}
+\newcommand{\VarTwoProb}{0.03}
+\newcommand{\VarTwoProbRev}{0.97}
+\newcommand{\VarThreePol}{5.6}
+\newcommand{\VarThreePolCI}{1.7 to 11.8}
 \newcommand{\IrfThreePol}{$-$1.2}
-\newcommand{\IrfThreePolCI}{$-$2.5 to $-$0.1}
-\newcommand{\VarThreePw}{11.7}
-\newcommand{\VarThreePwCI}{5.6 to 19.7}
-\newcommand{\IrfThreePw}{$-$1.3}
-\newcommand{\IrfThreePwCI}{$-$2.3 to $-$0.5}
-\newcommand{\VarThreeProb}{0.12}
-\newcommand{\VarThreeProbRev}{0.88}
-\newcommand{\VarFourPol}{1.9}
-\newcommand{\VarFourPolCI}{0.5 to 5.3}
+\newcommand{\IrfThreePolCI}{$-$2.6 to $-$0.1}
+\newcommand{\VarThreePw}{11.8}
+\newcommand{\VarThreePwCI}{5.7 to 19.6}
+\newcommand{\IrfThreePw}{$-$1.4}
+\newcommand{\IrfThreePwCI}{$-$2.4 to $-$0.5}
+\newcommand{\VarThreeProb}{0.13}
+\newcommand{\VarThreeProbRev}{0.87}
+\newcommand{\VarFourPol}{2.0}
+\newcommand{\VarFourPolCI}{0.5 to 5.6}
 \newcommand{\IrfFourPol}{$-$0.7}
 \newcommand{\IrfFourPolCI}{$-$1.9 to 0.3}
-\newcommand{\VarFourPw}{15.2}
-\newcommand{\VarFourPwCI}{8.1 to 23.9}
+\newcommand{\VarFourPw}{15.3}
+\newcommand{\VarFourPwCI}{8.3 to 24.0}
 \newcommand{\IrfFourPw}{$-$1.7}
 \newcommand{\IrfFourPwCI}{$-$2.8 to $-$0.7}
 \newcommand{\VarFourProb}{0.00}
@@ -232,13 +304,13 @@
 \newcommand{\VarFilled}{19}
 \newcommand{\VarPanel}{37}
 \newcommand{\VarLambda}{0.13}
-\newcommand{\VarExplosive}{1,688}
+\newcommand{\VarExplosive}{1,799}
 \newcommand{\VarDraws}{5,000}
 \newcommand{\VarFactorShare}{47}
-\newcommand{\LpPol}{$-$1.4}
-\newcommand{\LpPolCI}{$-$2.5 to $-$0.4}
-\newcommand{\LpPw}{$-$1.2}
-\newcommand{\LpPwCI}{$-$2.6 to 0.3}
+\newcommand{\LpPol}{$-$1.5}
+\newcommand{\LpPolCI}{$-$2.5 to $-$0.6}
+\newcommand{\LpPw}{$-$1.4}
+\newcommand{\LpPwCI}{$-$2.9 to 0.1}
 \newcommand{\FcTotalPass}{0}
 \newcommand{\FcTests}{24}
 \newcommand{\FcHalf}{12}
@@ -252,18 +324,18 @@
 \newcommand{\FcModels}{12}
 \newcommand{\FcDaysOne}{81}
 \newcommand{\FcDaysFive}{76}
-\newcommand{\FcMinP}{0.068}
-\newcommand{\FcMinHolm}{1.00}
-\newcommand{\FcBest}{10.2}
+\newcommand{\FcMinP}{0.038}
+\newcommand{\FcMinHolm}{0.92}
+\newcommand{\FcBest}{11.7}
 \newcommand{\FcDetMinOne}{0.0}
-\newcommand{\FcDetMaxOne}{5.5}
-\newcommand{\FcBestOne}{0.8}
-\newcommand{\FcDetMinFive}{1.1}
-\newcommand{\FcDetMaxFive}{13.1}
-\newcommand{\FcBestFive}{10.2}
+\newcommand{\FcDetMaxOne}{5.3}
+\newcommand{\FcBestOne}{0.4}
+\newcommand{\FcDetMinFive}{0.5}
+\newcommand{\FcDetMaxFive}{16.9}
+\newcommand{\FcBestFive}{11.7}
 \newcommand{\FcDetMinAbs}{0.0}
-\newcommand{\FcDetMaxAbs}{5.5}
-\newcommand{\FcBestAbs}{3.1}
+\newcommand{\FcDetMaxAbs}{6.5}
+\newcommand{\FcBestAbs}{3.8}
 \newcommand{\PreregHash}{\texttt{8c917e947d}}
 \newcommand{\CodeHash}{\texttt{b4323840df}}
 \newcommand{\RunTime}{19:15}

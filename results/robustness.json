@@ -104,8 +104,8 @@
    "p2": 0.0475,
    "p2_calibrated": 0.063968015992004,
    "steps": 264,
-   "steps_early": 126,
-   "steps_late": 138,
+   "steps_early": 90,
+   "steps_late": 174,
    "rows": 2838,
    "contracts_pw": 15,
    "contracts_pol": 60
@@ -122,8 +122,8 @@
    "p2": 0.2045,
    "p2_calibrated": 0.223888055972014,
    "steps": 264,
-   "steps_early": 126,
-   "steps_late": 138,
+   "steps_early": 164,
+   "steps_late": 100,
    "rows": 2838,
    "contracts_pw": 15,
    "contracts_pol": 60

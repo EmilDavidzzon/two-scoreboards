@@ -1,8 +1,10 @@
 # Two scoreboards for one war
 
-Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. By August PortWatch saw about {{VisLate}}% of the tankers in the strait. This project tests whether the odds that settled on the count followed the oil price less closely.
+Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. From 1 August PortWatch saw about {{VisLate}}% of the tankers implied by published estimates. This project tests whether the odds that settled on the count followed the oil price less closely.
 
 **No difference was found. The test would have found a gap of the size in G6 about {{PowerTimes}} times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is {{GapSix}} in log-odds per standard deviation of the 12-hour Brent return. The estimate is {{MainHoneEst}} (95% interval {{MainHoneCI}}). The change after 1 August is {{MainHtwoEst}} ({{MainHtwoCI}}, p = {{MainHtwoCal}}). The political odds alone move by {{YardEst}}.
+
+The test for a change after 1 August is weak. Both groups followed oil so loosely by then that it would have found even a complete loss of the PortWatch group's response in only {{PowerLoss}}% of samples. That question stays open. After separate Claude sessions had checked the work, two further limits were added: without the cut on extreme odds changes a gap of {{GapSix}} is no longer excluded ({{RobRawHoneCI}}), and with faults in the oil and odds data removed the change after 1 August comes closer to passing ({{RobFixHtwo}}, p = {{RobFixHtwoCal}}).
 
 The main caveat: the two groups are about different events, not only different settlement sources.
 
@@ -12,7 +14,7 @@ The main caveat: the two groups are about different events, not only different s
 - [Feasibility checks](GATE.md), including the first run, which failed one check
 - [Independent checks and what they changed](docs/AUDIT.md)
 
-Two further results: surprises in the political odds do not explain more of Brent than surprises in the PortWatch-settled odds, and adding odds improved {{FcTotalPass}} of {{FcTests}} forecast comparisons.
+Two further results: surprises in the political odds do not explain more of Brent than surprises in the PortWatch-settled odds, and none of {{FcTests}} tests found that adding odds improves a forecast of Brent.
 
 ## Reproduce it
 
@@ -43,6 +45,9 @@ The full analysis needs the raw files, which are not committed. `data/manifest.j
 .venv/bin/python -m src.analysis.robustness
 .venv/bin/python -m src.analysis.favar
 .venv/bin/python -m src.analysis.forecast
+.venv/bin/python -m src.analysis.after_audit      # not registered, answers the referee report
+.venv/bin/python -m src.analysis.after_replication # not registered
+.venv/bin/python -m src.analysis.after_timing      # not registered
 .venv/bin/python -m src.report.site
 .venv/bin/python -m src.report.tables
 ```

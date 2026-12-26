@@ -42,8 +42,8 @@
     <p class="panel-title">Dated Brent, US dollars a barrel</p>
     <div id="c-brent" class="needs-js"></div>
     <figcaption>
-      <p>The two kinds of odds moved together in spring. The political odds came close to 100% in mid-June, when an agreement was announced and several contracts paid out. From August the PortWatch odds fell from about 30% to about 10%, while the political odds moved between about 17% and 95%. Gaps are days without a usable price. The shaded area starts on 1 August.</p>
-      <p>Events: (1) 7 April, a two-week ceasefire is announced. (2) 14 June, the United States and Iran announce an agreement. (3) 13 July, the US blockade is reinstated. (4) 1 August, the date from which almost no tankers were visible.</p>
+      <p>The political odds came close to 100% in mid-June, when an agreement was announced and several contracts paid out. From August the PortWatch odds fell from about 30% to about 5%, while the political odds moved between about 17% and 95%. Gaps are days without a usable price. The shaded area starts on 1 August.</p>
+      <p>Events: (1) 7 April, a two-week ceasefire is announced. (2) 14 June, the United States and Iran announce an agreement. (3) 13 July, the United States announces that the blockade will return. (4) 1 August, the date from which almost no tankers were visible.</p>
     </figcaption>
     <details><summary>Show the numbers</summary><div class="scroll" id="t-odds" tabindex="0" role="region" aria-label="Odds and oil price by day"></div></details>
   </figure>
@@ -60,31 +60,32 @@
 </div></section>
 
 <section aria-labelledby="s-main"><div class="wrap">
-  <h2 id="s-main">Both kinds followed oil, and both faded</h2>
+  <h2 id="s-main">Both kinds of odds followed oil</h2>
   <p>The test uses 75 contracts, 15 settled on PortWatch and 60 on political events, over 264 steps of 12 hours. It asks how much the odds move when Brent rises by one standard deviation.</p>
   <figure>
     <div id="c-arms" class="needs-js"></div>
-    <figcaption>Before 1 August the political odds moved by −0.105 and the PortWatch odds by −0.104. After it they moved by −0.036 and −0.025. The link with oil became weaker for both kinds. The extra weakening in the PortWatch group is 0.028 (95% interval −0.019 to 0.075, p = 0.14), which chance could explain.</figcaption>
+    <figcaption>Before 1 August the political odds moved by −0.105 and the PortWatch odds by −0.104. After it they moved by −0.036 and −0.025. Both estimates became smaller. The extra weakening in the PortWatch group is 0.028 (95% interval −0.019 to 0.075, p = 0.14), which chance could explain.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll free" id="t-arms" tabindex="0" role="region" aria-label="Response by group and period"></div></details>
   </figure>
-  <p style="margin-top:1.5rem">Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished, and might have blamed the count. The political contracts show that something else was going on as well.</p>
+  <p style="margin-top:1.5rem">Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished, and might have blamed the count. The political odds did not depend on the count, and their link faded too.</p>
+  <p>This does not settle what happened after 1 August. Both kinds followed oil so loosely by then that the test would have found even a complete loss of the PortWatch link in only 44% of simulated samples. The political contracts also changed: after the summer most of them are about the blockade and an agreement on the strait, and before it most were about a peace deal and a nuclear agreement.</p>
 </div></section>
 
 <section aria-labelledby="s-check"><div class="wrap">
   <h2 id="s-check">Does the result hold up?</h2>
-  <p>The average gap stays close to zero in every version of the test. That includes the matched version, which compares PortWatch contracts only with political ones that have similar odds and deadlines.</p>
+  <p>The average gap can't be told from zero in any version of the test. That includes the matched version, which compares PortWatch contracts only with political ones that have similar odds and deadlines.</p>
   <figure>
     <p class="panel-title">Average gap between the two kinds of odds</p>
     <div id="c-h1" class="needs-js"></div>
     <p class="panel-title">Change in the gap after the break</p>
     <div id="c-h2" class="needs-js"></div>
-    <figcaption>The charts show the main test, the matched version and 11 registered variants. For the change after 1 August, one of them passes the usual 5% limit on its own: with American oil (WTI) in place of Brent the change is 0.049 (p = 0.021). One pass among so many related versions is weak evidence, but a modest weakening can't be ruled out.</figcaption>
+    <figcaption>The charts show the main test, the matched version and 11 registered variants. For the change after 1 August, one of them passes the usual 5% limit on its own: with American oil (WTI) in place of Brent the change is 0.049 (p = 0.021). One pass among so many related versions is weak evidence, but a weakening can't be ruled out. Sample: 10 March to 20 November 2026.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll" id="t-tests" tabindex="0" role="region" aria-label="All versions of the test"></div></details>
   </figure>
   <h3>Is 1 August a special date?</h3>
   <p>If the loss of the tankers mattered, a break on 1 August should stand out from a break on a random date. It does not: 47.5% of 200 random dates give a change at least as large.</p>
   <figure><div id="c-placebo" class="needs-js"></div>
-    <figcaption>Each dot is the estimated change in the gap when the sample is split on that date.</figcaption></figure>
+    <figcaption>Each dot is the estimated change in the gap when the sample is split on that date. Sample: 10 March to 20 November 2026.</figcaption></figure>
 </div></section>
 
 <section aria-labelledby="s-favar"><div class="wrap">
@@ -92,13 +93,13 @@
   <p>A second model follows the odds, oil and 37 market series from day to day. The registered guess was that surprises in the political odds would explain more of Brent. They do not. If anything the PortWatch odds explain more.</p>
   <figure>
     <div id="c-favar" class="needs-js"></div>
-    <figcaption>With the political odds placed first, their surprises explain 3.1% of Brent's variance over 10 days (90% band 0.9 to 7.1) and PortWatch surprises 6.0% (2.5 to 10.8). The result depends on the order in which the variables are placed, so four orders are shown. A surprise is not a cause: the same news can move odds and oil at once.</figcaption>
+    <figcaption>With the political odds placed first, their surprises explain 2.7% of Brent's variance over 10 days (90% band 0.8 to 6.6) and PortWatch surprises 5.7% (2.5 to 10.6). The result depends on the order in which the variables are placed, so four orders are shown. A surprise is not a cause: the same news can move odds and oil at once.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll free" id="t-favar" tabindex="0" role="region" aria-label="Variance shares"></div></details>
   </figure>
 </div></section>
 
 <section aria-labelledby="s-fc"><div class="wrap">
-  <h2 id="s-fc">Odds did not improve oil forecasts</h2>
+  <h2 id="s-fc">No sign that odds improve oil forecasts</h2>
   <p>Four methods forecast Brent from market data (A), with political odds added (B), and with PortWatch odds added on top (C). Of 12 tests of B against A, 0 pass. Of 12 tests of C against B, 0 pass.</p>
   <div class="scroll free" tabindex="0" role="region" aria-label="Forecast results">
   <table>
@@ -106,28 +107,28 @@
     <thead><tr><th scope="col">Model</th><th scope="col">A, %</th><th scope="col">B, %</th><th scope="col">C, %</th><th scope="col">p, B against A</th><th scope="col">p, C against B</th></tr></thead>
     <tbody><tr class="group"><th colspan="6" scope="colgroup">Brent return over the next day, 81 test days</th></tr>
 <tr class="bench"><th scope="row">Benchmark: no change</th><td>0.0</td><td>0.0</td><td>0.0</td><td></td><td></td></tr>
-<tr><th scope="row">Ridge regression</th><td>−0.2</td><td>−0.2</td><td>−0.2</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Elastic net</th><td>−0.4</td><td>−0.8</td><td>−0.8</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Random forest</th><td>0.3</td><td>0.8</td><td>0.8</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Gradient boosting</th><td>−6.0</td><td>−8.5</td><td>−7.9</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Ridge regression</th><td>−0.1</td><td>−0.1</td><td>−0.1</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Elastic net</th><td>−0.8</td><td>−0.8</td><td>−0.8</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Random forest</th><td>−0.1</td><td>0.4</td><td>−0.6</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Gradient boosting</th><td>−6.6</td><td>−7.1</td><td>−8.4</td><td>1.00</td><td>1.00</td></tr>
 </tbody>
 <tbody><tr class="group"><th colspan="6" scope="colgroup">Brent return over the next 5 days, 76 test days</th></tr>
 <tr class="bench"><th scope="row">Benchmark: no change</th><td>0.0</td><td>0.0</td><td>0.0</td><td></td><td></td></tr>
-<tr><th scope="row">Ridge regression</th><td>0.3</td><td>1.1</td><td>−0.1</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Elastic net</th><td>7.7</td><td>9.1</td><td>10.2</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Random forest</th><td>10.1</td><td>9.1</td><td>8.9</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Gradient boosting</th><td>6.5</td><td>6.4</td><td>−0.2</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Ridge regression</th><td>0.4</td><td>0.3</td><td>−0.9</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Elastic net</th><td>9.3</td><td>10.2</td><td>11.3</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Random forest</th><td>9.7</td><td>8.7</td><td>8.7</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Gradient boosting</th><td>11.7</td><td>−0.8</td><td>4.3</td><td>1.00</td><td>0.92</td></tr>
 </tbody>
 <tbody><tr class="group"><th colspan="6" scope="colgroup">Size of the next day's move, 81 test days</th></tr>
 <tr class="bench"><th scope="row">Benchmark: average move so far</th><td>0.0</td><td>0.0</td><td>0.0</td><td></td><td></td></tr>
-<tr><th scope="row">Ridge regression</th><td>−1.1</td><td>2.0</td><td>2.3</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Elastic net</th><td>−0.2</td><td>0.0</td><td>0.0</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Random forest</th><td>3.1</td><td>2.5</td><td>1.9</td><td>1.00</td><td>1.00</td></tr>
-<tr><th scope="row">Gradient boosting</th><td>0.1</td><td>−0.7</td><td>−2.1</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Ridge regression</th><td>0.6</td><td>1.5</td><td>1.8</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Elastic net</th><td>−0.3</td><td>0.0</td><td>0.0</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Random forest</th><td>3.8</td><td>3.7</td><td>2.1</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">Gradient boosting</th><td>1.7</td><td>1.9</td><td>−0.6</td><td>1.00</td><td>1.00</td></tr>
 </tbody>
   </table>
   </div>
-  <p class="note">A, B and C show how much lower the squared error is than the benchmark's. Negative means worse. The p-values are adjusted for 24 tests. Test days run from 27 July to 20 November 2026. With so few days, only large gains would have been found: up to 5.5 points for one day ahead and 13.1 for five, depending on the method.</p>
+  <p class="note">A, B and C show how much lower the squared error is than the benchmark's. Negative means worse. The p-values are adjusted for 24 tests. Test days run from 27 July to 20 November 2026. With so few days, only large gains would have been found. Depending on the method, a gain had to reach up to 5.3 points for one day ahead and up to 16.9 for five before a single test would find it four times out of five.</p>
 </div></section>
 
 <section aria-labelledby="s-con"><div class="wrap">
@@ -142,8 +143,10 @@
   <h2 id="s-lim">Limits and sources</h2>
   <ul class="plain">
     <li>The two kinds of contract differ in what they are about and not only in how they settle. The study can't separate the two.</li>
+    <li>The date of 1 August is rough. The count was poor from the start of the war, no estimate covers July on its own, and one study with corrected counts for all ships shows no break at that date.</li>
     <li>There are only 15 PortWatch contracts, all on the same question with different deadlines, from one war.</li>
     <li>One of seven feasibility checks failed on the first run. Its wording was corrected before any odds had been compared with oil returns. The oil series also has faults that the corrected check does not cover. If they counted, the check would have failed. The paper's appendix has the details.</li>
+    <li>Four separate Claude sessions checked the finished work. They found one error in the code, which was corrected and changed no conclusion, and weaknesses in the oil and odds data. With those removed, the change in the gap after 1 August is 0.037 instead of 0.028 (p = 0.062 instead of 0.14), which still does not pass. If extreme changes in the odds are not cut, a gap of 0.040 can no longer be ruled out: the interval is −0.010 to 0.060. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>.</li>
     <li>The contracts were chosen by their lifetime volume, which was not known while they traded. Nothing here is trading advice.</li>
   </ul>
   <h3>Data</h3>
@@ -151,7 +154,7 @@
     <li>Odds: <a href="https://docs.polymarket.com/">Polymarket's public API</a>, 12-hour prices.</li>
     <li>Ship counts: International Monetary Fund, <a href="https://portwatch.imf.org/">PortWatch</a>, Daily Chokepoints Data. Averages are my own calculations.</li>
     <li>Oil price in the chart: dated Brent from the U.S. Energy Information Administration (Dec 2026), public domain, through <a href="https://github.com/datasets/oil-prices">datasets/oil-prices</a>. The tests use Brent futures from Yahoo Finance, which may not be republished.</li>
-    <li>Tanker estimates: IEA (CC BY 4.0), EIA (public domain), and single figures quoted from Kpler and Windward. Every estimate is linked in the table above.</li>
+    <li>Tanker estimates: IEA (commentaries under CC BY 4.0, and one figure from the Oil Market Report), EIA (public domain), and single figures quoted from Kpler and Windward. Every estimate is linked in the table above.</li>
     <li>What each source allows is written down in <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/DATA_TERMS.md">DATA_TERMS.md</a>.</li>
   </ul>
   <h3>Who did what</h3>

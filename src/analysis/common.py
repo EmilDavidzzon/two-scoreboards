@@ -36,7 +36,7 @@ def null_p():
 
 def estimate(d: pd.DataFrame, others=(), draws=DRAWS, seed=SEED, late=None) -> dict:
     """Main equation on a sample made by `sample`. `late` replaces the Late dummy with another step series."""
-    D = Design(d if late is None else d.assign(late=late))
+    D = Design(d.assign(after=d.late) if late is None else d.assign(late=late, after=d.late))
     g = D.d.groupby("step")
     r = g.r.first().to_numpy()
     counts = block_counts(D.T, draws, BLOCK, np.random.default_rng(seed))
@@ -48,7 +48,7 @@ def estimate(d: pd.DataFrame, others=(), draws=DRAWS, seed=SEED, late=None) -> d
     adj = holm([p1, p2c])
     lo1, hi1 = interval(th, ths)
     lo2, hi2 = interval(b2, bs[:, 2, 0])
-    step_late = g.t0.first() >= BREAK
+    step_late = g.after.first() > 0.5
     out = dict(theta1=th, theta1_lo=lo1, theta1_hi=hi1, p1=p1, b1=float(b[1, 0]), b2=b2, b2_lo=lo2, b2_hi=hi2, p2=p2,
                p2_calibrated=p2c, p1_holm=float(adj[0]), p2_holm=float(adj[1]), mean_late=float(D.mean_late), steps=int(D.T),
                steps_early=int((~step_late).sum()), steps_late=int(step_late.sum()), rows=int(D.n),

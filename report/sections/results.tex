@@ -7,26 +7,28 @@ The PortWatch-settled odds followed oil as well, and by about as much: \PwAloneE
 
 \begin{table}[t]
 \centering
-\caption{The registered tests. Estimates are changes in log-odds per unit of volatility-scaled Brent return. A positive value for H1 or H2 means that the PortWatch group responds less. $p$ for H2 is calibrated on simulations. Holm $p$ is adjusted for two tests. Sample: 10 March to 25 November 2026, 12-hour steps.}
+\caption{The registered tests. Estimates are changes in log-odds per unit of volatility-scaled Brent return. A positive value for H1 or H2 means that the PortWatch group responds less. $p$ for H2 is calibrated on simulations. Holm $p$ is adjusted for two tests. Sample: 12-hour steps from 10 March to 20 November 2026, for the yardstick to 25 November.}
 \label{tab:main}
 \widetable{tab_main}
 \end{table}
 
-The gap also did not change reliably on 1 August. The estimate for H2 is \MainHtwoEst, which has the sign that a broken scoreboard would give, but the interval runs from \MainHtwoCI{} and the calibrated $p$-value is \MainHtwoCal. After the adjustment for two tests neither hypothesis comes close to passing.
+The gap did not change by an amount that can be told from chance. The estimate for H2 is \MainHtwoEst, which has the sign that a broken scoreboard would give, but the interval runs from \MainHtwoCI{} and the calibrated $p$-value is \MainHtwoCal. After the adjustment for two tests neither hypothesis comes close to passing.
 
 \textbf{No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10.}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_arms}
-\caption{Response of each group's odds to oil, with 95\% intervals. Each group is estimated alone, without step effects. Compare the two marks within a period, then the two periods: both groups respond less after 1 August. Sample: 10 March to 25 November 2026.}
+\caption{Response of each group's odds to oil, with 95\% intervals. Each group is estimated alone, without step effects. Compare the two marks within a period, then the two periods: both estimates are smaller after 1 August. Sample: 10 March to 20 November 2026, for the political group to 25 November.}
 \label{fig:arms}
 \end{figure}
 
-Figure~\ref{fig:arms} shows where this comes from. Before 1 August the two groups respond almost identically, by \ArmPolEarly{} and \ArmPwEarly. After 1 August both responses are smaller: \ArmPolLate{} for the political group and \ArmPwLate{} for the PortWatch group. The interval of the second one includes zero (\ArmPwLateCI), but the interval of the difference between the groups does as well.
+Figure~\ref{fig:arms} shows where this comes from. Before 1 August the two estimates are almost identical, \ArmPolEarly{} and \ArmPwEarly. After 1 August both are smaller: \ArmPolLate{} for the political group and \ArmPwLate{} for the PortWatch group. The interval of the second one includes zero (\ArmPwLateCI), but the interval of the difference between the groups does as well.
 
-The figure carries a warning about a tempting mistake. Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished from the count, and could have blamed the count. The political contracts did not depend on the count, and their link faded too. Something that was common to both groups explains most of the change. Candidates are a new phase of the war, a different mix of news behind oil prices, and lower odds in both groups. The data do not say which.
+The figure carries a warning about a tempting mistake. Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished from the count, and could have blamed the count. The political contracts did not depend on the count, and their estimate shrank too. I can't say why. A new phase of the war or a different mix of news behind oil prices could have weakened both links. The political group also consists largely of other contracts after the summer (Section~\ref{sec:data}), so its smaller response may reflect its composition.
 
 \paragraph{The matched version.} When each PortWatch observation is compared only with political contracts that have similar odds and a similar time to the deadline, the average gap is \MatchHoneEst{} (\MatchHoneCI) and the change \MatchHtwoEst{} (\MatchHtwoCI). Of the PortWatch observations after 1 August \MatchShareLate\% found a match, so H2 kept its status as a primary test. Before 1 August only \MatchShareEarly\% did. The matched sample has a third of the observations and its intervals are about 60\% wider. It agrees with the main test that no gap can be seen, although the sign of its average gap is the opposite one.
 
-\paragraph{What the interval rules out.} The interval for the average gap excludes that the PortWatch group's response was weaker by more than \MainHoneHigh{} in log-odds per unit of return. It does not exclude smaller gaps. For the change after 1 August the interval is wider and reaches \MainHtwoHigh. That is about \HtwoShare\% of the PortWatch group's response before August, so a large relative weakening is not excluded. The second hypothesis is therefore answered with less precision than the first. The power check used a larger drop, \DropSix, and that one is excluded.
+\paragraph{What the interval rules out.} The interval for the average gap excludes that the PortWatch group's response was weaker by more than \MainHoneHigh{} in log-odds per unit of return. It does not exclude smaller gaps, and it leans on the registered treatment of extreme changes in the odds. Without that treatment the interval reaches \RobRawHoneHigh{} (Section~\ref{sec:robustness}). For the change after 1 August the interval is wider and reaches \MainHtwoHigh. That is about \HtwoShare\% of the PortWatch group's response before August, so a large relative weakening is not excluded. The power check used a larger drop, \DropSix, and that one is excluded.
+
+\paragraph{The second hypothesis is left open.} A calculation made after the results, in answer to a referee report by a separate Claude session, shows how weak that test is. The political group's response after 1 August is only \ArmPolLate. If the PortWatch group had started from the same place and stopped following oil altogether, the change in the gap would have been about that size, and the test would have found it in \PowerLoss\% of the simulated samples. A drop of \DropEighty{} would have been needed for 80\%. The gap in the period after 1 August is \GapLate{} (\GapLateCI). That interval includes no gap and also a gap as large as the political group's whole response. The data can't say whether the failed count loosened the link.

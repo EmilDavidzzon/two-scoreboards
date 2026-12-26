@@ -1,6 +1,6 @@
 # PASS
 
-26 December 2026, 19:15 UTC. All seven checks pass after one correction to G3, made by Emil Fekete Davidsson. The first run of the gate failed G3 and ended with STOP at 18:55 UTC. Its report is kept below, unchanged.
+26 December 2026, 19:12 UTC (this line first said 19:15, which was after the file's own commit at 19:14; corrected after an independent check). All seven checks pass after one correction to G3, made by Emil Fekete Davidsson. The first run of the gate failed G3 and ended with STOP at 18:55 UTC. Its report is kept below, unchanged.
 
 ## What was changed, and when
 
@@ -39,7 +39,7 @@ The new counts equal the separate count made by Emil (302 of 316, and 298 of 312
 
 ## A fault in the Brent series that the gate does not cover
 
-Yahoo's `BZ=F` sometimes jumps to another contract month within the day and back again. On 22 July it fell 11% in one hour and rose 10% three hours later while WTI hardly moved. The rule in `src/model/steps.py` flags an hour when Brent moves by more than 2% and by more than 2% relative to WTI in the same direction. It uses oil prices only and was fixed before any odds were joined.
+Yahoo's `BZ=F` sometimes jumps to another contract month within the day and back again. On 22 July it fell about 11% in one hour and rose about as much three hours later while WTI hardly moved. The rule in `src/model/steps.py` flags an hour when Brent moves by more than 2% and by more than 2% relative to WTI in the same direction. It uses oil prices only and was fixed before any odds were joined.
 
 G3 asks for a price at both ends, and these steps have one, so they count as covered. **If steps that start and end on different contract months were counted as missing, G3 would read 275 of 316, 87.0%, and fail.** The definition of G3 was not changed to include or exclude this. Section 5 sets steps with a roll to missing, and the same is done with these steps in the main test. That leaves 264 steps with both arms and a clean return, 126 before 1 August and 138 after. G6 was run on exactly those steps.
 

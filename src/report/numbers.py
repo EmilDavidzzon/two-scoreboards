@@ -77,6 +77,34 @@ def numbers() -> dict[str, str]:
           "PowerHoneStart": pct(gs["scenarios"]["gap 0.4 vs 0.2"]["h1_reject"]), "PowerHtwoStart": pct(gs["scenarios"]["PortWatch 0.4 to 0.1"]["h2_reject_calibrated"]),
           "SdPol": f(g["info"]["sd_pol"]), "SdPw": f(g["info"]["sd_pw"]), "ArmCorr": f(g["info"]["corr_arms"], 2),
           "SdPwEarly": f(g["info"]["sd_pw_early"]), "SdPwLate": f(g["info"]["sd_pw_late"])}
+    # not registered: answers to the referee report
+    q = LOAD("after_audit")
+    fam = q["families"]
+    e, l = sum(fam["early"].values()), sum(fam["late"].values())
+    new = [k for k in fam["late"] if k in ("blockade_end", "hormuz_agreement")]
+    N |= {"PowerLoss": pct(q["full_loss"]["h2_power"], 0), "PowerHoneHolm": pct(q["h1_power_at_gate_gap_holm"]), "GapEighty": f(q["h1_gap_80"]), "DropEighty": f(q["h2_drop_80"]),
+          "GapDiscount": f(q["discount"]["gap"]), "PowerDiscount": pct(q["discount"]["h1_power"], 0),
+          "GapLate": f(q["late_gap"]["est"]), "GapLateCI": ci(q["late_gap"]["lo"], q["late_gap"]["hi"]), "GapSixShare": f"{100 * S['gap 0.4 vs 0.2']['h1_mean'] / -Y['est']:.0f}",
+          "ShareFamGone": pct(sum(n for k, n in fam["early"].items() if k not in fam["late"]) / e, 0),
+          "ShareFamLate": pct(sum(fam["late"][k] for k in new) / l, 0), "ShareFamLateBefore": pct(sum(fam["early"].get(k, 0) for k in new) / e, 0)}
+    q, w = LOAD("after_replication"), LOAD("after_timing")
+    for e, k in ((q["not_winsorised"], "Raw"), (q["after_listed_start"], "Listed"), (w["main"]["both"], "Fix"), (w["main"]["late_prices_dropped"], "Ontime"),
+                 (w["main"]["missed_changes_dropped"], "Missed")):
+        N |= {f"Rob{k}Hone": f(e["theta1"]), f"Rob{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"Rob{k}HoneP": p(e["p1"]), f"Rob{k}Htwo": f(e["b2"]),
+              f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoP": p(e["p2"]), f"Rob{k}Steps": f"{e['steps']}"}
+    N |= {"RobRawHoneHigh": f(q["not_winsorised"]["theta1_hi"]), "RobRawRows": f"{q['winsorised_rows']}", "RobListedRows": f"{q['prices_before_start']['rows']}",
+          "RobStaleEarly": pct(q["share_unchanged"]["portwatch_early"], 0), "RobStaleLate": pct(q["share_unchanged"]["portwatch_late"], 0),
+          "TimeLate": f"{w['late_prices']['late']}", "TimePoints": f"{w['late_prices']['points']:,}", "TimeWorst": f"{sum(w['late_prices']['worst'].values())}"}
+    v1 = {k.split("|")[0]: x for k, x in w["index_versions"].items() if k.endswith("political first")}
+    v2 = {k.split("|")[0]: x for k, x in w["index_versions"].items() if k.endswith("portwatch first")}
+    alt = [x["prob"] for k, x in v1.items() if k != "published"]
+    N |= {"VarIndexMax": f(w["political_index"]["max"], 1), "VarIndexShare": pct(w["political_index"]["share_top5"], 0), "VarAltMin": f(min(alt), 2), "VarAltMax": f(max(alt), 2),
+          "VarAltTwoMax": f(max(x["prob"] for k, x in v2.items() if k != "published"), 2),
+          "VarFixOne": f(w["favar_corrected"]["political first"]["prob"], 2), "VarFixTwo": f(w["favar_corrected"]["portwatch first"]["prob"], 2)}
+    t = w["forecast_corrected"]["table"]
+    ps = [(r[q]["cw_p"], r[q]["cw_p_holm"]) for r in t for q in ("B_vs_A", "C_vs_B")]
+    N |= {"FcFixMinP": p(min(a for a, _ in ps)), "FcFixMinHolm": p(min(b for _, b in ps)),
+          "FcFixBestFive": pct(max(r[f"r2_{s}"] for r in t if r["target"] == "r5" for s in "ABC"))}
     # visibility
     e, l = vis[~vis.late], vis[vis.late]
     N |= {"VisEarly": pct(e.ratio.mean(), 0), "VisLate": pct(l.ratio.mean(), 0), "VisEarlyR": f(e.ratio.mean()), "VisLateR": f(l.ratio.mean()), "VisN": f"{len(vis)}",
@@ -86,6 +114,7 @@ def numbers() -> dict[str, str]:
     base, war = w["2025-02-28":"2026-02-27"], w["2026-03-01":"2026-11-25"]
     N |= {"TankBase": f(base.n_tanker.mean(), 1), "TransitBase": f(base.n_total.mean(), 1), "MaxWeek": f(w.n_total.rolling(7).mean()["2026-03-08":"2026-11-25"].max(), 1),
           "TankLate": f(war["2026-08-01":].n_tanker.mean(), 1), "TankEarly": f(war[:"2026-07-31"].n_tanker.mean(), 1)}
+    N |= {"TankPeak": f(war[:"2026-07-31"].n_tanker.rolling(7).mean().max(), 0), "ShareThreshold": f(100 * 60 / base.n_total.mean(), 0)}
     # FAVAR
     for n, k in (("political first", "One"), ("portwatch first", "Two"), ("odds before factors, political first", "Three"), ("odds before factors, portwatch first", "Four")):
         q = v["main"][n]

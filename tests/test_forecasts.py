@@ -67,3 +67,12 @@ def test_hazard_index_by_hand(monkeypatch):
     hz = (-np.log(0.7) / 30 - np.log(0.5) / 60) / 2
     q = 1 - np.exp(-60 * hz)
     assert np.isclose(o.pol, np.log(q / (1 - q))) and np.isclose(o.pw, np.log(0.2 / 0.8))
+
+
+def test_currency_bars_are_dated_by_the_day_that_ended():
+    from src.fetch.daily_panel import PANEL, stamp
+    x = pd.Series([1.0, 2.0], index=pd.to_datetime(["2026-05-04", "2026-05-05"]))
+    assert list(stamp(x, "EURUSD=X").index) == list(pd.to_datetime(["2026-05-03", "2026-05-04"]))
+    for s in PANEL:
+        if s not in ("EURUSD=X", "GBPUSD=X", "JPY=X", "CAD=X", "NOK=X", "ILS=X"):
+            assert stamp(x, s).equals(x), s

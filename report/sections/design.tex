@@ -3,7 +3,7 @@
 
 \subsection{What was fixed in advance}
 
-The design was written down, committed and pushed to the public repository on 26 December 2026 at 19:14 UTC (commit \PreregHash). The first script that joins odds with oil was committed after that, and the main analysis ran once at \RunTime{} UTC from commit \CodeHash. The registration lists what I already knew: the war, the path of oil prices, the visibility data, and the spread of the odds. It also fixes the sentences that each combination of results may be described with. The sentence that applies here is ``No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10'', where G6 is the power check described below.
+The design was written down, committed and pushed to the public repository on 26 December 2026 at 19:14 UTC (commit \PreregHash). The first script that joins odds with oil was committed after that, and the main analysis ran once at \RunTime{} UTC from commit \CodeHash. The registration lists what I already knew: the war, the path of oil prices, monthly averages of Brent and of PortWatch's counts for October and November, the visibility data, and the spread of the odds. It also fixes the sentences that each combination of results may be described with. The sentence that applies here is ``No difference was found. The test would have found a gap of the size in G6 about \PowerTimes{} times out of 10'', where G6 is the power check described below.
 
 Before the registration came seven checks on data and feasibility, with thresholds set in advance. The first run failed one of them, and I corrected the wording of that check after seeing the number. Appendix~\ref{app:gate} tells the whole story. No odds had been compared with the real order of oil returns at that point.
 
@@ -35,9 +35,9 @@ The bootstrap test of H2 rejects a little too often. In samples with no true gap
 
 \subsection{Power}
 
-A null result says little unless the test could have found something. The power check uses the real odds of all contracts and the real steps, but shuffles oil returns in blocks, so any true relation is destroyed. A known relation is then added back. When the political group's average odds have a correlation of 0.4 with oil and the PortWatch group's 0.2, the gap in equation~\eqref{eq:main} is \GapSix, and the test finds it in \PowerHone\% of \PowerSims{} samples. Without a gap it raises a false alarm in \FalseHone\%. When the PortWatch group's correlation falls from 0.4 to 0.1 on 1 August, H2 finds it in \PowerHtwo\% of samples with the calibrated cut-off. Table~\ref{tab:power} in the appendix has all cases.
+A null result says little unless the test could have found something. The power check uses the real odds of all contracts and the real steps, but shuffles oil returns in blocks, so any true relation is destroyed. A known relation is then added back. When the political group's average odds have a correlation of 0.4 with oil and the PortWatch group's 0.2, the gap in equation~\eqref{eq:main} is \GapSix, and the test finds it in \PowerHone\% of \PowerSims{} samples. Without a gap it raises a false alarm in \FalseHone\%. When the PortWatch group's correlation falls from 0.4 to 0.1 on 1 August, H2 finds it in \PowerHtwo\% of samples with the calibrated cut-off. These rates are for each test alone at the 5\% level. At the 2.5\% that Holm's method can require, the first is \PowerHoneHolm\%. Table~\ref{tab:power} in the appendix has all cases.
 
-These correlations were guesses made before the real ones were known. The gap of \GapSix{} is the reference for everything the paper says about the size of an effect that would have been detected.
+These correlations were guesses made before the real ones were known. The gap of \GapSix{} is the reference for the first hypothesis. It turned out to be \GapSixShare\% of the political group's whole response, so the test is one for large differences. For the second hypothesis the guess was too optimistic, as Section~\ref{sec:results} explains.
 
 \subsection{Yardstick and matching}
 

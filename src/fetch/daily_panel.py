@@ -22,14 +22,24 @@ PANEL = {
 }
 
 
+# Yahoo's bar dated D holds the price at about 00:00 UTC of D for these, so it belongs to the end of the day before.
+# The bars of INR and CNY match about 01:00 UTC. They keep their own date, because the price is not known at 00:00.
+MIDNIGHT = ("EURUSD=X", "GBPUSD=X", "JPY=X", "CAD=X", "NOK=X", "ILS=X")
+
+
+def stamp(x: pd.Series, symbol: str) -> pd.Series:
+    """Date each price by the last day that was over when it was known."""
+    return x.set_axis(x.index - pd.Timedelta(days=1)) if symbol in MIDNIGHT else x
+
+
 def closes(start: str = "2025-01-01", end: str = "2026-12-25") -> pd.DataFrame:
-    """Close by exchange-local calendar date, stamped as a plain date."""
+    """Close by exchange-local calendar date, stamped as a plain date. Six currencies are moved, see MIDNIGHT."""
     out = {}
     for s in PANEL:
         d = fetch(s, "1d", start, end)
         x = d["adjclose" if "adjclose" in d else "close"].astype(float).copy()
         x.index = d.index.tz_convert(d.attrs["tz"]).normalize().tz_localize(None)
-        out[s] = x[~x.index.duplicated(keep="last")].dropna()
+        out[s] = stamp(x[~x.index.duplicated(keep="last")].dropna(), s)
     return pd.DataFrame(out).sort_index()
 
 
