@@ -91,6 +91,7 @@ def numbers() -> dict[str, str]:
     N |= {"PowerLoss": pct(q["full_loss"]["h2_power"], 0), "PowerHoneHolm": pct(q["h1_power_at_gate_gap_holm"]), "GapEighty": f(q["h1_gap_80"]), "DropEighty": f(q["h2_drop_80"]),
           "GapDiscount": f(q["discount"]["gap"]), "PowerDiscount": pct(q["discount"]["h1_power"], 0),
           "GapLate": f(q["late_gap"]["est"]), "GapLateCI": ci(q["late_gap"]["lo"], q["late_gap"]["hi"]), "GapSixShare": f"{100 * S['gap 0.4 vs 0.2']['h1_mean'] / -Y['est']:.0f}",
+          "GapSixShareTen": f"{round(10 * S['gap 0.4 vs 0.2']['h1_mean'] / -Y['est']) * 10}",
           "ShareFamGone": pct(sum(n for k, n in fam["early"].items() if k not in fam["late"]) / e, 0),
           "ShareFamLate": pct(sum(fam["late"][k] for k in new) / l, 0), "ShareFamLateBefore": pct(sum(fam["early"].get(k, 0) for k in new) / e, 0)}
     q, w, j = LOAD("after_replication"), LOAD("after_timing"), LOAD("gate/jumps_as_missing")

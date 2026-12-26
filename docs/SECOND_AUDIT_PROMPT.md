@@ -16,7 +16,7 @@ You are auditing a finished research project that another Claude session built: 
 
 **What the project claims**
 
-One group of Polymarket contracts settled on IMF PortWatch's ship count for the Strait of Hormuz, another on political events in the same war. The paper says that the odds of the two groups followed Brent to the same degree, and that this did not change reliably after 1 August 2026, when the count had lost almost all tankers.
+One group of Polymarket contracts settled on IMF PortWatch's ship count for the Strait of Hormuz, another on political events in the same war. The paper says that no difference was found, over the whole period, in how closely the odds of the two groups followed Brent, and that the test would have found a gap of 0.040 in log-odds about 9 times out of 10. It leaves open whether the gap changed after 1 August 2026, when the count had lost almost all tankers: that test would have found even a complete loss of the PortWatch group's response in only 44% of samples.
 
 **Check these, in this order**
 
