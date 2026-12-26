@@ -5,6 +5,7 @@ import re
 import subprocess
 
 from src.fetch.cache import ROOT
+from src.report.sources import register
 
 M = [json.loads(x) for x in (ROOT / "data/manifest.jsonl").read_text().splitlines()]
 
@@ -25,6 +26,8 @@ def test_raw_files_match_when_present():
 
 def test_nothing_forbidden_is_tracked():
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-    assert not [f for f in files if f.startswith(("data/raw", "report/refs_notes", "papers/")) or f.endswith(".env")]
+    assert not [f for f in files if f.startswith(("data/raw", "report/refs_notes")) or f.endswith(".env")]
+    allowed = {f"papers/{k}.pdf" for k, e in register().items() if e.get("in_repository")}
+    assert {f for f in files if f.startswith("papers/")} <= allowed
     pdf = {f for f in files if f.endswith(".pdf")}
-    assert all(f in ("report/report.pdf", "site/report.pdf") or f.startswith("report/generated/") for f in pdf)
+    assert all(f in {"report/report.pdf", "site/report.pdf"} | allowed or f.startswith("report/generated/") for f in pdf)

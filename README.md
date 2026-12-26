@@ -69,6 +69,15 @@ The full analysis needs the raw files, which are not committed. `data/manifest.j
 | `report/` | the paper; `generated/` is written by code |
 | `site/` | the dashboard |
 | `docs/` | decisions, data terms, search log, audits |
+| `papers/` | cited papers whose licence allows redistribution |
+
+## Sources
+
+- [report/SOURCES.md](report/SOURCES.md): every cited work with the version read, link, download time, SHA-256 and licence
+- [report/citation_audit.md](report/citation_audit.md): what each work is cited for, with page numbers
+- [docs/DATA_TERMS.md](docs/DATA_TERMS.md): the datasets and repositories used, with links and what their terms allow
+
+A paper's PDF is in `papers/` only if its licence clearly allows that.
 
 ## Who did what
 

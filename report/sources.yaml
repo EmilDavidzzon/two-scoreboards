@@ -1,0 +1,137 @@
+# One entry per cited work. The address, download time and SHA-256 come from data/manifest.jsonl through `file`.
+# licence: what the file or its download page says, read on 26 December 2026. page: where that was read, or the page that offers the file.
+# in_repository is true only where the stated licence clearly allows redistribution.
+snowberg2007:
+  file: swz2007_frbsf_0.pdf
+  version: FRBSF Working Paper 2006-08, February 2006
+  licence: None stated in the file or on its page
+  page: https://www.frbsf.org/research-and-insights/publications/working-papers/2006/02/partisan-impacts-on-the-economy-evidence-from-prediction-markets-and-close-elections/
+snowberg2011:
+  file: swz2011_iza_0.pdf
+  version: IZA Discussion Paper 5640, April 2011
+  licence: None stated in the file or on its page
+  page: https://www.iza.org/publications/dp/5640
+wolfers2006:
+  file: wz2006_iza2092_0.pdf
+  version: IZA Discussion Paper 2092, April 2006
+  licence: None stated in the file or on its page
+  page: https://www.iza.org/publications/dp/2092
+diercks2026:
+  file: dkw2026_feds010.pdf
+  version: FEDS 2026-010, 12 February 2026
+  licence: None stated in the file or on its page. The Board's general notice puts its website in the public domain "unless otherwise indicated", which does not settle the rights of authors from outside the Board
+  page: https://www.federalreserve.gov/econres/feds/kalshi-and-the-rise-of-macro-markets.htm
+dai2026:
+  file: arxiv2606.31675.pdf
+  version: arXiv 2606.31675v2, 24 November 2026
+  licence: arXiv non-exclusive licence 1.0, which gives the right to distribute to arXiv only
+  page: https://arxiv.org/abs/2606.31675v2
+mahrous2026:
+  file: arxiv2610.29578.pdf
+  version: arXiv 2610.29578v2, 27 October 2026. The DOI leads to the version in the conference proceedings
+  licence: "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), stated on page 1 of the PDF and on the arXiv page"
+  page: https://arxiv.org/abs/2610.29578v2
+  in_repository: true
+gebele2026:
+  file: gebele2026_arxiv2601.01706.pdf
+  version: arXiv 2601.01706v1, 5 January 2026
+  licence: arXiv non-exclusive licence 1.0, which gives the right to distribute to arXiv only
+  page: https://arxiv.org/abs/2601.01706v1
+wang2026:
+  version: "**Abstract only**, on RePEc. No open copy of the article was found"
+  licence: Not read. The article is closed
+  page: https://ideas.repec.org/a/eee/ecolet/v268y2026ics0165176526003721.html
+alonsoalvarez2026:
+  file: bde2616_0.pdf
+  version: Banco de España, Documentos Ocasionales 2616, 2026
+  licence: "Page 4 of the PDF: reproduction for educational and non-commercial purposes is permitted if the source is named. That is not a general right to redistribute"
+veetil2026:
+  file: arxiv2607.09951.pdf
+  version: arXiv 2607.09951v5, 14 December 2026
+  licence: arXiv non-exclusive licence 1.0, which gives the right to distribute to arXiv only
+  page: https://arxiv.org/abs/2607.09951v5
+kanzig2021:
+  file: kaenzig2021_mpra106249.pdf
+  version: MPRA Paper 106249, November 2020
+  licence: "MPRA page: reproduction and distribution need the approval of the copyright owners"
+  page: https://mpra.ub.uni-muenchen.de/106249/
+verduzcobustos2026:
+  file: oxford1115.pdf
+  version: Working paper on the author's site, April 2026
+  licence: None stated in the file. No page that offers the file was found
+caldara2022:
+  file: caldara2022.pdf
+  version: American Economic Review 112(4), the published article on the author's site
+  licence: Unclear. The authors' page puts "all the material in this webpage" under CC BY, but the file is the journal's own version and the journal's page says "All rights reserved"
+  page: https://www.matteoiacoviello.com/gpr.htm
+fernandezvillaverde2025:
+  file: dark_shipping2025.pdf
+  version: Version of 26 February 2025 on the author's site. The NBER number is not in the file
+  licence: None stated in the file. The NBER's page for its own copy says "All Rights Reserved"
+  page: https://www.nber.org/papers/w33486
+alquist2011:
+  file: akv2011.pdf
+  version: IFDP 1022, July 2011
+  licence: None stated in the file or on its page. For the Board's general notice see diercks2026
+  page: https://www.federalreserve.gov/econres/ifdp/forecasting-the-price-of-oil.htm
+benmoussa2020:
+  file: boc2020_39.pdf
+  version: Bank of Canada Staff Working Paper 2020-39, September 2020
+  licence: © Bank of Canada. The site's [terms](https://www.bankofcanada.ca/terms/) allow copying and distribution with attribution, but not of the Bank's logo, which is in the file, nor of content by third parties
+  page: https://www.bankofcanada.ca/2020/09/staff-working-paper-2020-39/
+bernanke2004:
+  file: bbe2005_feds200403.pdf
+  version: FEDS 2004-03
+  licence: None stated in the file or on its page. For the Board's general notice see diercks2026
+  page: https://www.federalreserve.gov/econres/feds/measuring-the-effects-of-monetary-policy-a-factor-augmented-vector-autoregressive-favar-approach.htm
+giannone2012:
+  file: glp2015_ecb1494_0.pdf
+  version: ECB Working Paper 1494, November 2012
+  licence: "Page 2 of the PDF: all rights reserved, reproduction only with written authorisation"
+banbura2008:
+  file: bgr2010_ecb966.pdf
+  version: ECB Working Paper 966, November 2008
+  licence: "Page 3 of the PDF: all rights reserved, reproduction only with written authorisation"
+stockwatson2002:
+  file: sw2002.pdf
+  version: Journal of the American Statistical Association 97(460), the published article on the author's site
+  licence: "Page 1 of the PDF: © 2002 American Statistical Association. No licence stated"
+baing2002:
+  file: bai_ng2002.pdf
+  version: Econometrica 70(1), the published article on the author's site
+  licence: None stated in the file. No page that offers the file could be opened
+jorda2004:
+  file: jorda2005.pdf
+  version: Manuscript of January 2004
+  licence: None stated in the file or on its RePEc page
+  page: https://ideas.repec.org/p/wpa/wuwpma/0403016.html
+politiswhite2003:
+  file: politis_white2004.pdf
+  version: Manuscript of February 2003
+  licence: None stated in the file or on the author's page
+  page: https://mathweb.ucsd.edu/~politis/
+clarkwest2005:
+  file: clark_west2007.pdf
+  version: Kansas City Fed Research Working Paper 05-05, 15 November 2005
+  licence: None stated in the file or on its RePEc page
+  page: https://ideas.repec.org/p/fip/fedkrw/rwp05-05.html
+clarkmccracken2012:
+  file: clark_mccracken2011.pdf
+  version: St. Louis Fed Working Paper 2011-025B, revised July 2012
+  licence: None stated in the file or on its page. The Bank's [legal page](https://www.stlouisfed.org/about-us/legal-information) lets others reprint research that the Bank wrote, and one of the authors is at another Bank
+  page: https://fraser.stlouisfed.org/title/working-papers-federal-reserve-bank-st-louis-9029/advances-forecast-evaluation-716620
+zouhastie2004:
+  file: zou_hastie2005.pdf
+  version: Manuscript, revised August 2004
+  licence: None stated in the file. The author's site says "All rights reserved"
+  page: https://hastie.su.domains/
+breiman2001:
+  file: breiman2001.pdf
+  version: Manuscript of January 2001
+  licence: None stated in the file or on the author's page
+  page: https://www.stat.berkeley.edu/~breiman/
+pedregosa2011:
+  file: pedregosa2011.pdf
+  version: Journal of Machine Learning Research 12
+  licence: "Its page says © JMLR 2011 and states no licence. The journal's [instructions](https://www.jmlr.org/author-info.html) today ask authors for a CC BY licence, without saying since when. The BSD licence named in the paper is that of the software"
+  page: https://www.jmlr.org/papers/v12/pedregosa11a.html
