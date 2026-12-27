@@ -85,7 +85,7 @@ A paper's PDF is in `papers/` only if its licence clearly allows that.
 
 ## Who did what
 
-Emil Fekete Davidsson chose the topic and set the conditions for the project. The question was developed together with Claude, an AI model made by Anthropic. Claude wrote the code, ran the analyses and drafted the text, following a design fixed before the results were known.
+The code, analysis and text were produced with Claude, an AI model made by Anthropic.
 
 ## Data and licence
 

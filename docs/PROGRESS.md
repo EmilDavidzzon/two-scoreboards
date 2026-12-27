@@ -1,6 +1,6 @@
 # Progress
 
-**Finished on 26 December 2026.** The final commit of the paper, results, dashboard and README is `05b54112e780e538ab5a1dae29a799337b358fb0`. The only commit after it sets this file to finished and adds one line to `DECISIONS.md`.
+**Finished on 26 December 2026.** The final commit of the results is `05b54112e780e538ab5a1dae29a799337b358fb0`. On 27 December 2026 the authorship text in the paper, dashboard, README and card was shortened at Emil's request. No result changed.
 
 | Step | State |
 |---|---|
