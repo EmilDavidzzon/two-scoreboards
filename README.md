@@ -1,27 +1,29 @@
 # Two scoreboards for one war
 
-Does it matter what a prediction market settles on? During the 2026 closure of the Strait of Hormuz, one group of Polymarket contracts paid out on the ship count that IMF PortWatch derives from tracking signals. Another group paid out on political events in the same war. From 1 August PortWatch saw about 7% of the tankers implied by published estimates. This project tests whether the odds that settled on the count followed the oil price less closely.
+During the 2026 closure of the Strait of Hormuz, some contracts on the prediction market Polymarket settled on the ship count that IMF PortWatch builds from tracking signals. Others settled on political events in the same war. Measured against published estimates, the count saw about 26% of the tankers before 1 August and about 7% after. Did the odds that settled on the count follow the oil price less closely?
 
-**No difference was found. The test would have found a gap of the size in G6 about 9 times out of 10.** G6 is the power check in [GATE.md](GATE.md), and that gap is 0.040 in log-odds per standard deviation of the 12-hour Brent return. This applies to the registered test, which caps the largest 1% of odds changes at each end. Without the cap a gap of 0.040 is not excluded: the estimate is then 0.025 (95% interval −0.010 to 0.060).
+**No difference was found over the whole period, March to November 2026. Whether the link weakened after 1 August stays open.**
 
-The registered estimate is 0.003 (95% interval −0.020 to 0.026). The change after 1 August is 0.028 (−0.019 to 0.075, p = 0.14, or 0.28 after the correction for two tests). The political odds alone move by −0.064.
+![Response of each group's odds to a rise in oil of one standard deviation, before and after 1 August, with 95% intervals](docs/fig_arms.png)
 
-The test for a change after 1 August is weak. Both groups followed oil so loosely by then that it would have found even a complete loss of the PortWatch group's response in only 44% of samples. That question stays open.
+*How much the log-odds move when Brent rises by one standard deviation over 12 hours, with 95% intervals. Compare the two marks within a period.*
 
-Separate Claude sessions then checked the work and found faults in the oil and odds data. With those removed, the change after 1 August is 0.037 (p = 0.062, or 0.12 after the correction for two tests), which does not pass. In other versions of the registered test the change nearly disappears: 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, and 0.002 when only the starting price must be usable. It turns negative (−0.014) without the cap on extreme odds changes.
+- **Size.** The political odds fell by about 6% (−0.064 in log-odds) when Brent rose by one standard deviation over 12 hours, on average about 2.3%. The gap to the PortWatch-settled odds is 0.003 (95% interval −0.020 to 0.026). A positive number means that the PortWatch-settled odds followed oil less. They may have responded by up to about 40% less, and a larger gap is excluded in the registered test.
+- **What the test could see.** The registered test, which caps the largest 1% of odds changes at each end, would have found a gap of 0.040 over the whole period about 9 times out of 10. That gap is 63% of the political odds' own response, so this is a test for large differences. Without the cap such a gap is not excluded: the estimate is then 0.025 (95% interval −0.010 to 0.060).
+- **After 1 August.** The gap changed by 0.028 (−0.019 to 0.075, p = 0.14, or 0.28 after the correction for two tests). This test is weak: a complete loss of the PortWatch group's response would have been found in only 44% of simulated samples, and in fewer after the correction for two tests.
+- **Main caveat.** The two groups are about different events, not only different settlement sources. Even an equal response would not prove that the source is irrelevant.
+- **Two further results.** Unexpected moves in the political odds were not shown to explain more of Brent's variance than those in the PortWatch-settled odds. None of 24 tests found that adding odds improves a forecast of Brent.
 
-One of seven feasibility checks failed on the first run: a Brent price was there for 87.9% of the steps, and the limit was 90%. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave 95.6%. If steps that jump between contract months count as missing, it gives 87.0%, below the limit.
+[Dashboard](https://emildavidzzon.github.io/two-scoreboards/) | [Paper (PDF)](https://emildavidzzon.github.io/two-scoreboards/report.pdf) | [Preregistration](PREREGISTRATION.md)
 
-The main caveat: the two groups are about different events, not only different settlement sources.
+## What to know before relying on it
 
-- [Dashboard](https://emildavidzzon.github.io/two-scoreboards/)
-- [Paper (PDF)](https://emildavidzzon.github.io/two-scoreboards/report.pdf)
-- [Preregistration](PREREGISTRATION.md), committed before any odds were compared with oil returns
-- [Feasibility checks](GATE.md), including the first run, which failed one check
-- [Independent checks and what they changed](docs/AUDIT.md)
-- [Second audit, after publication, and what was done about it](docs/SECOND_AUDIT.md)
+- **The registration is from the same day as the analysis.** It was pushed on 26 December 2026 at 19:14 UTC, and the main analysis ran less than two minutes later. The war and the path of oil prices were known by then. No odds had been compared with the real order of oil returns. [PREREGISTRATION.md](PREREGISTRATION.md) lists what had been seen.
+- **One feasibility check failed first.** A Brent price was available at both ends of 87.9% of the steps, and at least 90% was required. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave 95.6%. If steps in which the oil price series switches to another delivery month count as missing, it gives 87.0%, which is too low. The first run is kept in [GATE.md](GATE.md).
+- **The change after 1 August depends on the version.** It is 0.049 with WTI in place of Brent, the one of eleven variants that passes (p = 0.021, or 0.043 after the correction for two tests). It is 0.000 with daily steps, 0.005 with price limits of 0.05 and 0.95, 0.002 when only the starting price must be usable, and −0.014 without the cap. With the faults found in the oil and odds data removed it is 0.037 (p = 0.062, or 0.12 after the correction for two tests).
+- **The checks were made by Claude too.** [Four separate sessions](docs/AUDIT.md) checked the finished work, [one more](docs/SECOND_AUDIT.md) did so after publication, and [a group of critics](docs/CRITIQUE.md) went through everything on 31 December 2026. They share a model with the session that built the study, so they do not replace a human referee.
 
-Two further results: surprises in the political odds do not explain more of Brent than surprises in the PortWatch-settled odds, and none of 24 tests found that adding odds improves a forecast of Brent.
+The registered wording of the main result is: "No difference was found. The test would have found a gap of the size in G6 about 9 times out of 10." G6 is the power check in [GATE.md](GATE.md), and the gap is 0.040.
 
 ## Reproduce it
 
@@ -31,33 +33,38 @@ Python 3.12 and a LaTeX installation with latexmk.
 uv venv --python 3.12 .venv && uv pip install -r requirements.txt
 ```
 
-The paper builds from committed files alone:
-
-```bash
-cd report && make
-```
-
 The tests on simulated data and on the committed files:
 
 ```bash
 .venv/bin/python -m pytest
 ```
 
-The full analysis needs the raw files, which are not committed. `data/manifest.jsonl` lists the address, time, size and SHA-256 of each. The fetch scripts in `src/fetch/` download them again, but the sources may have changed since. Then, in this order:
+The paper builds from committed files alone. The new PDF has a new time stamp, so copy it to the site if you run the tests again:
 
 ```bash
+make -C report && cp report/report.pdf site/report.pdf
+```
+
+The full analysis needs the raw files, which are not committed. `data/manifest.jsonl` lists the address, time, size and SHA-256 of each. The first command downloads the hourly oil prices, and the other files are downloaded when a script first needs them. The sources may have changed since. In this order:
+
+```bash
+.venv/bin/python -m src.fetch.yahoo
+.venv/bin/python -m src.gate.visibility
+.venv/bin/python -m src.gate.brent
 .venv/bin/python -m src.gate.calendar
-.venv/bin/python -m src.gate.power
+.venv/bin/python -m src.gate.jumps_as_missing
+.venv/bin/python -m src.gate.power 4000               # slow: 4,000 samples with 1,999 draws each
+.venv/bin/python -m src.gate.power 4000 --start-only
 .venv/bin/python -m src.analysis.main
 .venv/bin/python -m src.analysis.robustness
 .venv/bin/python -m src.analysis.favar
 .venv/bin/python -m src.analysis.forecast
-.venv/bin/python -m src.analysis.after_audit      # not registered, answers the referee report
-.venv/bin/python -m src.analysis.after_replication # not registered
-.venv/bin/python -m src.analysis.after_timing      # not registered
-.venv/bin/python -m src.analysis.after_second_audit # not registered, answers the second audit
-.venv/bin/python -m src.report.site
-.venv/bin/python -m src.report.tables
+.venv/bin/python -m src.analysis.after_audit          # not registered, answers the referee report
+.venv/bin/python -m src.analysis.after_replication    # not registered
+.venv/bin/python -m src.analysis.after_timing         # not registered
+.venv/bin/python -m src.analysis.after_second_audit   # not registered, answers the second audit
+.venv/bin/python -m src.analysis.after_critique       # not registered, answers the critique
+sh scripts/build_all.sh                               # tables, figures, paper, dashboard and this file
 ```
 
 `src.analysis.main` refuses to overwrite its result unless it is told that the run is a bug fix.
@@ -89,6 +96,6 @@ The code, analysis and text were produced with Claude, an AI model made by Anthr
 
 ## Data and licence
 
-Code is under the MIT licence. What each data source allows is in [docs/DATA_TERMS.md](docs/DATA_TERMS.md). Yahoo Finance prices were used in the tests and are not in this repository. Ship counts: Source: International Monetary Fund, PortWatch, Daily Chokepoints Data. Oil price in the charts: Source: U.S. Energy Information Administration (Dec 2026). Nothing here is trading advice.
+The [MIT licence](LICENSE) covers the code in `src/`, `scripts/`, `tests/`, `docs/replication/` and `site/`. It does not cover the data in `data/derived/`, `site/data/` and `config/`, which stay under the terms of their sources ([docs/DATA_TERMS.md](docs/DATA_TERMS.md)), nor the fonts in `site/fonts/` (SIL Open Font License 1.1), nor `papers/mahrous2026.pdf` (CC BY 4.0). Yahoo Finance prices were used in the tests and are not in this repository. Ship counts: Source: International Monetary Fund, PortWatch, [Daily Chokepoints Data](https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab/about); averages are my own calculations. Oil price in the charts: Source: U.S. Energy Information Administration (Dec 2026). Nothing here is trading advice.
 
 Finished project. Data frozen on 26 December 2026.

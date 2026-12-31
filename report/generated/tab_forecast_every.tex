@@ -1,12 +1,12 @@
 \begin{tabular}{lrrrrrrrr}
 \toprule
 & \multicolumn{3}{c}{Out-of-sample $R^2$, \%} & \multicolumn{2}{c}{B against A} & \multicolumn{2}{c}{C against B} & Detectable \\
-Model & A & B & C & $p$ & Holm & $p$ & Holm & gain, \% \\
+Model & A & B & C & $p$ & Holm & $p$ & Holm & gain, pp \\
 \midrule
 \addlinespace\multicolumn{9}{l}{\textit{1-day return, 84 test days}} \\
 Zero return & 0.0 & 0.0 & 0.0 &  &  &  &  &  \\
 Ridge & 0.1 & 0.1 & 0.3 & 0.69 & 1.00 & 0.27 & 1.00 & 0.1, 0.9 \\
-Elastic net & $-$0.8 & $-$0.8 & $-$0.8 & 0.50 & 1.00 & 0.50 & 1.00 & 0.0, 0.0 \\
+Elastic net & $-$0.8 & $-$0.8 & $-$0.8 & 0.50 & 1.00 & 0.50 & 1.00 & none, none \\
 Random forest & $-$0.3 & 0.4 & $-$0.7 & 0.12 & 1.00 & 0.80 & 1.00 & 1.6, 2.6 \\
 Boosting & $-$7.2 & $-$8.3 & $-$7.5 & 0.73 & 1.00 & 0.23 & 1.00 & 2.9, 5.2 \\
 \addlinespace\multicolumn{9}{l}{\textit{5-day return, 76 test days}} \\
@@ -18,7 +18,7 @@ Boosting & 11.7 & $-$0.6 & 3.8 & 0.80 & 1.00 & 0.039 & 0.94 & 17.6, 9.3 \\
 \addlinespace\multicolumn{9}{l}{\textit{Next-day absolute return, 84 test days}} \\
 Average so far & 0.0 & 0.0 & 0.0 &  &  &  &  &  \\
 Ridge & 0.1 & 1.5 & 1.8 & 0.16 & 1.00 & 0.15 & 1.00 & 6.5, 0.9 \\
-Elastic net & $-$0.3 & 0.0 & 0.0 & 0.25 & 1.00 & 0.50 & 1.00 & 5.4, 0.0 \\
+Elastic net & $-$0.3 & 0.0 & 0.0 & 0.25 & 1.00 & 0.50 & 1.00 & 5.4, none \\
 Random forest & 3.9 & 3.7 & 2.1 & 0.52 & 1.00 & 0.88 & 1.00 & 2.1, 2.9 \\
 Boosting & 1.7 & 1.9 & $-$0.4 & 0.33 & 1.00 & 0.85 & 1.00 & 3.7, 4.9 \\
 \bottomrule

@@ -1,6 +1,6 @@
 # Decisions
 
-All dated 26 December 2026. None was based on a relation between odds and oil. The first table was written during the first run of the gate; two of its rows were replaced by the correction in `GATE.md` and are marked.
+Dated 26 December 2026 unless a row says otherwise. No choice in the first two tables was based on a relation between odds and oil. The rows under "After the freeze" were written when results were known, and each says what changed. The first table was written during the first run of the gate; two of its rows were replaced by the correction in `GATE.md` and are marked.
 
 | Choice | Alternatives | Reason |
 |---|---|---|
@@ -51,5 +51,10 @@ All dated 26 December 2026. None was based on a relation between odds and oil. T
 | The authorship text in the paper, dashboard and README is one sentence, and the card has only "Built with Claude Code." (27 December 2026) | keep the longer text | Emil asked for it. No result changed |
 | The portfolio card was merged although the paper does not print the number 75. It gives the 15 PortWatch and 60 political contracts that make it up | leave the pull request open | the number is the same, and all other conditions for the merge held |
 | Diebold and Mariano are cited from their discussion paper of 1991, and the small-sample correction from Harvey, Leybourne and Whitehouse (2017) | leave both out as before | Emil had copies of both. The versions of 1994 and 1995 were not found, and the reference list names the version read. The PDFs are not committed |
+| The random placebo dates are drawn from 184 of the 185 allowed steps. The last one, 22 October 12:00, can't be drawn | rerun with new draws | off by one in `src/analysis/robustness.py`, found by the critique of 31 December 2026 and not rerun. A critic's own run over all 185 dates gives a share of 47.0%, published 47.5% |
+| The gap before and after 1 August as two numbers, the same for WTI, the main test with the steps around expiries kept, and the size of one standard deviation of oil (`src/analysis/after_critique.py`) | additions after the critique of 31 December 2026 | not registered, done after the results. No registered result changed |
+| The PortWatch group leaves out 59 other contracts of at least 100,000 dollars that settle on PortWatch's count for the strait (20 million dollars together) because their titles do not match the search pattern | include them | not logged as a choice at the time. Found by the critique of 31 December 2026 and now stated in the paper. Most ask about ships on one day or in a range, and including them after the results would be a new study |
+| The critique took the paper further past the limit of 9,000 words | cut other text | the added sentences are limits and disclosures, and each answers a finding in `CRITIQUE.md` |
+| `after_critique.json` was computed from the committed `data/derived/odds_12h.csv` and not from Polymarket's raw files | run it with the raw files | the same prices to the last digit (checked by the critique). The figure of the two odds series was redrawn from `site/data/index.json`, which rounds to four decimals, to give it the new event label |
 
 Definitions that the registration left open, found by the independent recalculation. They were in the code before the results: a weekday without a Brent price at 00:00 UTC is skipped and its move belongs to the next day; OVX and VIX enter the forecasts as logarithms; share prices are adjusted for dividends; "flagged hours sum to more than 2%" means the sum of Brent's move in excess of WTI's.

@@ -3,7 +3,7 @@
 
 Seven checks had to pass before any result was computed. The full reports are in \texttt{GATE.md} in the repository, the failed one included.
 
-\paragraph{The first run failed.} Check G3 asked for a Brent price at both ends of at least 90\% of the 12-hour steps with usable odds. The first run found 275 of 313, or 87.9\%, and the work stopped. Of the 38 missing steps, 32 were Friday 12:00 to Saturday 00:00 UTC. Brent does not trade on Friday evening, so the price asked for does not exist.
+\paragraph{The first run failed.} Check G3 asked for a Brent price at both ends of at least 90\% of the 12-hour steps with usable odds. The first run found 275 of 313, or 87.9\%, and the work stopped. Of the 38 missing steps, 32 were Friday 12:00 to Saturday 00:00 UTC. Brent closes on Fridays at 21:00 or 22:00 UTC, depending on the season, so the price asked for at midnight does not exist.
 
 \paragraph{What was changed.} I corrected the wording of the check after seeing the result. The main test had always been meant to merge closed periods into the next open step, and the check contradicted that. Under the corrected calendar, points run from Monday 00:00 to Friday 12:00 UTC, and Friday 12:00 to Monday 00:00 is one step. Holidays and holes in the data count as missing. The threshold of 90\% was not changed. The second run found 302 of 316, or 95.6\%. At the same time the cut-off for H2 was calibrated, because the first power simulation had shown 8.1\% false alarms, and one paper \citep{wang2026} was added to the search for earlier work.
 
@@ -27,7 +27,7 @@ The simulation keeps the odds of all contracts and the \MainSteps{} steps of the
 
 \begin{table}[H]
 \centering
-\caption{Rejection rates at the 5\% level in \PowerSims{} simulated samples. The injected correlations are between each group's average odds change and oil.}
+\caption{Rejection rates at the 5\% level in \PowerSims{} simulated samples. The injected correlations are between each group's average odds change and oil. All are negative, and the table gives their size. The last column uses samples 2,001 to 4,000.}
 \label{tab:power}
 \widetable{tab_power}
 \end{table}
@@ -37,11 +37,11 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 \section{Estimation details}
 \label{app:estimation}
 
-\paragraph{Main test.} Weights give each group a total weight of one half in every step and are equal within a group. The controls are the absolute log-odds at the start of the step, the logarithm of days to the deadline and the logarithm of lifetime volume, each centred on its sample mean. The volatility of oil is an exponentially weighted average of squared returns with a decay of 0.94, started on the first 20 steps from 3 February. The $p$-value for H1 is the share of bootstrap draws whose distance from the estimate is at least as large as the estimate's distance from zero. Intervals are symmetric, with the 95\% quantile of that distance as half-width.
+\paragraph{Main test.} Weights give each group a total weight of one half in every step and are equal within a group. The controls are the absolute log-odds at the start of the step, the logarithm of days to the deadline and the logarithm of lifetime volume, each centred on its sample mean. The volatility of oil is an exponentially weighted average of squared returns with a decay of 0.94, started on the first 20 steps from 3 February. The $p$-value for H1 is the share of bootstrap draws whose distance from the estimate is at least as large as the estimate's distance from zero. For H2 it is the share of draws that exceed the estimate by at least the estimate itself. One is added to the numerator and the denominator of both shares, so the smallest possible value is 0.0005. Intervals are symmetric, with the 95\% quantile of that distance as half-width.
 
 \paragraph{Roll dates.} ICE Brent contracts expire on the last business day of the second month before delivery. Steps that overlap the 24 hours after 19:30 UTC on 31 March, 30 April, 29 May, 30 June, 31 July, 28 August, 30 September and 30 October have no return. The dates are right for the futures, but Yahoo's series had usually moved to the next month before them (Section~\ref{sec:data}). Of the four changes of delivery month that the rule for jumps misses, three came when WTI fell or changed month in the same hour, and one was smaller than 2\%.
 
-\paragraph{Factor model.} The prior on the coefficients and the error covariance is normal-inverse-Wishart. The prior mean is one for the first own lag of the odds indices and zero elsewhere. The prior variance of the coefficient on lag $l$ of variable $j$ is proportional to $\lambda^2 / (l^2 \psi_j)$, where $\psi_j$ is the residual variance of a first-order autoregression. The intercept has a prior variance of $10^6$. The degrees of freedom are the number of variables plus two. The hyperparameter $\lambda$ maximises the closed-form marginal likelihood under a flat prior on $\lambda$, a simplification of \citet{giannone2012}, who also treat $\psi$ as unknown and add further priors. \citet{baing2002} give criteria for the number of factors. I fixed it at three in advance and report two and five.
+\paragraph{Factor model.} The prior on the coefficients and the error covariance is normal-inverse-Wishart. The prior mean is one for the first own lag of the odds indices and zero elsewhere. The prior variance of the coefficient on lag $l$ of variable $j$ is proportional to $\lambda^2 / (l^2 \psi_j)$, where $\psi_j$ is the residual variance of a first-order autoregression. The intercept has a prior variance of $10^6$ times the error variance. The inverse-Wishart prior has the number of variables plus two degrees of freedom and a diagonal scale matrix with the $\psi_j$. The hyperparameter $\lambda$ maximises the closed-form marginal likelihood under a flat prior on $\lambda$, a simplification of \citet{giannone2012}, who also treat $\psi$ as unknown and add further priors. \citet{baing2002} give criteria for the number of factors. I fixed it at three in advance and report two and five.
 
 \paragraph{Odds indices.} Each price $p$ with $D$ days to the deadline gives a rate $-\ln(1-p)/D$. The average rate $h$ in a group becomes the probability $1 - e^{-60h}$, which enters the model as log-odds.
 
@@ -52,23 +52,23 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 \widetable{tab_panel}
 \end{table}
 
-\paragraph{Daily data.} The registration says that 23 of 179 days have an odds value carried forward. It counted four days at the end on which no PortWatch contract had a price, and the model ends before them. Four definitions were not spelled out in the registration. Weekdays without a Brent price at 00:00 UTC are skipped, and their moves belong to the next day. OVX and VIX enter the forecasts as logarithms. Shares are adjusted for dividends. Six currency series are dated by the day that had ended when the price was set, because Yahoo's bar for a date holds the price at its start; the yuan and the rupee keep their own date, since their prices match about 01:00 UTC. An independent recalculation of one forecast cell differed until the first three were known.
+\paragraph{Daily data.} The registration says that 23 of 179 days have an odds value carried forward. It counted four days at the end on which no PortWatch contract had a price, and the model ends before them. Four definitions were not spelled out in the registration. Weekdays without a Brent price at 00:00 UTC are skipped, and their moves belong to the next day. OVX and VIX enter the forecasts as logarithms. Shares are adjusted for dividends. Six currency series are dated by the day that had ended when the price was set, because Yahoo's bar for a date holds the price at its start; the yuan and the rupee keep their own date, since their prices match about 01:00 UTC. An independent recalculation of one forecast cell differed until the first three were known. Apart from the six currency series, the panel holds last closes before 00:00 UTC, so news that comes after a market has closed reaches it a day later than the odds and Brent.
 
-\paragraph{Forecasts.} Tuning grids: ridge penalty 1, 10, 100, 1,000; elastic net penalty 0.01, 0.1, 1 with an L1 share of 0.2 or 0.8; random forest with 300 trees, a third of the variables per split and at least 5 or 20 observations per leaf; boosting with depth 2, learning rate 0.05, 50 or 150 rounds and at least 10 observations per leaf. The software is scikit-learn 1.10.0 with the random seed 20261226.
+\paragraph{Forecasts.} The long-run variance uses $h-1$ lags for a horizon of $h$ days, with Bartlett weights in the Clark-West tests and equal weights in the Diebold-Mariano tests. At the first test date the three inner folds for the 5-day return fit on 19, 41 and 63 days, so the choice of settings is noisy. Tuning grids: ridge penalty 1, 10, 100, 1,000; elastic net penalty 0.01, 0.1, 1 with an L1 share of 0.2 or 0.8; random forest with 300 trees, a third of the variables per split and at least 5 or 20 observations per leaf; boosting with depth 2, learning rate 0.05, 50 or 150 rounds and at least 10 observations per leaf. The software is scikit-learn 1.10.0 with the random seed 20261226.
 
 \section{All robustness results}
 \label{app:robust}
 
 \begin{table}[H]
 \centering
-\caption{Registered variants of the main test. H1 is the average gap and H2 the change after the break. $p$ for H2 is one-sided and calibrated, and Holm $p$ is the same value after the correction for two tests. In the row ``Visibility ratio for Late'' H2 is per unit of the log ratio.}
+\caption{Registered variants of the main test. H1 is the average gap and H2 the change after the break. $p$ for H2 is one-sided and calibrated, and Holm $p$ is the same value after the correction for two tests. In the row ``Visibility ratio for Late'' H2 is per one-unit fall in the log ratio, so a positive value means that the PortWatch group responds less when fewer tankers are visible.}
 \label{tab:robust}
 \widetable{tab_robust}
 \end{table}
 
 \begin{table}[H]
 \centering
-\caption{The main test after the independent checks. Only the first row was registered. The step left out in the last row was picked after seeing the results. Columns as in Table~\ref{tab:robust}.}
+\caption{The main test after the checks by separate Claude sessions. Only the first row was registered. The step left out in the last row was picked after seeing the results. Columns as in Table~\ref{tab:robust}.}
 \label{tab:checks}
 \widetable{tab_checks}
 \end{table}
@@ -85,6 +85,8 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 \section{All results from the factor model}
 \label{app:favar}
 
+The registration asked for impulse responses and variance decompositions up to 20 days. Figure~\ref{fig:irf} shows the responses for the first ordering, and the shares are given at the 10 days that H3 refers to. The rest is in \texttt{results/favar.json}.
+
 \begin{table}[H]
 \centering
 \caption{Share of Brent's 10-day forecast error variance, in per cent, that surprises in each group of odds account for. $P$ is the posterior probability that the political share is the larger. Posterior medians and 90\% bands from \VarDraws{} draws.}
@@ -97,7 +99,7 @@ The standard deviation of the average odds change is \SdPol{} in the political g
 
 \begin{table}[H]
 \centering
-\caption{The forecast comparison with every contract in the two groups, whatever its volume. Columns as in Table~\ref{tab:forecast}.}
+\caption{The forecast comparison with every contract in the two groups, whatever its volume. Columns as in Table~\ref{tab:forecast}. Test days for the next-day targets run to 25 November.}
 \label{tab:forecastevery}
 \widetable{tab_forecast_every}
 \end{table}
@@ -130,7 +132,7 @@ The plan left some choices open. They were logged with alternatives and reasons 
 \begin{itemize}
 \item Odds changes are capped at the 1st and 99th percentiles. The project's instructions set this and it was registered, so it was not logged as a choice at the time. Dropping the cap moves the average gap more than any registered variant does (Table~\ref{tab:checks}).
 \item Deadlines are read from the contract's question, because the date field in the data is wrong for at least one contract.
-\item One contract, on traffic \emph{not} returning to normal in 2026, is left out because it mirrors another.
+\item The PortWatch group holds only the contracts titled ``Strait of Hormuz traffic returns to normal by''. The same searches found 59 other contracts with at least 100,000 dollars that settle on PortWatch's count for the strait, 20 million dollars together, such as whether 60 ships would pass on any day by a given date. They were not used, and this was not logged as a choice at the time. One of them, on traffic \emph{not} returning to normal in 2026, mirrors a contract in the sample.
 \item Steps that start and end on different delivery months of Brent have no return in the main test. Keeping them and replacing the jump with WTI's move are both reported.
 \item The threshold for such a jump is 2\%. Thresholds of 2.5\% and 3\% change the number of affected steps from 30 to 31 and 28.
 \item The cut-off for H2 is set on one half of the simulated samples and judged on the other half.
@@ -139,7 +141,7 @@ The plan left some choices open. They were logged with alternatives and reasons 
 
 After the registration, two errors in the code were corrected before the affected results were seen. The posterior draws of the error covariance in the factor model had left out the prior scale, which a test on simulated data revealed. And the first forecast run stopped because one information set had been taken from the wrong sample. Two more errors were found by the independent checks and corrected afterwards. They and the other changes that followed are described in Appendix~\ref{app:audits}.
 
-\section{Independent checks}
+\section{Checks by separate Claude sessions}
 \label{app:audits}
 
 \input{sections/audits}

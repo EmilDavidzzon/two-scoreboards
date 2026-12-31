@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -25,7 +24,8 @@ from src.fetch.cache import ROOT
 from src.fetch.polymarket import history
 from src.gate.coverage import HI, LO, MIN_DAYS, contracts, panel
 
-# hour that ends at (UTC): false move. Checked against the daily series; 18 November also against the February contract's own file.
+# Hour that ends at (UTC): false move. Typed in from the timing audit; no script here derives them. Each is close to Brent's move in that hour in excess
+# of WTI (23 March, 25 August), of the February 2027 WTI contract (18 September) or of the February 2027 Brent contract (18 November).
 MISSED = {"2026-03-23 13:00": 0.034, "2026-08-25 08:00": -0.017, "2026-09-18 08:00": -0.046, "2026-11-18 09:00": -0.030}
 KEEP = ("theta1", "theta1_lo", "theta1_hi", "p1", "b2", "b2_lo", "b2_hi", "p2", "p2_calibrated", "steps", "steps_early", "steps_late", "rows")
 _switches, _panel = steps.contract_switches, daily.panel

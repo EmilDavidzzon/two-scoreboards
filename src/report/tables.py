@@ -1,4 +1,4 @@
-"""LaTeX tables and macros in report/generated. No number is typed by hand in the paper."""
+"""LaTeX tables and macros in report/generated. The estimates in the paper come from here and are not typed by hand."""
 from __future__ import annotations
 
 import json
@@ -40,7 +40,7 @@ def mid(text, n):
 def results():
     m, r = LOAD("main"), LOAD("robustness")
     M, X, Y, A = m["main"], m["matched"], m["yardstick"], m["arms"]
-    rows = [mid("Yardstick", 6), ["Political arm alone", f(Y["est"]), ci(Y["lo"], Y["hi"]), p(Y["p"]), "", f"{Y['steps']}"], mid("Main test", 6)]
+    rows = [mid("Yardstick", 6), ["Political group alone", f(Y["est"]), ci(Y["lo"], Y["hi"]), p(Y["p"]), "", f"{Y['steps']}"], mid("Main test", 6)]
     for lab, e in (("", M),) :
         rows += [["H1: average gap", f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), p(e["p1_holm"]), f"{e['steps']}"],
                  ["H2: change in the gap", f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(e["p2_holm"]), f"{e['steps']}"]]
@@ -57,7 +57,7 @@ def results():
           [row("Main test", M), row("Matched version", X)] + [row(LABEL[x["name"]], x) for x in r["variants"]])
     q = {c["id"]: c["question"] for c in yaml.safe_load((ROOT / "config/contracts.yaml").read_text())}
     loo = sorted(r["leave_one_out"], key=lambda x: (x["arm"] != "portwatch", q[x["id"]]))
-    write("tab_loo", "p{8.6cm}rrrrr", "Contract left out & H1 & $p$ & H2 & $p$ & Holm $p$",
+    write("tab_loo", "p{9.2cm}rrrrr", "Contract left out & H1 & $p$ & H2 & $p$ & Holm $p$",
           [[q[x["id"]], f(x["theta1"]), p(x["p1"]), f(x["b2"]), p(x["p2_calibrated"]), p(two(x))] for x in loo], True,
           "The main test with one contract left out at a time. $p$ for H2 is calibrated, and Holm $p$ is the same value after the correction for two tests.", "tab:loo", r"\footnotesize")
 
@@ -71,25 +71,25 @@ def checks():
     V += (("Not winsorised, without 12 June 12:00 to 15 June 00:00 UTC", c["uncapped_without_step"]),)
     row = lambda n, e: [n, f(e["theta1"]), ci(e["theta1_lo"], e["theta1_hi"]), p(e["p1"]), f(e["b2"]), ci(e["b2_lo"], e["b2_hi"]), p(e["p2_calibrated"]), p(two(e)), e["steps"]]
     head = "Version & H1 & 95\\% interval & $p$ & H2 & 95\\% interval & $p$ & Holm $p$ & Steps"
-    write("tab_checks", "lrrrrrrrr", head, [row(n, e) for n, e in V])
+    write("tab_checks", r">{\raggedright\arraybackslash}p{4.4cm}rrrrrrrr", head, [row(n, e) for n, e in V])
     F = (("hormuz_agreement", "agreement on the strait"), ("blockade_end", "end of the blockade"), ("peace_deal", "peace deal"),
          ("nuclear_deal", "nuclear agreement"), ("final_nuclear_deal", "final nuclear deal"))
     assert {k for k, _ in F} == set(c["without_family"])
-    write("tab_family", "lrrrrrrrr", head, [row("Registered test", a["registered"])]
+    write("tab_family", r">{\raggedright\arraybackslash}p{4.4cm}rrrrrrrr", head, [row("Registered test", a["registered"])]
           + [row(f"Without {n} ({c['without_family'][k]['contracts']} contracts)", c["without_family"][k]) for k, n in F] + [row("Without the controls", c["without_controls"])])
 
 
 def contracts():
     c = yaml.safe_load((ROOT / "config/contracts.yaml").read_text())
     rows = []
-    for arm, n in (("portwatch", "PortWatch arm"), ("political", "Political arm")):
+    for arm, n in (("portwatch", "PortWatch group"), ("political", "Political group")):
         rows.append(mid(n, 4))
         for x in sorted((x for x in c if x["arm"] == arm and x["eligible"]), key=lambda x: (x["family"], x["deadline_utc"])):
             rows.append([x["question"], x["id"], f"{pd.Timestamp(x['deadline_utc']).tz_convert('America/New_York'):%-d %b %Y}", f"{x['volume_usd'] / 1e6:.1f}"])
     write("tab_contracts", "p{9.2cm}rrr", "Contract & Polymarket id & Deadline & Volume", rows, True,
           "The 83 contracts in the main sample. Deadlines are at 23:59:59 New York time. Volume is lifetime volume in millions of US dollars on 26 December 2026.",
           "tab:contracts", r"\footnotesize")
-    write("tab_panel", "lp{11cm}", "Group & Series", [[g.capitalize(), ", ".join(s for s, (h, _) in PANEL.items() if h == g)] for g in dict.fromkeys(h for h, _ in PANEL.values())])
+    write("tab_panel", r"l>{\raggedright\arraybackslash}p{11cm}", "Group & Series", [[g.capitalize(), ", ".join(s for s, (h, _) in PANEL.items() if h == g)] for g in dict.fromkeys(h for h, _ in PANEL.values())])
 
 
 def gate():
@@ -107,7 +107,7 @@ def favar():
     lab = {"political first": "Factors, political, PortWatch", "portwatch first": "Factors, PortWatch, political",
            "odds before factors, political first": "Political, PortWatch, factors", "odds before factors, portwatch first": "PortWatch, political, factors"}
     c = lambda q, a, i=9: [pct(q[f"fevd_{a}"]["median"][i]), f"{pct(q[f'fevd_{a}']['lo90'][i])} to {pct(q[f'fevd_{a}']['hi90'][i])}"]
-    row = lambda n, q: [n] + c(q, "pol") + c(q, "pw") + [f(q["prob_h3"], 2)]
+    row = lambda n, q: [n] + c(q, "pol") + c(q, "pw") + ["$<$0.01" if q["prob_h3"] < 0.005 else f(q["prob_h3"], 2)]
     rows = [mid("Three factors, whole sample", 6)] + [row(lab[k], q) for k, q in v["main"].items()]
     for t, d in (("Two factors", "2 factors, "), ("Five factors", "5 factors, ")):
         rows += [mid(t, 6)] + [row(lab[o], v["factors"][d + o]) for o in ("political first", "portwatch first")]
@@ -126,13 +126,14 @@ def forecasts():
             for x in T:
                 b, c = x["B_vs_A"], x["C_vs_B"]
                 rows.append([MODEL[x["model"]], pct(x["r2_A"]), pct(x["r2_B"]), pct(x["r2_C"]), p(b["cw_p"]), p(b["cw_p_holm"]), p(c["cw_p"]), p(c["cw_p_holm"]),
-                             f"{pct(b['detectable'])}, {pct(c['detectable'])}"])
+                             ", ".join("none" if e["cw_p"] == 0.5 else pct(e["detectable"]) for e in (b, c))])
         write(name, "lrrrrrrrr", "& \\multicolumn{3}{c}{Out-of-sample $R^2$, \\%} & \\multicolumn{2}{c}{B against A} & \\multicolumn{2}{c}{C against B} & Detectable \\\\\n"
-              "Model & A & B & C & $p$ & Holm & $p$ & Holm & gain, \\%", rows)
+              "Model & A & B & C & $p$ & Holm & $p$ & Holm & gain, pp", rows)
     rows = []
+    q = lambda x: "$<$0.001" if x < 0.001 else p(x)      # these come from a normal distribution, so the floor of the bootstrap does not apply
     for tg, n in TARGET.items():
         for x in (x for x in F["table"] if x["target"] == tg):
-            rows.append([n, MODEL[x["model"]], p(x["B_vs_A"]["dm_p"]), p(x["C_vs_B"]["dm_p"]), p(x["cw_bench_A"]), p(x["cw_bench_B"]), p(x["cw_bench_C"])])
+            rows.append([n, MODEL[x["model"]], p(x["B_vs_A"]["dm_p"]), p(x["C_vs_B"]["dm_p"]), q(x["cw_bench_A"]), q(x["cw_bench_B"]), q(x["cw_bench_C"])])
     write("tab_dm", "llrrrrr", "Target & Model & B against A & C against B & A & B & C", rows)
     I = pd.DataFrame(F["importance"])
     rows = []

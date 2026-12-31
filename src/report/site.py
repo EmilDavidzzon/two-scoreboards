@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from src.analysis.common import sample
 from src.fetch.brent_spot import spot
 from src.fetch.cache import ROOT
 from src.fetch.portwatch import daily as portwatch_daily
@@ -18,14 +19,16 @@ from src.report.numbers import LOAD, numbers, two
 
 SITE, DERIVED = ROOT / "site", ROOT / "data/derived"
 RULES = {
-    "traffic_normal": ("IMF PortWatch ship count", "Pays out if PortWatch publishes a 7-day average of at least 60 transit calls a day for the strait on any date before the deadline. Ships that PortWatch does not report do not count, whatever other sources say."),
+    "traffic_normal": ("IMF PortWatch ship count", "Pays out if PortWatch's 7-day average for the strait is at least 60 transit calls a day for any date up to the deadline. The figure may be published up to 14 days later. Ships that PortWatch does not report do not count, whatever other sources say."),
     "blockade_end": ("Announcement by the US government", "Pays out if the United States publicly and officially announces that its naval blockade of Iranian ships has ended or is suspended."),
     "final_nuclear_deal": ("Signature or formal adoption by both countries", "Pays out if the United States and Iran sign or formally adopt a final written agreement that follows the one announced on 14 June 2026."),
     "hormuz_agreement": ("Announcement by both countries", "Pays out if both countries announce that they accept the same agreement in which Iran commits to letting ships through the strait."),
     "nuclear_deal": ("Official announcement or credible reporting", "Pays out if the United States and Iran announce an agreement on Iran's nuclear programme."),
+    "nuclear_deal_signed": ("Signature or formal adoption by both countries", "Pays out if the United States and Iran sign or formally adopt a written agreement that puts at least one measurable limit on Iran's nuclear programme."),
     "peace_deal": ("Official information or credible reporting", "Pays out if the United States and Iran sign, or both clearly confirm, an agreement that ends hostilities for good. Temporary ceasefires do not count."),
 }
-EVENTS = [("2026-04-07", "Two-week ceasefire"), ("2026-06-14", "US and Iran announce an agreement"), ("2026-07-13", "US blockade reinstated"), ("2026-08-01", "Tankers mostly invisible from here")]
+SIGNED = {"7523883", "7523884", "7523885", "7523886"}       # same family in the study, but the rules of these four ask for a signed text
+EVENTS = [("2026-04-07", "Two-week ceasefire"), ("2026-06-14", "US and Iran announce an agreement"), ("2026-07-13", "US announces return of blockade"), ("2026-08-01", "Almost no tankers visible from here")]
 
 
 def r(x, d=7):
@@ -59,15 +62,15 @@ def export():
                             ("odds before factors, political first", "Political, PortWatch, factors"), ("odds before factors, portwatch first", "PortWatch, political, factors"))],
         forecast=[dict(target=x["target"], model=x["model"], days=x["test_days"], r2=[r(100 * x[f"r2_{s_}"]) for s_ in "ABC"],
                        p=[r(x["B_vs_A"]["cw_p_holm"]), r(x["C_vs_B"]["cw_p_holm"])]) for x in fc["table"]]))
-    p = panel(eligible_only=False)
+    p, used = panel(eligible_only=False), set(sample().id)
     c = [x for x in yaml.safe_load((ROOT / "config/contracts.yaml").read_text())]
     out = []
     for x in sorted(c, key=lambda x: (x["arm"] != "portwatch", x["family"], x["deadline_utc"])):
         h = p[p.id == x["id"]].sort_values("t")
         if not len(h):
             continue
-        out.append(dict(id=x["id"], question=x["question"], arm=x["arm"], family=x["family"], deadline=f"{pd.Timestamp(x['deadline_utc']).tz_convert('America/New_York'):%Y-%m-%d}",
-                        volume=round(x["volume_usd"]), main=bool(x["eligible"]), outcome={'["1", "0"]': "Yes", '["0", "1"]': "No"}.get(x["outcome_prices"], "Open") if x["closed"] else "Open",
+        out.append(dict(id=x["id"], question=x["question"], arm=x["arm"], family="nuclear_deal_signed" if x["id"] in SIGNED else x["family"], deadline=f"{pd.Timestamp(x['deadline_utc']).tz_convert('America/New_York'):%Y-%m-%d}",
+                        volume=round(x["volume_usd"]), main=bool(x["eligible"]), used=x["id"] in used, outcome={'["1", "0"]': "Yes", '["0", "1"]': "No"}.get(x["outcome_prices"], "Open") if x["closed"] else "Open",
                         slug=x["slug"], start=f"{h.t.iloc[0]:%Y-%m-%dT%H}", hours=[int((t - h.t.iloc[0]).total_seconds() // 3600) for t in h.t], price=[r(y, 4) for y in h.price]))
     dump("contracts", dict(rules={k: dict(settles=a, rule=t) for k, (a, t) in RULES.items()}, contracts=out))
     DERIVED.mkdir(parents=True, exist_ok=True)

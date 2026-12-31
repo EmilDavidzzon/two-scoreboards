@@ -83,3 +83,14 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--m
   dl.facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   dl.facts dd { margin-bottom: .6rem; }
 }
+
+@media print {
+  html { background: none; }
+  .skip, .picker, .tip { display: none; }
+  .chart svg { height: auto; }
+  h2, h3, .panel-title, .legend { break-after: avoid; }
+  .chart, .legend, tr, li, dl.facts { break-inside: avoid; }
+}
+@media (forced-colors: active) {
+  .chart, .legend svg { forced-color-adjust: none; background: var(--paper); color: var(--ink); }
+}

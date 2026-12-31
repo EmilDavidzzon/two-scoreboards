@@ -20,12 +20,12 @@ OUT = ROOT / "report/generated"
 INK, MUTED, RULE = "#18202b", "#5b6470", "#d6dbd4"
 C = {"pol": "#2a5fa5", "pw": "#c7671a"}
 NAME = {"pol": "Political contracts", "pw": "PortWatch contracts"}
-EVENTS = [("2026-04-07", "Two-week\nceasefire"), ("2026-06-14", "US-Iran\nagreement"), ("2026-07-13", "Blockade\nreinstated")]
+EVENTS = [("2026-04-07", "Two-week\nceasefire"), ("2026-06-14", "US-Iran\nagreement"), ("2026-07-13", "Blockade return\nannounced")]
 LABEL = {"wti": "WTI in place of Brent", "daily": "Daily steps", "lead_lag": "One lead and one lag", "limits": "Prices 0.05 to 0.95",
          "extra": "Ceasefire contracts added", "break_july": "Break on 1 July", "break_september": "Break on 1 September",
-         "darkness": "Visibility ratio for Late", "jumps_kept": "Contract jumps kept", "jumps_adjusted": "Contract jumps adjusted",
+         "darkness": "Visibility ratio for Late", "jumps_kept": "Delivery-month jumps kept", "jumps_adjusted": "Delivery-month jumps adjusted",
          "start_only": "Usable at the start only"}
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "STIXGeneral"], "mathtext.fontset": "cm", "font.size": 9,
+plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "cm", "font.size": 9,
                      "axes.edgecolor": MUTED, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.grid": True, "grid.color": RULE, "grid.linewidth": 0.5,
                      "axes.axisbelow": True, "legend.frameon": False, "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.03})
@@ -77,8 +77,9 @@ def visibility():
     st = {"IEA": ("-", "o"), "EIA": ("-", "s"), "Kpler": ("-", "^"), "Windward": ("-", "D")}
     for p_, g in v.groupby("publisher"):
         for i, r in enumerate(g.itertuples()):
-            ax.plot([r.start, r.end], [r.estimated] * 2, color=C["pw"], lw=2.2, solid_capstyle="butt")
-            ax.plot([r.start + (r.end - r.start) / 2], [r.estimated], st[p_][1], color=C["pw"], ms=5, mec="white", mew=0.8,
+            end, twin = r.end + pd.Timedelta(days=1), p_ == "IEA" and r.start == pd.Timestamp("2026-03-01")   # Kpler's March estimate lies on the IEA's
+            ax.plot([r.start, end], [r.estimated] * 2, color=C["pw"], lw=2.2, solid_capstyle="butt")
+            ax.plot([r.start + (end - r.start) * (0.25 if twin else 0.5)], [r.estimated], st[p_][1], color=C["pw"], ms=4.5, mec="white", mew=0.4, zorder=3,
                     label=f"Estimate, {p_}" if i == 0 else None)
     ax.set_ylabel("Tankers a day")
     ax.set_ylim(0)
@@ -135,7 +136,7 @@ def placebo():
     ax.axhline(0, color=INK, lw=0.8)
     ax.set_ylabel("Change in the gap ($b_2$)")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-    ax.legend(loc="lower left", ncol=2)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     save(fig, "fig_placebo")
 
 

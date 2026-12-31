@@ -14,7 +14,7 @@
 \usepackage{float}
 \usepackage{adjustbox}
 \setlength{\emergencystretch}{3em}
-\hypersetup{pdftitle={Two scoreboards for one war: do prediction-market odds follow oil differently when they settle on ship tracking?},pdfauthor={Emil Fekete Davidsson}}
+\hypersetup{pdftitle={Two scoreboards for one war: do prediction-market odds follow oil differently when they settle on ship tracking?},pdfauthor={Emil Fekete Davidsson},pdflang={en-GB},pdfdisplaydoctitle=true,pdfsubject={Prediction markets, oil prices and ship tracking in the Strait of Hormuz, 2026},pdfkeywords={prediction markets, Polymarket, Brent, Strait of Hormuz, AIS, PortWatch, FAVAR}}
 \newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 
 \graphicspath{{generated/}}
@@ -27,7 +27,7 @@
 
 \title{Two scoreboards for one war:\\do prediction-market odds follow oil differently\\when they settle on ship tracking?}
 \author{Emil Fekete Davidsson}
-\date{26 December 2026}
+\date{26 December 2026, revised 31 December 2026}
 
 \begin{document}
 \maketitle
@@ -48,6 +48,9 @@
 
 \section*{Acknowledgements}
 The code, analysis and text were produced with Claude, an AI model made by Anthropic. Checks by separate Claude sessions are described in the appendix.
+
+\section*{Data sources}
+Ship counts: International Monetary Fund, PortWatch, Daily Chokepoints Data, \url{https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab/about}. The averages and ratios are my own calculations. Dated Brent in Figure~\ref{fig:odds}: U.S. Energy Information Administration (December 2026), read through \url{https://github.com/datasets/oil-prices}. Odds: Polymarket's public API. The page behind each traffic estimate is linked in \texttt{config/dark\_estimates.yaml} in the repository, and the terms of every source are in \texttt{docs/DATA\_TERMS.md}.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

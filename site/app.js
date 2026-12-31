@@ -72,13 +72,16 @@ function pick(svg, n, at, axis, show, hide) {
   let i = -1;
   const go = (k) => { i = Math.max(0, Math.min(n - 1, k)); show(i); };
   svg.setAttribute("tabindex", "0");
-  svg.addEventListener("pointermove", (e) => {
+  const near = (e) => {
     const b = svg.getBoundingClientRect(), p = axis === "x" ? e.clientX - b.left : e.clientY - b.top;
     let best = 0;
     for (let k = 1; k < n; k++) if (Math.abs(at(k) - p) < Math.abs(at(best) - p)) best = k;
     go(best);
-  });
-  svg.addEventListener("pointerleave", hide);
+  };
+  svg.addEventListener("pointermove", near);
+  svg.addEventListener("pointerdown", near);
+  svg.addEventListener("pointercancel", hide);
+  svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
   svg.addEventListener("blur", hide);
   svg.addEventListener("keydown", (e) => {
     const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[e.key];
@@ -134,6 +137,8 @@ function lines(box, o) {
       let d = "", pen = false;
       s.points.forEach(([t, v]) => { if (v === null) pen = false; else { d += `${pen ? "L" : "M"}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; } });
       el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": s.dash ? "butt" : "round", "stroke-dasharray": s.dash }, svg);
+      const v = (k) => s.points[k]?.[1] ?? null;
+      s.points.forEach(([t, y], k) => { if (y !== null && v(k - 1) === null && v(k + 1) === null) el("circle", { cx: X(t), cy: Y(y), r: 2.5, fill: s.color }, svg); });
     }
     const cross = el("line", { y1: T, y2: H - B, stroke: INK, "stroke-width": 1, visibility: "hidden" }, svg);
     const dots = o.series.map((s) => { const c = mark("circle", 0, 0, s.color, svg, 4); c.setAttribute("visibility", "hidden"); return c; });
@@ -200,7 +205,7 @@ function dots(box, o) {
     for (const v of ticks(0, o.max, 4)) { el("line", { x1: L, x2: w - R, y1: Y(v), y2: Y(v), stroke: v ? RULE : INK }, svg); el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg, num(v, 2)); }
     for (let m = 5; m < 10; m++) el("text", { x: X(Date.UTC(2026, m, 1)), y: H - 6, "text-anchor": "middle" }, svg, MONTH[m]);
     const pts = o.points.slice().sort((a, b) => a[0] - b[0]);
-    for (const [t, v] of pts) el("circle", { cx: X(t), cy: Y(v), r: 3.5, fill: MUTED, opacity: 0.55 }, svg);
+    for (const [t, v] of pts) el("circle", { cx: X(t), cy: Y(v), r: 3.5, fill: MUTED, opacity: 0.8 }, svg);
     mark("diamond", X(o.real[0]), Y(o.real[1]), ARM.portwatch.color, svg, 6);
     const all = [...pts, [...o.real, true]].sort((a, b) => a[0] - b[0]), c = el("circle", { r: 7, fill: "none", stroke: INK, "stroke-width": 2, visibility: "hidden" }, svg);
     pick(svg, all.length, (k) => X(all[k][0]), "x", (k) => {
@@ -233,12 +238,12 @@ async function main() {
   lines($("c-brent"), { series: [{ name: "Dated Brent, US dollars", color: INK, points: ix.brent.dates.map((d, i) => [day(d), ix.brent.usd[i]]) }], legend: false, from, to, min: 60, max: 140, height: 170,
     digits: 1, shade: aug, events: ix.events, label: "Line chart of the dated Brent spot price in dollars, March to November 2026." });
   const brent = new Map(ix.brent.dates.map((d, i) => [d, ix.brent.usd[i]])), pc = (x) => (x === null ? "" : num(x, 0) + "%");
-  table("t-odds", ["Date", "Political", "PortWatch", "Brent, USD"], ix.dates.map((d, i) => [d, pc(ix.political[i]), pc(ix.portwatch[i]), brent.has(d) ? num(brent.get(d), 1) : ""]));
+  table("t-odds", ["Date", "Political", "PortWatch", "Brent, USD"], ix.dates.map((d, i) => [nice(day(d)), pc(ix.political[i]), pc(ix.portwatch[i]), brent.has(d) ? num(brent.get(d), 1) : ""]));
 
   const shape = { IEA: "circle", EIA: "square", Kpler: "diamond", Windward: "circle" }, orange = ARM.portwatch.color;
   lines($("c-vis"), { series: [{ name: "Seen by PortWatch, 7-day average", color: INK, points: vis.dates.map((d, i) => [day(d), vis.visible[i]]) }], from: day("2026-02-01"), to: day("2026-11-30"), min: 0, max: 60, height: 300,
     digits: 1, shade: aug, bars: vis.estimates.map((e) => ({ ...e, value: e.tankers, name: e.publisher, color: orange, shape: shape[e.publisher] })),
-    legend: [{ name: "Seen by PortWatch, 7-day average", color: INK }, { name: "Published estimate over its period", color: orange, width: 4 }],
+    legend: [{ name: "Seen by PortWatch, 7-day average", color: INK }, { name: "Published estimate over its period (circle: IEA or Windward, square: EIA, diamond: Kpler)", color: orange, width: 4 }],
     label: "Tankers a day in the strait: PortWatch's count against published estimates. The table below has every estimate and its source." });
   table("t-vis", ["Period", "Publisher", "Estimated tankers", "Seen", "Share seen", "Source"], vis.estimates.map((e) => {
     const a = el("a", { href: e.source, rel: "noopener" }, null, new URL(e.source).hostname.replace("www.", ""));
@@ -261,6 +266,7 @@ async function main() {
   const pv = (x) => (x <= 0.0005 ? "0.0005" : num(x, x < 0.1 ? 3 : 2));
   table("t-tests", ["Version", "Average gap", "95% interval", "p", "Change after the break", "95% interval", "p", "p after the correction for two tests", "Steps"],
     res.tests.map((t) => [t.name, num(t.h1[0]), `${num(t.h1[1])} to ${num(t.h1[2])}`, pv(t.h1_p), num(t.h2[0]), `${num(t.h2[1])} to ${num(t.h2[2])}`, pv(t.h2_p), pv(t.h2_two), t.steps]));
+  table("t-placebo", ["Break date", "Change in the gap"], [["1 Aug (registered)", num(res.placebo.estimate)], ...res.placebo.dates.map((d, i) => [d, res.placebo.b2[i]]).sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => [nice(day(d)), num(v)])]);
   dots($("c-placebo"), { points: res.placebo.dates.map((d, i) => [day(d), res.placebo.b2[i]]), real: [aug, res.placebo.estimate], from: day("2026-05-10"), to: day("2026-10-25"), max: 0.065,
     label: "Estimated change in the gap when the break is placed on 200 random dates, with 1 August in the middle of the cloud." });
 
@@ -281,12 +287,12 @@ function explorer({ rules, contracts }) {
   const show = () => {
     const c = contracts[+sel.value], r = rules[c.family], t0 = Date.parse(c.start + ":00Z");
     box.replaceChildren(); facts.replaceChildren();
-    const pts = c.hours.map((h, i) => [t0 + h * 36e5, c.price[i] * 100]);
+    const pts = c.hours.flatMap((h, i) => [...(i && h - c.hours[i - 1] > 12 ? [[t0 + (h - 12) * 36e5, null]] : []), [t0 + h * 36e5, c.price[i] * 100]]);
     lines(box, { series: [{ name: "Price of YES", color: ARM[c.arm].color, points: pts }], legend: false, from: pts[0][0], to: Math.max(pts[pts.length - 1][0], pts[0][0] + 2 * DAY), min: 0, max: 100, height: 240, unit: "%", digits: 1,
       when: (t) => `${nice(t)}, ${String(new Date(t).getUTCHours()).padStart(2, "0")}:00 UTC`, label: `Odds of: ${c.question} Last price ${num(pts[pts.length - 1][1], 1)} percent.` });
     const a = el("a", { href: `https://polymarket.com/market/${c.slug}`, rel: "noopener" }, null, "Full rules on Polymarket");
     for (const [k, v] of [["Settles on", r.settles], ["Rule in short", r.rule], ["Deadline", `${nice(day(c.deadline))} ${c.deadline.slice(0, 4)}, end of day in New York`], ["Outcome", c.outcome === "Open" ? "Not settled when the data were frozen" : c.outcome],
-      ["Volume", `${(c.volume / 1e6).toFixed(2)} million US dollars`], ["In the main test", c.main ? "Yes" : "No, lifetime volume below 100,000 dollars"], ["Source", a]]) {
+      ["Volume", `${(c.volume / 1e6).toFixed(2)} million US dollars`], ["In the main test", !c.main ? "No, lifetime volume below 100,000 dollars" : c.used === false ? "No, too few usable prices" : "Yes"], ["Source", a]]) {
       el("dt", {}, facts, k); const d = el("dd", {}, facts); d.append(v);
     }
   };

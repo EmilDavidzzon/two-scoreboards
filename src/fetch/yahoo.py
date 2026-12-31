@@ -24,6 +24,6 @@ def fetch(symbol: str, interval: str = "1h", start: str = "2026-02-01", end: str
 
 
 if __name__ == "__main__":
-    for s in ("BZG27.NYM", "BZH27.NYM", "CLG27.NYM", "CLH27.NYM"):
+    for s in ("BZ=F", "CL=F", "BZG27.NYM", "BZH27.NYM", "CLG27.NYM", "CLH27.NYM"):
         d = fetch(s)
         print(s, len(d), int(d.close.notna().sum()), d.index[0], d.index[-1])

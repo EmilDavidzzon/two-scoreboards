@@ -24,7 +24,8 @@ Question: has a paper or repository tested whether the settlement source of pred
 | Gebele and Matthes (2026), arXiv 2601.01706 | price gaps between equivalent contracts on different platforms | abstract |
 | Dai, Jia and Yu (2026), arXiv 2606.31675 | manipulation of the settlement price | title page and search summary |
 | Wang (2026), "Do prediction markets price events or adjudication? Evidence from the disputed Polymarket markets", Economics Letters 268, 113176 | whether prices in 233 disputed markets forecast the event or the ruling of the settlement oracle; no asset price or economic variable | abstract on RePEc, added after the first run |
-| cryptobriefing.com, "The Ships and the Line" | ship counts behind the Polymarket threshold | search summary only |
+| cryptobriefing.com, "The Ships and the Line" (19 August 2026) | ship counts against contract odds, 43 tests of which none survives correction; no oil price | page, opened on 31 December |
+| Armani (21 May 2026), dune.com | joins Hormuz closure and reopening odds and compares their daily changes with those of Brent; nothing on settlement | page, added on 31 December |
 
 ## Added after the first run
 

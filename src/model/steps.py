@@ -1,6 +1,6 @@
 """12-hour steps: volatility-scaled Brent returns and the contract panel.
 
-`oil_steps` and `odds_panel` are separate on purpose. Only the main analysis may join them, after the freeze.
+`oil_steps` and `odds_panel` are separate on purpose. Before the freeze only the power simulation joined them, with shuffled returns.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def oil_steps(symbol: str = "BZ_F", decay: float = 0.94, points: str = "12h", sw
     s["ret_adj"] = s.ret - net     # the flagged hours get the other crude's move
     roll = np.zeros(len(s), bool)
     for d in ICE_EXPIRY if symbol == "BZ_F" else NYMEX_EXPIRY:
-        close = pd.Timestamp(d, tz="UTC") + pd.Timedelta(hours=19, minutes=30)   # settlement on the last trading day
+        close = pd.Timestamp(d, tz="UTC") + pd.Timedelta(hours=19, minutes=30)   # as registered; settlement is 19:30 in London, 18:30 UTC in summer, which marks the same steps
         nxt = close + pd.Timedelta(hours=24)
         roll |= ((s.t0 < nxt) & (s.t1 > close)).to_numpy()
     s["roll"] = roll

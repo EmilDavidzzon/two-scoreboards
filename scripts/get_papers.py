@@ -1,4 +1,4 @@
-"""Download open full texts for gate G7 to papers/ (never committed) and log them in the manifest."""
+"""Download open full texts for gate G7 to data/raw/papers/ (never committed) and log them in the manifest."""
 import sys
 from pathlib import Path
 

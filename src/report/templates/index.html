@@ -9,12 +9,19 @@
 <meta property="og:description" content="Does it matter what a prediction market settles on? A preregistered test on oil and the Strait of Hormuz in 2026.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://emildavidzzon.github.io/two-scoreboards/">
+<meta property="og:image" content="https://emildavidzzon.github.io/two-scoreboards/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Line chart of the two kinds of odds from March to November 2026, under the title Two scoreboards for one war.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://emildavidzzon.github.io/two-scoreboards/">
 <meta name="theme-color" content="#f2f4f1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318202b'/%3E%3Cpath d='M6 20L13 11L19 17L26 8' fill='none' stroke='%23f2f4f1' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" type="module"></script>
+<noscript><style>.needs-js, .panel-title, details, section[aria-labelledby="s-con"] { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -22,8 +29,8 @@
   <div class="wrap">
     <a class="home" href="https://emildavidzzon.github.io/">Emil Fekete Davidsson</a>
     <h1>Two scoreboards for one war</h1>
-    <p class="question">In 2026, some bets on the Strait of Hormuz paid out on a ship count that could no longer see most tankers. Others paid out on political events in the same war. Did the odds of the first kind lose touch with the oil price?</p>
-    <p class="answer"><strong>No difference was found.</strong> Both kinds of odds fell when oil rose, by about the same amount: the gap is {{MainHoneEst}} in log-odds (95% interval {{MainHoneCI}}). The registered test, which caps the largest 1% of odds changes at each end, would have found a gap of {{GapSix}} about {{PowerTimes}} times out of 10. Without the cap, a gap of that size is not excluded. The two kinds of bet are also about different events, so this does not prove that the settlement source is irrelevant.</p>
+    <p class="question">In 2026, some bets on the Strait of Hormuz were settled by a ship count that could no longer see most tankers. Others were settled by political events in the same war. Did the odds of the first kind lose touch with the oil price?</p>
+    <p class="answer"><strong>Over the whole period, no difference was found. Whether the link weakened after 1 August stays open.</strong> Both kinds of odds fell when oil rose. For a rise of one standard deviation over 12 hours the political odds fell by about {{YardOddsPct}}%. The gap to the odds settled by the ship count is {{MainHoneEst}} in log-odds (95% interval {{MainHoneCI}}), where 0.01 is a change of about 1% in the odds. The odds here are the price divided by one minus the price. The registered test, which caps the largest 1% of odds changes at each end, would have found a gap of {{GapSix}}, or {{GapSixShare}}% of the political odds' own response, over the whole period about {{PowerTimes}} times out of 10. Without the cap, a gap of that size is not excluded. The two kinds of bet are also about different events, so even an equal response would not prove that the settlement source is irrelevant.</p>
     <ul class="links">
       <li><a href="report.pdf">Paper (PDF)</a></li>
       <li><a href="https://github.com/EmilDavidzzon/two-scoreboards">Code and data</a></li>
@@ -34,16 +41,18 @@
 </header>
 
 <main id="main">
+<noscript><div class="wrap"><p><strong>The charts, their tables and the contract lookup need JavaScript.</strong> The text and the forecast table below work without it, and the <a href="report.pdf">paper</a> has the main charts.</p></div></noscript>
 <section aria-labelledby="s-odds"><div class="wrap">
-  <h2 id="s-odds">Two kinds of odds, one oil price</h2>
-  <p>Each line averages the contracts of one kind. Because the contracts have different deadlines, the average is shown as the chance that the event happens within 60 days.</p>
+  <h2 id="s-odds">Two kinds of odds and the price of oil</h2>
+  <p>Each line averages the contracts of one kind. Because the contracts have different deadlines, the average is shown as the chance that the event happens within 60 days. To read values from any chart, point at it, tap it or use the arrow keys.</p>
   <figure>
+    <p class="panel-title">Average odds, chance within 60 days</p>
     <div id="c-odds" class="needs-js"></div>
     <p class="panel-title">Dated Brent, US dollars a barrel</p>
     <div id="c-brent" class="needs-js"></div>
     <figcaption>
-      <p>The political odds came close to 100% in mid-June, when an agreement was announced and several contracts paid out. From August the PortWatch odds fell from about 30% to about 5%, while the political odds moved between about 17% and 95%. Gaps are days without a usable price. The shaded area starts on 1 August.</p>
-      <p>Events: (1) 7 April, a two-week ceasefire is announced. (2) 14 June, the United States and Iran announce an agreement. (3) 13 July, the United States announces that the blockade will return. (4) 1 August, the date from which almost no tankers were visible.</p>
+      <p>The political odds came close to 100% in mid-June, when an agreement was announced and several contracts paid out. From August the PortWatch odds fell from about 30% to about 5%, while the political odds moved between about 17% and 95%. Gaps are days without a usable price. The shaded area starts on 1 August. The oil chart shows the spot price. The tests use Brent futures, which may not be republished here and were at times more than 20 dollars lower.</p>
+      <p>Events: (1) 7 April, a two-week ceasefire is announced. (2) 14 June, the United States and Iran announce an agreement. (3) 13 July, the United States announces that the blockade will return, after new strikes from 8 July. (4) 1 August, the break date set in the registration. From then on PortWatch saw about {{VisLate}}% of the estimated tankers.</p>
     </figcaption>
     <details><summary>Show the numbers</summary><div class="scroll" id="t-odds" tabindex="0" role="region" aria-label="Odds and oil price by day"></div></details>
   </figure>
@@ -51,46 +60,48 @@
 
 <section aria-labelledby="s-vis"><div class="wrap">
   <h2 id="s-vis">The scoreboard that lost sight of the tankers</h2>
-  <p>PortWatch counts ships by their tracking signal. In 2026 many tankers switched it off. Measured against {{VisN}} published estimates, PortWatch saw about {{VisEarly}}% of the tankers before 1 August and {{VisLate}}% after.</p>
+  <p>PortWatch counts ships by their tracking signal. In 2026 many tankers switched it off, and jammed and false signals were also reported. Measured against {{VisN}} published estimates, PortWatch saw about {{VisEarly}}% of the tankers before 1 August and {{VisLate}}% after.</p>
   <figure>
+    <p class="panel-title">Tankers a day in the Strait of Hormuz</p>
     <div id="c-vis" class="needs-js"></div>
-    <figcaption>PortWatch saw {{TankBase}} tankers a day in the year before the war and {{TankLate}} a day from August to November. The estimates for those months lie between {{ShareLateMin}}% and {{ShareLateMax}}% of the pre-war level. They come from different methods and are converted to tankers a day, so read them as rough. Those for October and November are Kpler's tanker crossings, at {{ShareCrossMin}}% to {{ShareCrossMax}}%. Kpler's oil volumes for the same weeks are much higher, at {{ShareVolMin}}% to {{ShareVolMax}}%. With them, PortWatch saw about {{VisVolLate}}% of the tankers after 1 August instead of {{VisLate}}%. That calculation was made after the results and was not registered.</figcaption>
+    <figcaption>PortWatch saw {{TankBase}} tankers a day in the year before the war and {{TankLate}} a day from August to November. The estimates for those months lie between {{ShareLateMin}}% and {{ShareLateMax}}% of the pre-war level. They come from different methods and are converted to tankers a day, so read them as rough. Those for October and November are Kpler's tanker crossings, at {{ShareCrossMin}}% to {{ShareCrossMax}}%. Kpler calls such weekly figures preliminary and says that they usually settle higher. Kpler's oil volumes for the same weeks are much higher, at {{ShareVolMin}}% to {{ShareVolMax}}%. With them, PortWatch saw about {{VisVolLate}}% of the tankers after 1 August instead of {{VisLate}}%. That calculation was made after the results and was not registered.</figcaption>
     <details><summary>Show the estimates and their sources</summary><div class="scroll" id="t-vis" tabindex="0" role="region" aria-label="Published estimates"></div></details>
   </figure>
 </div></section>
 
 <section aria-labelledby="s-main"><div class="wrap">
   <h2 id="s-main">Both kinds of odds followed oil</h2>
-  <p>The test uses {{MainContracts}} contracts, {{MainPw}} settled on PortWatch and {{MainPol}} on political events, over {{MainSteps}} steps of 12 hours. It asks how much the odds move when Brent rises by one standard deviation.</p>
+  <p>The test uses {{MainContracts}} contracts, {{MainPw}} settled on PortWatch and {{MainPol}} on political events, over {{MainSteps}} steps of 12 hours. It asks how much the odds move when Brent rises by one standard deviation, on average about {{VolAll}}%.</p>
   <figure>
     <div id="c-arms" class="needs-js"></div>
     <figcaption>Before 1 August the political odds moved by {{ArmPolEarly}} and the PortWatch odds by {{ArmPwEarly}}. After it they moved by {{ArmPolLate}} and {{ArmPwLate}}. Both estimates became smaller. The extra weakening in the PortWatch group is {{MainHtwoEst}} (95% interval {{MainHtwoCI}}, p = {{MainHtwoCal}}, or {{MainHtwoHolm}} after the correction for two tests), which chance could explain.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll free" id="t-arms" tabindex="0" role="region" aria-label="Response by group and period"></div></details>
   </figure>
-  <p style="margin-top:1.5rem">Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as the tankers vanished, and might have blamed the count. The political odds did not depend on the count, and their link faded too.</p>
-  <p>This does not settle what happened after 1 August. Both kinds followed oil so loosely by then that the test would have found even a complete loss of the PortWatch link in only {{PowerLoss}}% of simulated samples. The political contracts also changed: after the summer most of them are about the blockade and an agreement on the strait, and before it most were about a peace deal and a nuclear agreement.</p>
+  <p style="margin-top:1.5rem">Someone who had looked only at the PortWatch contracts would have seen their link with oil fade just as PortWatch's share of the tankers fell from about {{VisEarly}}% to {{VisLate}}%, and might have blamed the count. The political odds did not depend on the count, and their link faded too.</p>
+  <p>This does not settle what happened after 1 August. Both kinds followed oil so loosely by then that the test would have found even a complete loss of the PortWatch link in only {{PowerLoss}}% of simulated samples, and in fewer after the correction for two tests. The date is also a turning point in the war itself: late on 1 August the United States called off strikes on Iran. The political contracts also changed: after the summer most of them are about the blockade and an agreement on the strait, and before it most were about a peace deal and a nuclear agreement.</p>
 </div></section>
 
 <section aria-labelledby="s-check"><div class="wrap">
   <h2 id="s-check">Does the result hold up?</h2>
-  <p>The average gap can't be told from zero in any version of the test. That includes the matched version, which compares PortWatch contracts only with political ones that have similar odds and deadlines.</p>
+  <p>The average gap can't be told from zero in any version of the test. That includes the matched version, which compares PortWatch contracts only with political ones that have similar odds and deadlines. Its average gap has the opposite sign, so by the registered rule, which asks for the same signs, it does not agree with the main test.</p>
   <figure>
     <p class="panel-title">Average gap between the two kinds of odds</p>
     <div id="c-h1" class="needs-js"></div>
     <p class="panel-title">Change in the gap after the break</p>
     <div id="c-h2" class="needs-js"></div>
-    <figcaption>The charts show the main test, the matched version and {{RobN}} registered variants. For the change after 1 August, one of them passes the usual 5% limit: with American oil (WTI) in place of Brent the change is {{RobWtiHtwo}} (p = {{RobWtiHtwoCal}}, or {{RobWtiHtwoHolm}} after the correction for two tests). One pass among so many related versions is weak evidence, but a weakening can't be ruled out. Sample: 10 March to 20 November 2026.</figcaption>
+    <figcaption>The charts show the main test, the matched version and {{RobN}} registered variants. In the row Visibility ratio for Late, PortWatch's share of the tankers replaces the date of 1 August, so the change there is per unit of the log of that share and its size can't be compared with the other rows. For the change after 1 August, one of them passes the usual 5% limit: with American oil (WTI) in place of Brent the change is {{RobWtiHtwo}} (p = {{RobWtiHtwoCal}}, or {{RobWtiHtwoHolm}} after the correction for two tests). One pass among so many related versions is weak evidence, but a weakening can't be ruled out. Sample: 10 March to 20 November 2026.</figcaption>
     <details><summary>Show the numbers</summary><div class="scroll" id="t-tests" tabindex="0" role="region" aria-label="All versions of the test"></div></details>
   </figure>
   <h3>Is 1 August a special date?</h3>
-  <p>If the loss of the tankers mattered, a break on 1 August should stand out from a break on a random date. It does not: {{PlaceboShare}}% of {{PlaceboN}} random dates give a change at least as large.</p>
+  <p>A break on 1 August does not stand out from a break on a random date: {{PlaceboShare}}% of {{PlaceboN}} random dates give a change at least as large. This says little either way, because a real break on 1 August would raise the estimate on the other dates too.</p>
   <figure><div id="c-placebo" class="needs-js"></div>
-    <figcaption>Each dot is the estimated change in the gap when the sample is split on that date. Sample: 10 March to 20 November 2026.</figcaption></figure>
+    <figcaption>Each dot is the estimated change in the gap when the sample is split on that date. Sample: 10 March to 20 November 2026.</figcaption>
+    <details><summary>Show the numbers</summary><div class="scroll" id="t-placebo" tabindex="0" role="region" aria-label="Change in the gap for each break date"></div></details></figure>
 </div></section>
 
 <section aria-labelledby="s-favar"><div class="wrap">
   <h2 id="s-favar">Which surprises say more about oil?</h2>
-  <p>A second model follows the odds, oil and {{VarPanel}} market series from day to day. The registered guess was that surprises in the political odds would explain more of Brent. They do not.</p>
+  <p>A second model follows the odds, oil and {{VarPanel}} market series from day to day. The registered guess was that surprises in the political odds would explain more of Brent. The data do not support that.</p>
   <figure>
     <div id="c-favar" class="needs-js"></div>
     <figcaption>With the political odds placed first, their surprises explain {{VarOnePol}}% of Brent's variance over 10 days (90% band {{VarOnePolCI}}) and PortWatch surprises {{VarOnePw}}% ({{VarOnePwCI}}). The result depends on the order in which the variables are placed, so four orders are shown. A surprise is not a cause: the same news can move odds and oil at once.</figcaption>
@@ -99,8 +110,8 @@
 </div></section>
 
 <section aria-labelledby="s-fc"><div class="wrap">
-  <h2 id="s-fc">No sign that odds improve oil forecasts</h2>
-  <p>Four methods forecast Brent from market data (A), with political odds added (B), and with PortWatch odds added on top (C). Of {{FcHalf}} tests of B against A, {{FcOdds}} pass. Of {{FcHalf}} tests of C against B, {{FcPw}} pass.</p>
+  <h2 id="s-fc">No test shows that odds improve oil forecasts</h2>
+  <p>Four methods forecast Brent from market data (A), with political odds added (B), and with PortWatch odds added on top (C). None of the {{FcHalf}} tests of B against A passes, and none of the {{FcHalf}} tests of C against B does.</p>
   <div class="scroll free" tabindex="0" role="region" aria-label="Forecast results">
   <table>
     <caption class="sr-only">Percentage by which each model beats the benchmark, and p-values for the added odds</caption>
@@ -108,7 +119,7 @@
     {{ForecastRows}}
   </table>
   </div>
-  <p class="note">A, B and C show how much lower the squared error is than the benchmark's. Negative means worse. The p-values are adjusted for {{FcTests}} tests. Test days run from 27 July to 20 November 2026. With so few days, only large gains would have been found. Depending on the method, a gain had to reach up to {{FcDetMaxOne}} points for one day ahead and up to {{FcDetMaxFive}} for five before a single test would find it four times out of five.</p>
+  <p class="note">A, B and C show how much lower the squared error is than the benchmark's. Negative means worse. The p-values are adjusted for {{FcTests}} tests. Test days run from 27 July to 20 November 2026, and for five days from 31 July to 19 November. With so few days, only large gains would have been found. Depending on the method, a gain had to reach up to {{FcDetMaxOne}} points for the next day's return, {{FcDetMaxAbs}} for the size of the next day's move and {{FcDetMaxFive}} for five days before a single test would find it four times out of five.</p>
 </div></section>
 
 <section aria-labelledby="s-con"><div class="wrap">
@@ -124,19 +135,21 @@
   <ul class="plain">
     <li>The two kinds of contract differ in what they are about and not only in how they settle. The study can't separate the two.</li>
     <li>The date of 1 August is rough. The count was poor from the start of the war, and one study with corrected counts for all ships shows no break at that date. Set against the oil volumes in the same study, PortWatch saw about {{VisJune}}% of the tankers in June, {{VisJuly}}% in July and {{VisAugHalf}}% in the first half of August. Those volumes are Gulf exports less the oil that bypassed the strait. This was calculated after the results and was not registered.</li>
-    <li>There are only {{MainPw}} PortWatch contracts, all on the same question with different deadlines, from one war.</li>
-    <li>One of seven feasibility checks failed on the first run: a Brent price was there for {{GthreeFirst}}% of the steps, and the limit was 90%. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave {{GthreeSecond}}%. If steps that jump between contract months count as missing, it gives {{GthreeStrict}}%, below the limit. The paper's appendix has the details.</li>
-    <li>Four separate Claude sessions checked the finished work. They found two errors in the code, which were corrected and changed no conclusion, and weaknesses in the oil and odds data. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>. A <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/SECOND_AUDIT.md">second audit</a> after publication confirmed the main result and led to more exact wording.</li>
+    <li>There are only {{MainPw}} PortWatch contracts, all on the same question with different deadlines, from one war. After 1 August seven are left, and two of them carry about three quarters of the group's weight.</li>
+    <li>One of seven feasibility checks failed on the first run: a Brent price was available at both ends of {{GthreeFirst}}% of the steps, and at least 90% was required. The wording of the check was changed after that number was seen, but before any odds were compared with oil returns. It then gave {{GthreeSecond}}%. If steps in which the oil price series switches to another delivery month count as missing, it gives {{GthreeStrict}}%, which is too low. The paper's appendix has the details.</li>
+    <li>Four separate Claude sessions checked the finished work. They found two errors in the code, which were corrected and changed no conclusion, and weaknesses in the oil and odds data. <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/AUDIT.md">All findings</a>. A <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/SECOND_AUDIT.md">second audit</a> by another Claude session reproduced the main result with its own code. On 31 December 2026 a <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/CRITIQUE.md">group of critics</a>, also Claude, went through everything once more. None of this replaces a human referee.</li>
     <li>With those weaknesses removed, the change in the gap after 1 August is {{RobFixHtwo}} (p = {{RobFixHtwoCal}}, or {{RobFixHtwoHolm}} after the correction for two tests). As registered it is {{MainHtwoEst}} (p = {{MainHtwoCal}}, or {{MainHtwoHolm}}). Neither passes. In other versions of the registered test the change nearly disappears: {{RobDailyHtwo}} with daily steps, {{RobLimitsHtwo}} with price limits of 0.05 and 0.95, and {{RobStartHtwo}} when only the starting price must be usable. It turns negative ({{RobRawHtwo}}) without the cap on extreme odds changes.</li>
     <li>Without that cap, a gap of {{GapSix}} over the whole period is not excluded: the estimate is {{RobRawHone}} (95% interval {{RobRawHoneCI}}). Most of it comes from one step, 12 June 12:00 to 15 June 00:00 UTC. Without that step it is {{RobStepHone}} ({{RobStepHoneCI}}), but the step was picked after seeing the results, and none of this was registered.</li>
+    <li>Some of the largest oil moves are missing from the test. When the ceasefire was announced on 7 April, Brent fell by about 14% within 12 hours, but the odds archive has no prices for that day. Of the five steps in which Brent moved most, the test has one.</li>
+    <li>The political contracts had a settlement problem of their own. The six peace-deal contracts that paid out were each challenged twice, because traders disagreed on whether the agreement of June was "permanent". None of the PortWatch contracts was challenged.</li>
     <li>The contracts were chosen by their lifetime volume, which was not known while they traded. Nothing here is trading advice.</li>
   </ul>
   <h3>Data</h3>
   <ul class="plain">
     <li>Odds: <a href="https://docs.polymarket.com/">Polymarket's public API</a>, 12-hour prices.</li>
-    <li>Ship counts: International Monetary Fund, <a href="https://portwatch.imf.org/">PortWatch</a>, Daily Chokepoints Data. Averages are my own calculations.</li>
+    <li>Ship counts: International Monetary Fund, PortWatch, <a href="https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab/about">Daily Chokepoints Data</a>. Averages are my own calculations.</li>
     <li>Oil price in the chart: dated Brent from the U.S. Energy Information Administration (Dec 2026), public domain, through <a href="https://github.com/datasets/oil-prices">datasets/oil-prices</a>. The tests use Brent futures from Yahoo Finance, which may not be republished.</li>
-    <li>Tanker estimates: IEA (commentaries under CC BY 4.0, and one figure from the Oil Market Report), EIA (public domain), and single figures quoted from Kpler and Windward. Every estimate is linked in the table above.</li>
+    <li>Tanker estimates: IEA (commentaries under CC BY 4.0, and one figure from the Oil Market Report), EIA (public domain, quoted from an article in The National), and single figures quoted from Kpler and Windward. Every estimate is linked in the table above.</li>
     <li>What each source allows is written down in <a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/docs/DATA_TERMS.md">DATA_TERMS.md</a>.</li>
   </ul>
   <h3>Who did what</h3>

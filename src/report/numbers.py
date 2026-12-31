@@ -114,6 +114,13 @@ def numbers() -> dict[str, str]:
     ps = [(r[q]["cw_p"], r[q]["cw_p_holm"]) for r in t for q in ("B_vs_A", "C_vs_B")]
     N |= {"FcFixMinP": p(min(a for a, _ in ps)), "FcFixMinHolm": p(min(b for _, b in ps)),
           "FcFixBestFive": pct(max(r[f"r2_{s}"] for r in t if r["target"] == "r5" for s in "ABC"))}
+    # not registered: added after the critique
+    q = LOAD("after_critique")
+    for name, e in (("GapEarly", q["brent"]["before"]), ("GapWtiEarly", q["wti"]["before"]), ("GapWtiLate", q["wti"]["after"])):
+        N |= {name: f(e["est"]), name + "CI": ci(e["lo"], e["hi"])}
+    e, u = q["expiry_steps_kept"], q["one_unit_of_return_per_cent"]
+    N |= {"ExpSteps": f"{e['steps']}", "ExpHone": f(e["theta1"]), "ExpHoneCI": ci(e["theta1_lo"], e["theta1_hi"]), "ExpHtwo": f(e["b2"]), "ExpHtwoCI": ci(e["b2_lo"], e["b2_hi"]),
+          "VolAll": f(u["all"], 1), "VolEarly": f(u["before"], 1), "VolLate": f(u["after"], 1), "RobRawYard": f(LOAD("after_replication")["not_winsorised"]["yardstick"])}
     # not registered: answers to the second audit
     q = LOAD("after_second_audit")
     F = q["without_family"]

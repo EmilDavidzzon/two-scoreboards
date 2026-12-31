@@ -74,7 +74,7 @@ def init():
 
 
 if __name__ == "__main__":
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+    n = next((int(a) for a in sys.argv[1:] if a.isdigit()), 4000)
     init()
     D, pool = STATE
     ip, iw = arm_index(D, 0), arm_index(D, 1)

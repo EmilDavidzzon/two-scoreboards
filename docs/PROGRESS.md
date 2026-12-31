@@ -2,6 +2,8 @@
 
 **Finished on 26 December 2026.** The final commit of the results is `05b54112e780e538ab5a1dae29a799337b358fb0`. On 27 December 2026 the authorship text in the paper, dashboard, README and card was shortened at Emil's request. No result changed.
 
+On 31 December 2026 a group of critics (Claude sessions) went through the project. What was changed is in [CRITIQUE.md](CRITIQUE.md). The commit and the counts below describe the state on 26 December 2026.
+
 | Step | State |
 |---|---|
 | Gate, first run | failed G3 (87.9%), stopped, 26 December 2026 |

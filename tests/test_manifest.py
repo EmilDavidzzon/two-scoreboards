@@ -4,6 +4,8 @@ import json
 import re
 import subprocess
 
+import pytest
+
 from src.fetch.cache import ROOT
 from src.report.sources import register
 
@@ -24,6 +26,7 @@ def test_raw_files_match_when_present():
             assert hashlib.sha256(f.read_bytes()).hexdigest() == m["sha256"], n
 
 
+@pytest.mark.skipif(not (ROOT / ".git").exists(), reason="needs a git clone")
 def test_nothing_forbidden_is_tracked():
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     assert not [f for f in files if f.startswith(("data/raw", "report/refs_notes")) or f.endswith(".env")]

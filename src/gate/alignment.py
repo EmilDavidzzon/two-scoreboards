@@ -1,7 +1,4 @@
 """G2 alignment: do 12-hour points equal the price at the start of the bucket?"""
-import json
-import time
-
 import numpy as np
 import pandas as pd
 import yaml

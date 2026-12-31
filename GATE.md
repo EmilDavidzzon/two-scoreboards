@@ -58,7 +58,7 @@ NBER refused scripted downloads, so other open versions were used.
 | Banco de España Occasional Paper 2616 (2026) | publisher's PDF; Appendix B.1 read: the Hormuz traffic contract enters the same loading formula as the peace-deal contracts |
 | Känzig (2021) | MPRA 106249 |
 | Diercks, Katz, Wright (2026) | FEDS 2026-010 |
-| arXiv 2607.09951 | version 5; closure table on page 114 |
+| arXiv 2607.09951 | version 5; closure table on page 115 |
 | Bernanke, Boivin, Eliasz (2005) | FEDS 2004-03 |
 | Wolfers, Zitzewitz (2006) | IZA DP 2092 |
 

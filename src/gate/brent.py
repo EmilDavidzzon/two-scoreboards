@@ -1,6 +1,4 @@
 """G3: share of the G2 steps with a Brent (or WTI) price at both ends, under several ways to pick the days."""
-import json
-
 import pandas as pd
 
 from src.fetch.cache import ROOT
