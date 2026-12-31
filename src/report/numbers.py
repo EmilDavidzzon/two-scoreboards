@@ -116,6 +116,7 @@ def numbers() -> dict[str, str]:
     N |= {"FcFixMinP": p(min(a for a, _ in ps)), "FcFixMinHolm": p(min(b for _, b in ps)),
           "FcFixBestFive": pct(max(r[f"r2_{s}"] for r in t if r["target"] == "r5" for s in "ABC"))}
     # not registered: added after the critique
+    N["PowerLossHolm"] = pct(LOAD("after_critique_power")["h2_power_holm"], 0)
     q = LOAD("after_critique")
     for name, e in (("GapEarly", q["brent"]["before"]), ("GapWtiEarly", q["wti"]["before"]), ("GapWtiLate", q["wti"]["after"])):
         N |= {name: f(e["est"]), name + "CI": ci(e["lo"], e["hi"])}

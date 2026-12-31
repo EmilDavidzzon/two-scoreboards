@@ -10,7 +10,7 @@ During the 2026 closure of the Strait of Hormuz, some contracts on the predictio
 
 - **Size.** The political odds fell by about {{YardOddsPct}}% ({{YardEst}} in log-odds) when Brent rose by one standard deviation over 12 hours, on average about {{VolAll}}%. The gap to the PortWatch-settled odds is {{MainHoneEst}} (95% interval {{MainHoneCI}}). A positive number means that the PortWatch-settled odds followed oil less. The upper end of the interval is about {{GapShareOfYard}}% of the political odds' estimated response. It is an average over the whole period.
 - **What the test could see.** The registered test, which caps the largest 1% of odds changes at each end, would have found a gap of {{GapSix}} over the whole period about {{PowerTimes}} times out of 10. That gap is {{GapSixShare}}% of the political odds' own response, so this is a test for large differences. Without the cap, a version run after the results and not registered, such a gap is not excluded: the estimate is then {{RobRawHone}} (95% interval {{RobRawHoneCI}}).
-- **After 1 August.** The gap changed by {{MainHtwoEst}} ({{MainHtwoCI}}, p = {{MainHtwoCal}}, or {{MainHtwoHolm}} after the correction for two tests). This test is weak: a complete loss of the PortWatch group's response would have been found in only {{PowerLoss}}% of simulated samples, and in about a third after the correction for two tests.
+- **After 1 August.** The gap changed by {{MainHtwoEst}} ({{MainHtwoCI}}, p = {{MainHtwoCal}}, or {{MainHtwoHolm}} after the correction for two tests). This test is weak: a complete loss of the PortWatch group's response would have been found in only {{PowerLoss}}% of simulated samples, and in {{PowerLossHolm}}% after the correction for two tests.
 - **Main caveat.** The two groups are about different events, not only different settlement sources. Even an equal response would not prove that the source is irrelevant.
 - **Two further results.** Unexpected moves in the political odds were not shown to explain more of Brent's variance than those in the PortWatch-settled odds. None of {{FcTests}} tests found that adding odds improves a forecast of Brent.
 
@@ -64,6 +64,7 @@ The full analysis needs the raw files, which are not committed. `data/manifest.j
 .venv/bin/python -m src.analysis.after_timing         # not registered
 .venv/bin/python -m src.analysis.after_second_audit   # not registered, answers the second audit
 .venv/bin/python -m src.analysis.after_critique       # not registered, answers the critique
+.venv/bin/python -m src.analysis.after_critique_power # not registered, slow: the same 4,000 samples
 sh scripts/build_all.sh                               # tables, figures, paper, dashboard and this file, but not docs/fig_arms.png
 ```
 

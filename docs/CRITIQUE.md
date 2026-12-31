@@ -15,7 +15,7 @@ The first twenty-two critics wrote 227 findings, many of them the same one seen 
 The corrections had errors of their own, and the seven new critics found them. The most important ones, all fixed:
 
 - The text on July tied the collapse of the ship count to 13 July and the return of the blockade. The daily counts show that it fell on 9 July, the day after American strikes resumed.
-- A new sentence said that the controls "do not hide a change". Together they make the change after 1 August larger. But the control for the distance of the odds from even lowers it: without that one alone the change is 0.035 (p = 0.080, or 0.16 after the correction for two tests).
+- A new sentence said that the controls "do not hide a change". Together they make the change after 1 August larger. But the control for the distance of the odds from even lowers it: without that one alone the change is 0.035 (p = 0.079, or 0.16 after the correction for two tests).
 - The claim that a gap above 40% of the political response is excluded treated that response as known. It is an estimate, and the text now says so.
 - "One of the five largest oil moves is in the test" holds only when steps with a jump between delivery months are left aside.
 - A pasted sentence made it look as if the contracts that were left out had traded 841 million dollars.
@@ -33,7 +33,7 @@ The corrections had errors of their own, and the seven new critics found them. T
 | The upper end of the interval for the change after 1 August is twice a complete loss. The paper called it 72% of the earlier response, which made the test look sharper | referee | corrected |
 | The check with random dates was read as evidence against 1 August. It has almost no power, because a real break would raise the other dates too | statistics | reworded in the paper and on the dashboard |
 | The discussion used the factor model's lean towards the PortWatch odds, which its own section says is not a finding | referee, statistics, Bayesian VAR | sentence removed |
-| "A complete loss would be found in 44% of samples" holds before the correction for two tests | statistics | stated. A critic's own runs (810 samples) give about a third after it |
+| "A complete loss would be found in 44% of samples" holds before the correction for two tests | statistics | stated. After it the share is 34% (`src/analysis/after_critique_power.py`, all 4,000 samples) |
 | "9 times out of 10" is about a gap that lasts the whole period, not one that opens in August | statistics | stated wherever the figure is given |
 | Kpler's weekly figures are preliminary and usually settle 1.5 to 2 times higher, and its figure for late September includes cargo moved between ships outside the strait | shipping, citations, numbers | stated. PortWatch's share after 1 August was probably lower than 7% |
 | PortWatch has revised its counts upwards. For February the paper quoted 69.9 transits a day from a download in August, and the file of December gives 78.3 | shipping | both are given |
