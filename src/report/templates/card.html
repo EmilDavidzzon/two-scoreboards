@@ -1,8 +1,8 @@
         <article class="project">
           <h3>Two scoreboards for one war</h3>
           <p class="role">Does it matter what a prediction market settles on? A preregistered test on oil and the Strait of Hormuz</p>
-          <p class="text">During the 2026 closure of the Strait of Hormuz, some bets on Polymarket paid out on a count of ships built from their tracking signals. Others paid out on political events in the same war. Many tankers sailed with the signal off. Measured against published estimates, the count saw about {{VisEarly}}% of the tankers before August and {{VisLate}}% from August on. I tested whether the odds that depended on the count stopped following the oil price.</p>
-          <p class="text">No difference was found. Over the whole period, the registered test would have found a gap about {{GapSixShareTen}}% as large as the political odds' own reaction about {{PowerTimes}} times out of 10. That test limits the weight of extreme days. Without the limit, a gap of that size can't be ruled out. For the months from August on, the data are too thin to tell. The two kinds of bet are also about different events, so the result does not prove that the settlement source is irrelevant.</p>
+          <p class="text">During the 2026 closure of the Strait of Hormuz, some bets on Polymarket were settled by a count of ships built from their tracking signals. Others were settled by political events in the same war. Many tankers sailed with the signal off. Measured against published estimates, the count saw about {{VisEarly}}% of the tankers before August and {{VisLate}}% from August on. Did the odds that depended on the count follow the oil price less closely?</p>
+          <p class="text">No difference was found over the whole period. For the months from August on, when the count was at its worst, the data are too thin to tell. The registered test would have found a gap about {{GapSixShareTen}}% as large as the political odds' own reaction, lasting the whole period, about {{PowerTimes}} times out of 10. That test limits the weight of extreme days. Without the limit, a gap of that size can't be ruled out. The two kinds of bet are also about different events, so the result does not prove that the settlement source is irrelevant.</p>
           <ul class="stats">
             <li><b>{{MainContracts}}</b><span>contracts compared on {{MainSteps}} steps of 12 hours, {{MainPw}} of them settled on ship tracking</span></li>
             <li><b>{{MainHoneEst}}</b><span>gap between the two kinds of odds in log-odds when oil rises by one standard deviation (95% interval {{MainHoneCI}}). The political odds alone move by {{YardEst}}</span></li>
@@ -11,6 +11,7 @@
           <ul class="links">
             <li><a href="https://emildavidzzon.github.io/two-scoreboards/">Dashboard</a></li>
             <li><a href="https://emildavidzzon.github.io/two-scoreboards/report.pdf">Paper (PDF)</a></li>
+            <li><a href="https://github.com/EmilDavidzzon/two-scoreboards/blob/main/PREREGISTRATION.md">Preregistration</a></li>
             <li><a href="https://github.com/EmilDavidzzon/two-scoreboards">Code</a></li>
           </ul>
           <p class="stack">Python, scikit-learn, statsmodels, LaTeX, GitHub Pages. Built with Claude Code.</p>

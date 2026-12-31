@@ -1,6 +1,6 @@
 # Citation audit
 
-26 December 2026. Every work in the reference list was opened in the version named here. Pages are PDF pages. "Used for" is what the paper cites it for. Many are working-paper versions, and the reference list names the version read, not the journal version.
+26 December 2026, with three rows corrected on 31 December. Every work in the reference list was opened in the version named here. Pages are PDF pages. "Used for" is what the paper cites it for. Many are working-paper versions, and the reference list names the version read, not the journal version.
 
 | Key | Version read | Used for | Where in the source |
 |---|---|---|---|

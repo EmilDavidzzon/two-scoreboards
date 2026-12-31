@@ -102,6 +102,7 @@ def numbers() -> dict[str, str]:
         N |= {f"Rob{k}Hone": f(e["theta1"]), f"Rob{k}HoneCI": ci(e["theta1_lo"], e["theta1_hi"]), f"Rob{k}HoneP": p(e["p1"]), f"Rob{k}Htwo": f(e["b2"]),
               f"Rob{k}HtwoCI": ci(e["b2_lo"], e["b2_hi"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoHolm": p(two(e)), f"Rob{k}HtwoP": p(e["p2"]), f"Rob{k}Steps": f"{e['steps']}"}
     N |= {"RobRawHoneHigh": f(q["not_winsorised"]["theta1_hi"]), "RobRawRows": f"{q['winsorised_rows']}", "RobListedRows": f"{q['prices_before_start']['rows']}",
+          "RobStalePolEarly": pct(q["share_unchanged"]["political_early"], 0), "RobStalePolLate": pct(q["share_unchanged"]["political_late"], 0),
           "RobStaleEarly": pct(q["share_unchanged"]["portwatch_early"], 0), "RobStaleLate": pct(q["share_unchanged"]["portwatch_late"], 0),
           "TimeLate": f"{w['late_prices']['late']}", "TimePoints": f"{w['late_prices']['points']:,}", "TimeWorst": f"{sum(w['late_prices']['worst'].values())}"}
     v1 = {k.split("|")[0]: x for k, x in w["index_versions"].items() if k.endswith("political first")}
@@ -118,6 +119,10 @@ def numbers() -> dict[str, str]:
     q = LOAD("after_critique")
     for name, e in (("GapEarly", q["brent"]["before"]), ("GapWtiEarly", q["wti"]["before"]), ("GapWtiLate", q["wti"]["after"])):
         N |= {name: f(e["est"]), name + "CI": ci(e["lo"], e["hi"])}
+    e = q["without_one_control"]["distance_from_even"]
+    N |= {"RobNoDistHtwo": f(e["b2"]), "RobNoDistHtwoCal": p(e["p2_calibrated"]), "RobNoDistHtwoHolm": p(two(e))}
+    for k, e in (("NoPause", q["without_war_phase"]["pause_1_to_30_august"]), ("NoStrikes", q["without_war_phase"]["strikes_8_july_to_1_august"])):
+        N |= {f"Rob{k}Htwo": f(e["b2"]), f"Rob{k}HtwoCal": p(e["p2_calibrated"]), f"Rob{k}HtwoHolm": p(two(e))}
     e, u = q["expiry_steps_kept"], q["one_unit_of_return_per_cent"]
     N |= {"ExpSteps": f"{e['steps']}", "ExpHone": f(e["theta1"]), "ExpHoneCI": ci(e["theta1_lo"], e["theta1_hi"]), "ExpHtwo": f(e["b2"]), "ExpHtwoCI": ci(e["b2_lo"], e["b2_hi"]),
           "VolAll": f(u["all"], 1), "VolEarly": f(u["before"], 1), "VolLate": f(u["after"], 1), "RobRawYard": f(LOAD("after_replication")["not_winsorised"]["yardstick"])}

@@ -122,7 +122,7 @@ function lines(box, o) {
         el("text", { x: Math.min(X(t), w - 24), y: H - 6 }, svg, MONTH[new Date(t).getUTCMonth()]);
         el("line", { x1: X(t), x2: X(t), y1: H - B, y2: H - B + 4, stroke: MUTED }, svg);
       }
-    } else for (let k = 0; k < 4; k++) { const t = t0 + (t1 - t0) * k / 3; el("text", { x: X(t), y: H - 6, "text-anchor": k === 0 ? "start" : k === 3 ? "end" : "middle" }, svg, nice(t)); }
+    } else for (let k = 0, n = Math.max(1, Math.min(3, Math.floor(span))); k <= n; k++) { const t = t0 + (t1 - t0) * k / n; el("text", { x: X(t), y: H - 6, "text-anchor": k === 0 ? "start" : k === n ? "end" : "middle" }, svg, nice(t)); }
     (o.events || []).forEach(([d], i) => {
       const x = X(day(d));
       el("line", { x1: x, x2: x, y1: T, y2: H - B, stroke: MUTED, "stroke-dasharray": "2 3" }, svg);
@@ -273,7 +273,7 @@ async function main() {
   intervals($("c-favar"), { rows: res.favar.map((f) => ({ name: f.name, marks: ["political", "portwatch"].map((k) => arm(k, f[k])) })), legend: armLegend, min: 0, max: 25, tick: 0, digits: 1, unit: "%", rowGap: 20, left: 200, band: "90% band",
     axis: "Share of Brent's 10-day forecast error variance, %", axisShort: "Share of Brent's 10-day variance, %", label: "Share of Brent's variance explained by surprises in each group of odds, under four orderings." });
   table("t-favar", ["Order of the variables", "Political, %", "90% band", "PortWatch, %", "90% band", "Probability that political is larger"],
-    res.favar.map((f) => [f.name, num(f.political[0], 1), `${num(f.political[1], 1)} to ${num(f.political[2], 1)}`, num(f.portwatch[0], 1), `${num(f.portwatch[1], 1)} to ${num(f.portwatch[2], 1)}`, num(f.prob, 2)]));
+    res.favar.map((f) => [f.name, num(f.political[0], 1), `${num(f.political[1], 1)} to ${num(f.political[2], 1)}`, num(f.portwatch[0], 1), `${num(f.portwatch[1], 1)} to ${num(f.portwatch[2], 1)}`, f.prob < 0.005 ? "<0.01" : num(f.prob, 2)]));
 
   explorer(con);
 }
@@ -291,8 +291,8 @@ function explorer({ rules, contracts }) {
     lines(box, { series: [{ name: "Price of YES", color: ARM[c.arm].color, points: pts }], legend: false, from: pts[0][0], to: Math.max(pts[pts.length - 1][0], pts[0][0] + 2 * DAY), min: 0, max: 100, height: 240, unit: "%", digits: 1,
       when: (t) => `${nice(t)}, ${String(new Date(t).getUTCHours()).padStart(2, "0")}:00 UTC`, label: `Odds of: ${c.question} Last price ${num(pts[pts.length - 1][1], 1)} percent.` });
     const a = el("a", { href: `https://polymarket.com/market/${c.slug}`, rel: "noopener" }, null, "Full rules on Polymarket");
-    for (const [k, v] of [["Settles on", r.settles], ["Rule in short", r.rule], ["Deadline", `${nice(day(c.deadline))} ${c.deadline.slice(0, 4)}, end of day in New York`], ["Outcome", c.outcome === "Open" ? "Not settled when the data were frozen" : c.outcome],
-      ["Volume", `${(c.volume / 1e6).toFixed(2)} million US dollars`], ["In the main test", !c.main ? "No, lifetime volume below 100,000 dollars" : c.used === false ? "No, too few usable prices" : "Yes"], ["Source", a]]) {
+    for (const [k, v] of [["Question", c.question], ["Settles on", r.settles], ["Rule in short", r.rule], ["Deadline", `${nice(day(c.deadline))} ${c.deadline.slice(0, 4)}, end of day in New York`], ["Outcome", c.outcome === "Open" ? "Not settled when the data were frozen" : c.outcome],
+      ["Volume", c.main ? `${(c.volume / 1e6).toFixed(2)} million US dollars` : `${c.volume.toLocaleString("en-US")} US dollars`], ["In the main test", !c.main ? "No, lifetime volume below 100,000 dollars" : c.used === false ? "No, too few usable prices" : "Yes"], ["Source", a]]) {
       el("dt", {}, facts, k); const d = el("dd", {}, facts); d.append(v);
     }
   };
